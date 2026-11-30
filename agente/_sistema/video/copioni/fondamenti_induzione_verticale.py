@@ -32,7 +32,7 @@ def cade(t, passo=1.15, colore=VERDE):
 class InduzioneVerticale(ScenaBase):
     META = dict(materia="fondamenti", slug="induzione_verticale", titolo="Induzione in un minuto",
                 formato="9:16", voce="it-IT-GiuseppeMultilingualNeural", velocita=0,
-                fonte="_sistema/bozze/fondamenti_cap37.md")
+                fonte="_sistema/bozze/fondamenti_cap37.md", capitolo=37)
 
     SEGMENTI = [
         Seg("aggancio", "Induzione",
@@ -131,33 +131,31 @@ class InduzioneVerticale(ScenaBase):
         self.alla("vale per ogni enne", Write(fine), run_time=0.8)
 
     def seg_errore(self, s):
+        # voce: saltare il passo base -> protagonista: la fila con la prima tessera barrata -> croce su «non cade»
         self.pulisci()
-        e1 = self.testo("saltare il passo base", 3.2, ROSSO, BOLD)
-        self.poni(e1, 0.5, 0.82)
+        e1 = self.testo("saltare il passo base", 3.6, ROSSO, BOLD)
         f = fila(range(1, 6))
-        self.poni(f, 0.5, 0.5)
+        fermo = self.testo("la catena non parte", 3.2, colore=TENUE)
+        self.impagina(e1, f, fermo, buff=0.9, alt=0.7)
         self.alla("saltare", FadeIn(e1, shift=UP * 0.15), FadeIn(f), run_time=0.5)
         cr = self.croce(f[0]).scale(1.6)
         cr.next_to(f[0].rett, UP, buff=0.2)
         self.alla("prima tessera non cade", Create(cr), f[0].rett.animate.set_stroke(ROSSO).set_fill(ROSSO), run_time=0.5)
-        fermo = self.testo("la catena non parte", colore=TENUE)
-        self.poni(fermo, 0.5, 0.26)
         self.alla("la catena non parte", FadeIn(fermo, shift=UP * 0.15), run_time=0.4)
 
     def seg_verifica(self, s):
+        # voce: cosa dai per vero? -> protagonista: S(n) -> S(n+1) grande -> graffa e nome su «ipotesi induttiva»
         self.pulisci()
-        d1 = self.testo("Nel passo induttivo,", 3.2, peso=BOLD)
-        d2 = self.testo("cosa dai per vero?", 3.2, ACCENTO, BOLD)
+        d1 = self.testo("Nel passo induttivo,", 3.4, peso=BOLD)
+        d2 = self.testo("cosa dai per vero?", 3.4, ACCENTO, BOLD)
         d = VGroup(d1, d2).arrange(DOWN, buff=0.25)
-        self.poni(d, 0.5, 0.8)
+        f2 = formula(f"{col('S(n)', AZZURRO)} -> S(n+1)", 5.2)
+        nome = self.testo("ipotesi induttiva", 3.4, AZZURRO, BOLD)
+        self.impagina(d, f2, nome, buff=1.1, alt=0.7)
         self.alla("Nel passo induttivo", FadeIn(d, shift=UP * 0.15), run_time=0.4)
-        f2 = formula(f"{col('S(n)', AZZURRO)} -> S(n+1)", 4.6)
-        self.poni(f2, 0.5, 0.52)
         self.alla("che cosa puoi", FadeIn(f2), run_time=0.4)
-        ip = formula("S(n)", 4.6).move_to(f2, aligned_edge=LEFT)
+        ip = formula("S(n)", 5.2).scale(f2.height / formula(f"{col('S(n)', AZZURRO)} -> S(n+1)", 5.2).height)
+        ip.move_to(f2, aligned_edge=LEFT)
         gr = Brace(ip, DOWN, buff=0.12, color=AZZURRO)
-        nome = self.testo("ipotesi induttiva", 3.2, AZZURRO, BOLD)
-        nome.next_to(gr, DOWN, buff=0.2)
-        nome.set_x(self.punto(0.5, 0)[0])
         self.alla("Solo la formula", GrowFromCenter(gr), run_time=0.4)
         self.alla("ipotesi induttiva", FadeIn(nome, shift=UP * 0.1), run_time=0.4)

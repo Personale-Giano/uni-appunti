@@ -1,4 +1,4 @@
-# Regole per i video-spiegazione (ricerca del 17 nov 2026)
+# Regole per i video-spiegazione (ricerca del 17 nov 2026, revisione del 30 nov 2026)
 
 Sintesi operativa di due ricerche: strumenti (Manim, voci, skill esistenti) e formato (ricerca sull'apprendimento multimediale + pratica dei creator). [R] = evidenza di ricerca, [P] = pratica, [D] = valore di default ragionevole.
 
@@ -22,6 +22,14 @@ Sintesi operativa di due ricerche: strumenti (Manim, voci, skill esistenti) e fo
 
 **(c) Esercizio svolto**: testo a schermo · cosa si chiede, cosa si sa · piano in 3-5 sotto-obiettivi con etichetta · un passo per segmento (15-30 s: etichetta, azione, motivo) · a metà un punto di previsione («quanto viene?», 2-3 s di pausa) · controllo del risultato · errore tipico · esercizio gemello lasciato allo spettatore.
 
+## Prima del codice: la tavola delle schermate
+Per ogni segmento, prima di scrivere il metodo, una riga: *cosa dice la voce* → *oggetto protagonista* → *cosa si muove e su quale parola*. Se in un segmento non c'è un protagonista visivo, il segmento è radio: o si trova un disegno/esempio, o si accorcia. Scrivila come commento in testa al metodo `seg_<id>`.
+
+## Orientamento (automatico dalla libreria)
+- Titolo del segmento con il numero («3/7 · Il passo induttivo»), barra di avanzamento sottile in fondo (un tratto per segmento, quello attivo giallo).
+- Scheda finale di 2,5 s: titolo e «Per ripassare: <materia>, cap. N» (META `capitolo=N`).
+- Indice con i tempi accanto al video (`<slug>_capitoli.txt`).
+
 ## Copione parlato
 - 140-160 parole/min (16:9), 150-170 (verticale), 100-120 sulle formule.
 - Frasi: media 12-15 parole, massimo 22, al più una subordinata.
@@ -30,11 +38,13 @@ Sintesi operativa di due ricerche: strumenti (Manim, voci, skill esistenti) e fo
 - Seconda persona («prendi», «ti chiedi»). Una domanda ogni 30-45 s, almeno una di previsione prima del risultato.
 - **Testo parlato separato dal testo a schermo**: mai simboli al sintetizzatore. «x al quadrato», «a con i», «la somma per i da uno a enne», «enne più uno», «per ogni», «implica». Si legge solo la parte evidenziata. Codice: si dice cosa fa la riga, non la punteggiatura. Lettere isolate scritte come si pronunciano (enne, kappa, i, pi di enne).
 - Pause: 0,3-0,5 s tra frasi, 0,8-1,2 s tra segmenti, 2-3 s dopo una domanda di verifica.
+- Pronuncia: nomi propri, termini inglesi e nomi di funzioni C passano da `pronuncia.json`; il controllo con Whisper (`--solo-voce`) segnala le parole che la voce storpia (nei primi video: «Dijkstra» sentito «d xtra»). Le lettere si scrivono per esteso come prima («effe pi»): Whisper le riconosce come «FP» e il controllo le considera uguali.
 
 ## Schermo
 - Al più 3-4 elementi attivi; una formula o 10-12 righe di codice (16:9), 5-7 (verticale); al più 12 parole di testo non matematico per schermata.
-- Testo minimo: 16:9 corpo ≥ 4,5% dell'altezza (formula/termine chiave 6-8%), mai sotto 3,5%; 9:16 corpo ≥ 2,6% (formule 3,5-5%), mai sotto 2,2%.
-- Zone sicure 9:16 (prudenti): contenuto essenziale entro 15% dall'alto, 35% dal basso, 6% a sinistra, 18% a destra.
+- Testo minimo: 16:9 corpo 5,6% dell'altezza (formula/termine chiave 7-9%), mai sotto 3,8%, formule mai sotto 5%; 9:16 corpo 3,5% (formule 4-5,5%), mai sotto 2,6%.
+- **Riempire lo schermo** (revisione del 30 nov: nei primi tre video metà delle schermate erano quasi vuote, con il contenuto piccolo in un angolo): ogni schermata ha **un oggetto protagonista** (formula, disegno, codice, pila) che occupa almeno il 40% dell'area utile; il blocco di contenuto occupa almeno il 35% dell'altezza utile (45% nel verticale). Comporre con `self.impagina(...)`, che centra e ingrandisce. Mai una schermata con una sola riga di testo mentre la voce parla per più di 4 s: se un'idea non ha un disegno, mostra l'esempio numerico grande.
+- Zone sicure 9:16: i video sono per il telefono di Emanuele, non per TikTok/Reels, quindi 7% dall'alto, 19% dal basso (sottotitoli e barra), 5,5% ai lati. Solo se un video va su un social: 15% / 35% / 6% / 18%.
 - Contrasto ≥ 4,5:1. Tema scuro grafite (`#1c1f26`), testo bianco sporco; 1 colore d'accento + 2-3 colori semantici fissi (stessa variabile, stesso colore per tutto il video). Mai significato affidato al solo colore.
 - Un solo punto d'attenzione: il resto al 30-40% di opacità.
 - Un cambiamento visivo significativo ogni 5-10 s (16:9) o 3-6 s (verticale); mai più di 12 s di schermo fermo mentre la voce parla.
@@ -62,7 +72,7 @@ Sintesi operativa di due ricerche: strumenti (Manim, voci, skill esistenti) e fo
 
 ## Checklist di qualità
 **Copione**: 1) un solo obiettivo dicibile in una frase; 2) domanda entro 10 s (3 s nel verticale); 3) esempio concreto prima della definizione; 4) max 1 idea nuova e 2 termini nuovi per segmento; 5) frasi ≤ 22 parole; 6) parole/min nell'intervallo; 7) nessun simbolo non normalizzato nel parlato; 8) termini chiave senza sinonimi, 3 volte; 9) errore tipico presente e spiegato; 10) domanda di verifica finale con pausa ≥ 2 s e risposta.
-**Fotogrammi**: 11) nessuna sovrapposizione o testo tagliato; 12) testo sopra la dimensione minima; 13) contenuto dentro la zona sicura; 14) contrasto ≥ 4,5:1; 15) un solo elemento evidenziato; 16) ≤ 12 parole di testo non matematico; 17) nessuno schermo fermo oltre 12 s; 18) ogni elemento che si muove è nominato dalla voce entro ±0,3 s; 19) colori coerenti tra le scene; 20) sottotitoli ≤ 2 righe e mai sopra il contenuto; audio a −14 LUFS.
+**Fotogrammi**: 10b) nessuna schermata quasi vuota né contenuto ammassato (avvisi automatici); 11) nessuna sovrapposizione o testo tagliato; 12) testo sopra la dimensione minima; 13) contenuto dentro la zona sicura; 14) contrasto ≥ 4,5:1; 15) un solo elemento evidenziato; 16) ≤ 12 parole di testo non matematico; 17) nessuno schermo fermo oltre 12 s; 18) ogni elemento che si muove è nominato dalla voce entro ±0,3 s; 19) colori coerenti tra le scene; 20) sottotitoli ≤ 2 righe e mai sopra il contenuto; audio a −14 LUFS.
 
 ## Cosa si è imparato dai progetti «argomento → video Manim»
 Piano per scene, poi codice per scena; controlli statici prima del render; render di prova a bassa qualità; massimo 3 giri di correzione per scena guardando i fotogrammi; regole di impaginazione fisse (griglia, margini) nella libreria invece che ripetute ogni volta; timeout per scena. Skill esistenti lette e non installate (presuppongono LaTeX, voce inglese o servizi a pagamento): adithya-s-k/manim_skill, Yusuke710/manim-skill, remotion-dev/skills, heygen-com/hyperframes.

@@ -20,7 +20,7 @@ agente/video/<materia>/<slug>.mp4 + .srt + _copione.py     (ignorata da git)
 export PYTHONUTF8=1
 PY=C:/Users/admin/AppData/Local/Programs/Python/Python312/python.exe
 cd C:/Users/admin/Desktop/UNI/agente/_sistema/video
-$PY fai_video.py copioni/<file>.py --solo-voce      # sintesi + controllo del copione (durate, parole/min)
+$PY fai_video.py copioni/<file>.py --solo-voce      # sintesi + controllo del copione + pronuncia (Whisper)
 $PY fai_video.py copioni/<file>.py --prova          # 854x480 a 15 fps, risultato in qa/<slug>_prova/
 $PY fai_video.py copioni/<file>.py --solo id1,id2   # solo alcuni segmenti (prova)
 $PY fai_video.py copioni/<file>.py                  # finale 1080p in agente/video/<materia>/
@@ -34,6 +34,11 @@ Dopo ogni render: leggere `qa/<slug>/report.txt` e **guardare** `qa/<slug>/fotog
 `qa/<slug>/NN_<id>.png` (fine di ogni segmento). `problema_<id>_N.png` = fotogramma di un errore automatico.
 
 ## Il copione
+
+**META** (oltre a materia, slug, titolo, formato, voce, velocita, fonte):
+`capitolo=N` (scheda finale «Per ripassare: <materia>, cap. N»), oppure `rivedi="testo"`;
+`scheda_finale=False`, `barra=False`, `numera=False` per spegnere scheda finale, barra di avanzamento
+in fondo e numero «2/7» davanti al titolo del segmento (tutti accesi di default).
 
 ```python
 from videolib import *
@@ -75,6 +80,7 @@ class Induzione(ScenaBase):
 | `etichetta(s, pct, colore, peso, font)` | etichetta attaccata a un oggetto (non conta nelle 12 parole) |
 | `formula(typst, pct, colore)`, `col(espr, colore)` | formula Typst; `col` colora una parte: `formula(f"S_n + {col('(n+1)', ACCENTO)}")` |
 | `self.poni(m, fx, fy, larg=, alt=)`, `self.punto(fx, fy)` | posizione in frazioni dell'area (0,0 in basso a sinistra); `larg/alt` = ingombro massimo |
+| `self.impagina(*m, direzione=DOWN, larg=0.9, alt=0.88, fy=0.5)` | colonna (o riga) centrata che **riempie** l'area (fino a 1,6×): il modo normale di comporre una schermata |
 | `self.titolo_segmento(s)` | automatico a inizio segmento (in alto a sinistra) |
 | `self.enunciato(m)`, `self.togli_enunciato()` | enunciato fisso in alto a destra (sotto il titolo nel 9:16) |
 | `self.evidenzia(*m)`, `self.ripristina()` | tutto il resto al 35% di opacità / di nuovo pieno |
@@ -92,6 +98,16 @@ Colori: `SFONDO` grafite, `TESTO`, `TENUE`, `ACCENTO` (giallo: il punto d'attenz
 `ROSSO` (errore), `AZZURRO`, `VIOLA`, `ARANCIO` (ruoli semantici: stesso oggetto, stesso colore in tutto il video).
 Dimensioni di default in `F` (`F["corpo"]`, `F["grande"]`, `F["piccolo"]`), diverse per 16:9 e 9:16.
 
+## Pronuncia
+
+- `pronuncia.json`: parola scritta → come la dice la voce (es. `"dijkstra": "Dèikstra"`, `"printf": "print f"`).
+  Il copione resta leggibile e i sottotitoli mostrano la parola scritta; gli agganci (`self.alla`) usano
+  la parola scritta. Una parola sola per chiave, in minuscolo.
+- `controlla_voce` (gira con `--solo-voce` e nel render finale; `--senza-pronuncia` per saltarlo):
+  Whisper `small` riascolta ogni segmento e il report elenca «atteso → sentito». È un indizio, non
+  una prova (Whisper sbaglia anche lui, «ha»/«a», «sulla»/«sullo»): le parole tecniche o straniere
+  storpiate vanno ascoltate e, se sbagliate, messe in `pronuncia.json`. Risultati in cache.
+
 ## Controlli automatici
 
 - **Copione** (`controlla_copione`): parole/min per segmento, frasi oltre 22 parole, simboli o lettere isolate
@@ -99,9 +115,11 @@ Dimensioni di default in `F` (`F["corpo"]`, `F["grande"]`, `F["piccolo"]`), dive
   risposta, durata totale (16:9: 2-8 minuti; 9:16: 55-95 s).
 - **Schermo** (dopo ogni animazione): oggetti fuori dal quadro o dalla zona sicura, sovrapposizioni tra
   testi/formule/codice, testo sotto la dimensione minima (formule sotto il 4,5%), più di 12 parole di testo,
-  schermo fermo oltre 12 s (8 s nel verticale), animazione in ritardo di più di 0,3 s sulla parola.
+  schermo fermo oltre 12 s (8 s nel verticale), animazione in ritardo di più di 0,3 s sulla parola,
+  **contenuto ammassato** (anche nella schermata più piena del segmento occupa meno del 35% dell'altezza utile, 45% nel verticale).
 - **File**: traccia audio presente, durata audio = durata video, volume (−14 LUFS), tratto più lungo di
-  schermo fermo misurato sui fotogrammi.
+  schermo fermo misurato sui fotogrammi, **schermo quasi vuoto** per 4 s o più (misurato sui pixel).
+- Accanto al video: `<slug>.srt` e `<slug>_capitoli.txt` (indice con i tempi, formato capitoli di YouTube).
 
 **Non** vede: un testo sopra una forma (freccia, tessera, riquadro), una formula resa male da Typst, lo
 sfasamento tra voce e immagine quando l'aggancio è sulla parola sbagliata, la pronuncia. Per questo i

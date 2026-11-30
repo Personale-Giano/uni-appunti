@@ -38,7 +38,7 @@ def cade(t, passo=1.3, colore=None):
 class Induzione(ScenaBase):
     META = dict(materia="fondamenti", slug="induzione", titolo="Il principio di induzione",
                 formato="16:9", voce="it-IT-GiuseppeMultilingualNeural", velocita=0,
-                fonte="_sistema/bozze/fondamenti_cap37.md")
+                fonte="_sistema/bozze/fondamenti_cap37.md", capitolo=37)
 
     SEGMENTI = [
         Seg("aggancio", "La domanda",

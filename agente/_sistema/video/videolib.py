@@ -62,15 +62,16 @@ FORMATI = {
         prova=(854, 480, 15),
         # margini della zona sicura in frazione (alto, basso, sinistra, destra)
         sicura=(0.055, 0.07, 0.045, 0.045),
-        corpo=5.0, grande=7.0, piccolo=3.8, minimo=3.5, min_formula=4.5,   # % dell'altezza (corpo del font)
+        corpo=5.6, grande=8.0, piccolo=4.2, minimo=3.8, min_formula=5.0, min_codice=3.4,   # % dell'altezza (corpo del font)
         ppm=(120, 170), parole_schermo=12, fermo_max=12.0,
         domanda_entro=10.0, durata=(120, 480),
     ),
     "9:16": dict(
         nome="9:16", pw=1080, ph=1920, fw=9.0, fh=16.0, fps=30,
         prova=(432, 768, 15),
-        sicura=(0.15, 0.35, 0.06, 0.18),
-        corpo=2.9, grande=4.2, piccolo=2.4, minimo=2.2, min_formula=2.6,
+        # zona sicura per guardarlo sul telefono (non per TikTok/Reels: li' servirebbe 0.15, 0.35, 0.06, 0.18)
+        sicura=(0.07, 0.19, 0.055, 0.055),
+        corpo=3.5, grande=5.0, piccolo=2.8, minimo=2.6, min_formula=3.0, min_codice=2.4,
         ppm=(125, 180), parole_schermo=12, fermo_max=8.0,
         domanda_entro=3.5, durata=(55, 95),
     ),
@@ -195,6 +196,36 @@ class Seg:
         return out
 
 
+LESSICO = QUI / "pronuncia.json"
+_lessico_cache = None
+
+
+def lessico():
+    """{parola scritta: come la deve leggere la voce}, da pronuncia.json (chiavi senza maiuscole)."""
+    global _lessico_cache
+    if _lessico_cache is None:
+        try:
+            d = json.loads(LESSICO.read_text(encoding="utf-8"))
+            _lessico_cache = {k.lower(): v for k, v in d.items() if not k.startswith("_")}
+        except FileNotFoundError:
+            _lessico_cache = {}
+    return _lessico_cache
+
+
+def _da_pronunciare(testo):
+    """Applica il lessico parola per parola. Ritorna (testo per la voce, [quante parole parlate per ogni parola scritta])."""
+    lx, out, conta = lessico(), [], []
+    for w in testo.split():
+        m = re.match(r"^([^\wàèéìòù]*)([\wàèéìòù'’-]+?)([^\wàèéìòù]*)$", w)
+        if m and m.group(2).lower() in lx:
+            parlato = m.group(1) + lx[m.group(2).lower()] + m.group(3)
+        else:
+            parlato = w
+        out.append(parlato)
+        conta.append(len(parlato.split()))
+    return " ".join(out), conta
+
+
 def _chiave(testo, voce, velocita):
     return hashlib.sha1(f"{voce}|{velocita}|{testo}".encode("utf-8")).hexdigest()[:20]
 
@@ -271,11 +302,19 @@ def sintetizza(segmenti, voce=VOCE, velocita=0, log=print):
         vel = s.velocita if s.velocita is not None else velocita
         blocchi, s.parole, t, s.durata_voce = [], [], 0.0, 0.0
         for testo, pausa in s.pezzi():
-            pcm, parole = sintetizza_pezzo(testo, v, vel)
+            parlato, conta = _da_pronunciare(testo)
+            pcm, parole = sintetizza_pezzo(parlato, v, vel)
             scritte = testo.split()
-            stesso = len(scritte) == len(parole)
-            for i, (pt, pd, ptxt) in enumerate(parole):
-                s.parole.append(Parola(t + pt, pd, scritte[i] if stesso else ptxt))
+            if len(parole) == sum(conta):
+                # riporta i tempi sulle parole SCRITTE (sottotitoli e agganci restano quelli del copione)
+                k = 0
+                for w, c in zip(scritte, conta):
+                    a, b = parole[k], parole[k + c - 1]
+                    s.parole.append(Parola(t + a[0], b[0] + b[1] - a[0], w))
+                    k += c
+            else:
+                for (pt, pd, ptxt) in parole:
+                    s.parole.append(Parola(t + pt, pd, ptxt))
             if s.parole:
                 s.parole[-1].fine_pezzo = True
             blocchi.append(pcm)
@@ -291,6 +330,106 @@ def sintetizza(segmenti, voce=VOCE, velocita=0, log=print):
             log(f"  voce {s.id:<14} {s.durata:5.1f} s  {s.n_parole:3d} parole  "
                 f"{60 * s.n_parole / max(s.durata_voce, 0.1):4.0f} parole/min")
     return segmenti
+
+
+# ---- controllo della pronuncia (Whisper riascolta la voce) ---------------------
+_UNITA = "zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove".split()
+_DECINE = {20: "venti", 30: "trenta", 40: "quaranta", 50: "cinquanta", 60: "sessanta", 70: "settanta", 80: "ottanta", 90: "novanta"}
+
+
+def _numero_a_parole(n):
+    if n < 20:
+        return _UNITA[n]
+    if n < 100:
+        d, u = n // 10 * 10, n % 10
+        base = _DECINE[d]
+        if u in (1, 8):
+            base = base[:-1]
+        return base + ("" if u == 0 else _UNITA[u])
+    if n < 1000:
+        c, r = n // 100, n % 100
+        return ("cento" if c == 1 else _UNITA[c] + "cento") + ("" if r == 0 else _numero_a_parole(r))
+    if n < 10000:
+        m, r = n // 1000, n % 1000
+        return ("mille" if m == 1 else _UNITA[m] + "mila") + ("" if r == 0 else _numero_a_parole(r))
+    return str(n)
+
+
+_LETTERE = dict(a="a", bi="b", ci="c", di="d", e="e", effe="f", gi="g", acca="h", elle="l", emme="m", enne="n",
+                pi="p", qu="q", erre="r", esse="s", ti="t", vu="v", vi="v", zeta="z", ics="x", ipsilon="y", kappa="k")
+
+
+def _token_asr(testo, lettere=False):
+    """Parole confrontabili: numeri in lettere; con lettere=True «effe pi» -> «f p» (Whisper scrive «FP»)."""
+    import unicodedata
+    testo = "".join(c for c in unicodedata.normalize("NFD", testo) if unicodedata.category(c) != "Mn")
+    out = []
+    for w in _norm(testo.replace("'", " ").replace("’", " ")):
+        if w in ("ha", "ho", "hai", "hanno"):
+            w = w[1:] or "a"                     # Whisper non distingue «ha» da «a»
+        if w.isdigit():
+            out.append(_numero_a_parole(int(w)))
+        elif lettere and w in _LETTERE and w not in ("a", "e"):
+            out.append(_LETTERE[w])
+        else:
+            out.append(w)
+    return out
+
+
+_modello_asr = None
+
+
+def controlla_voce(segmenti, log=print, modello="small"):
+    """Trascrive la voce sintetizzata con faster-whisper e la confronta con il testo del copione.
+
+    Ritorna [(id segmento, secondi, atteso, sentito)] per i tratti diversi. Non e' una prova certa
+    (Whisper sbaglia anche lui), ma una parola che torna storpiata va ascoltata e messa in pronuncia.json.
+    """
+    global _modello_asr
+    import difflib
+    from faster_whisper import WhisperModel
+    if _modello_asr is None:
+        _modello_asr = WhisperModel(modello, device="cpu", compute_type="int8")
+    sospetti = []
+    for s in segmenti:
+        if s.audio is None or not len(s.audio):
+            continue
+        k = hashlib.sha1(b"v2" + s.audio.tobytes()).hexdigest()[:20]
+        cache = CACHE_AUDIO / f"asr_{k}.json"
+        if cache.exists():
+            sentito = json.loads(cache.read_text(encoding="utf-8"))
+        else:
+            x = s.audio.astype(np.float32) / 32768.0
+            x = x[: len(x) // 3 * 3].reshape(-1, 3).mean(axis=1)          # 48 kHz -> 16 kHz
+            seg, _ = _modello_asr.transcribe(x, language="it", beam_size=5, word_timestamps=True,
+                                             condition_on_previous_text=False, vad_filter=True)
+            sentito = [[w.start, w.word] for sg in seg for w in (sg.words or [])]
+            cache.write_text(json.dumps(sentito, ensure_ascii=False), encoding="utf-8")
+        att = _token_asr(_PAUSA.sub(" ", s.testo), lettere=True)
+        sen_t, sen = [], []
+        for t, w in sentito:
+            for tok in _token_asr(w, lettere=True):
+                sen.append(tok)
+                sen_t.append(t)
+        sm = difflib.SequenceMatcher(a=att, b=sen, autojunk=False)
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            if op == "equal":
+                continue
+            a_txt, b_txt = " ".join(att[i1:i2]), " ".join(sen[j1:j2])
+            if a_txt.replace(" ", "") == b_txt.replace(" ", ""):
+                continue                       # «sum squares» / «sumsquares»: stessa cosa
+            if a_txt and b_txt and difflib.SequenceMatcher(a=a_txt.replace(" ", ""), b=b_txt.replace(" ", "")).ratio() >= 0.7:
+                continue                       # una lettera di differenza («prodoto», «sulla»): errore di Whisper, non della voce
+            if op == "delete" and (len(a_txt) <= 3 or i2 - i1 > 6):
+                continue                       # articoli persi o tratto saltato da Whisper: non e' la voce
+            if op == "insert" and j2 - j1 > 6:
+                continue                       # frase inventata da Whisper nel silenzio
+            t = sen_t[min(j1, len(sen_t) - 1)] if sen_t else 0.0
+            sospetti.append((s.id, t, a_txt, b_txt))
+        if log:
+            perc = 100 * sm.ratio()
+            log(f"  pronuncia {s.id:<14} {perc:5.1f}% uguale al copione")
+    return sospetti
 
 
 # ---- controllo del copione -------------------------------------------------
@@ -716,23 +855,88 @@ class ScenaBase(Scene):
         self.cartella_qa = Path(getattr(self, "cartella_qa", QA_DIR / "_senza_nome"))
         self.cartella_qa.mkdir(parents=True, exist_ok=True)
         solo = getattr(self, "solo_segmenti", None)
+        self._avanzamento = self._crea_avanzamento()
         for i, s in enumerate(self.SEGMENTI):
             if solo and s.id not in solo:
                 continue
+            self._n_seg = i
             self._inizia(s)
             getattr(self, "seg_" + s.id)(s)
             self._chiudi(s, i)
+        if not solo and self.META.get("scheda_finale", True):
+            self._scheda_finale()
 
     def _inizia(self, s):
         self._seg = s
         s.t0 = self.time
         self.cronologia.append(dict(id=s.id, t0=s.t0, durata=s.durata))
+        self._aggiorna_avanzamento()
         if s.titolo:
             self.titolo_segmento(s.titolo)
+
+    # ---- orientamento: barra di avanzamento e scheda finale ----------------
+    def _crea_avanzamento(self):
+        """Barra sottile in fondo al quadro: un tratto per segmento, lungo quanto la sua durata."""
+        if not self.META.get("barra", True) or len(self.SEGMENTI) < 2:
+            return None
+        tot = sum(max(s.durata, 1.0) + s.pausa_dopo for s in self.SEGMENTI)
+        x0, x1 = F["x0"], F["x1"]
+        y = -F["fh"] / 2 + F["fh"] * (0.022 if F["nome"] == "16:9" else 0.035)
+        h = F["fh"] * 0.0045
+        pezzi, x = VGroup(), x0
+        for s in self.SEGMENTI:
+            w = (x1 - x0) * (max(s.durata, 1.0) + s.pausa_dopo) / tot
+            r = Rectangle(width=max(w - 0.05, 0.02), height=h, stroke_width=0, fill_color=TENUE, fill_opacity=0.25)
+            r.move_to([x + w / 2, y, 0])
+            pezzi.add(r)
+            x += w
+        self.add(pezzi)
+        self._fissi.append(pezzi)
+        return pezzi
+
+    def _aggiorna_avanzamento(self):
+        if self._avanzamento is None:
+            return
+        for j, r in enumerate(self._avanzamento):
+            if j < self._n_seg:
+                r.set_fill(TENUE, opacity=0.6)
+            elif j == self._n_seg:
+                r.set_fill(ACCENTO, opacity=0.9)
+            else:
+                r.set_fill(TENUE, opacity=0.25)
+
+    def _scheda_finale(self):
+        """2,5 s finali: dove ripassare (materia e capitolo del Quaderno). META: capitolo=N o rivedi='testo'."""
+        rivedi = self.META.get("rivedi")
+        if not rivedi and self.META.get("capitolo"):
+            nomi = dict(algebra="Algebra lineare", fondamenti="Fondamenti", programmazione="Programmazione",
+                        laboratorio="Laboratorio", **{"matematica-discreta": "Matematica discreta"})
+            rivedi = f"{nomi.get(self.META.get('materia'), self.META.get('materia', ''))}, cap. {self.META['capitolo']}"
+        if not rivedi:
+            return
+        self._seg = None
+        via = [m for m in self.mobjects if m is not self._avanzamento]
+        if via:
+            self.play(*[FadeOut(m) for m in via], run_time=0.4)
+        t1 = testo(self.META.get("titolo", ""), F["grande"], TESTO, peso=BOLD, tipo="etichetta", conta=False)
+        t2 = testo("Per ripassare: " + rivedi, F["corpo"], ACCENTO, tipo="etichetta", conta=False)
+        g = VGroup(t1, t2).arrange(DOWN, buff=0.45)
+        adatta(g, (F["x1"] - F["x0"]) * 0.92)
+        g.move_to([(F["x0"] + F["x1"]) / 2, (F["y0"] + F["y1"]) / 2, 0])
+        self.play(FadeIn(g), run_time=0.4)
+        self.wait(2.2)
 
     def _chiudi(self, s, i):
         self.fino_a(s.durata, _fine=True)
         self._controlla_schermo()
+        occ = getattr(self, "_occupazione", [])
+        if occ:
+            media = max(occ)                # la schermata piu' piena del segmento (gli oggetti entrano un po' alla volta)
+            soglia = 0.45 if F["nome"] == "9:16" else 0.35
+            if media < soglia:
+                self._nota("avviso", f"contenuto ammassato: al massimo occupa il {100 * media:.0f}% dell'altezza utile "
+                                     f"(sotto il {100 * soglia:.0f}%): ingrandisci o usa self.impagina(...)")
+        self._occupazione = []
         self.foto(f"{i + 1:02d}_{s.id}")
         if s.pausa_dopo:
             self.wait(s.pausa_dopo)
@@ -810,6 +1014,21 @@ class ScenaBase(Scene):
         m.move_to(self.punto(fx, fy))
         return m
 
+    def impagina(self, *mobs, direzione=DOWN, buff=None, larg=0.9, alt=0.88, fy=0.5, ingrandisci=True):
+        """Dispone gli oggetti in colonna (o in riga con direzione=RIGHT), li adatta all'area e centra il blocco.
+
+        Con ingrandisci=True il blocco cresce fino a riempire larg x alt dell'area (massimo 1,6 volte):
+        e' il rimedio alle schermate con poca roba in un angolo. Gli oggetti NON devono essere gia' a schermo.
+        """
+        g = VGroup(*mobs)
+        g.arrange(direzione, buff=buff if buff is not None else (0.55 if F["nome"] == "16:9" else 0.7))
+        kx, ky = self.larg * larg / max(g.width, 1e-6), self.alt * alt / max(g.height, 1e-6)
+        k = min(kx, ky)
+        if k < 1 or ingrandisci:
+            g.scale(min(k, 1.6))
+        g.move_to(self.punto(0.5, fy))
+        return g
+
     # ---- fabbriche (stesse funzioni del modulo) ---------------------------
     testo = staticmethod(testo)
     etichetta = staticmethod(etichetta)
@@ -834,7 +1053,9 @@ class ScenaBase(Scene):
         """Titolo del segmento, piccolo, in alto a sinistra (sostituisce il precedente)."""
         barra = Rectangle(width=0.09, height=F["piccolo"] / 100 * F["fh"] * 1.1, fill_color=ACCENTO,
                           fill_opacity=1, stroke_width=0)
-        t = testo(s, F["piccolo"], TENUE, tipo="etichetta", conta=False)
+        n = len(self.SEGMENTI)
+        prefisso = f"{getattr(self, '_n_seg', 0) + 1}/{n}  ·  " if n > 1 and self.META.get("numera", True) else ""
+        t = testo(prefisso + s, F["piccolo"], TENUE, tipo="etichetta", conta=False)
         g = VGroup(barra, t).arrange(RIGHT, buff=0.18)
         g.move_to([F["x0"] + g.width / 2, F["y1"] - self.alt_testata / 2, 0])
         vecchio = self._titolo
@@ -1010,13 +1231,22 @@ class ScenaBase(Scene):
                 nuovi |= self._nota("errore", f"fuori dalla zona sicura: {nome}")
             if v["pct0"] and v["tipo"] != "figura":
                 pct = v["pct0"] * m.height / v["h0"]
-                minimo = F["min_formula"] if v["tipo"] == "formula" else F["minimo"]
+                minimo = (F["min_formula"] if v["tipo"] == "formula"
+                          else F.get("min_codice", F["minimo"]) if v["tipo"] == "codice" else F["minimo"])
                 if pct < minimo - 0.05:
                     nuovi |= self._nota("errore", f"testo troppo piccolo ({pct:.1f}% < {minimo}%): {nome}")
             if v["tipo"] == "testo" and v["conta"] and self._opacita(m) > 0.5:
                 parole += v["parole"]
         if parole > F["parole_schermo"]:
             nuovi |= self._nota("errore", f"{parole} parole di testo a schermo (max {F['parole_schermo']})")
+        contenuti = [m for m in visti if m.vl["tipo"] != "etichetta" or m.vl.get("conta", True)]
+        if contenuti:
+            _, _, ay0, ay1 = self.area()
+            alto = max(self._box(m)[3] for m in contenuti)
+            basso = min(self._box(m)[2] for m in contenuti)
+            if not hasattr(self, "_occupazione"):
+                self._occupazione = []
+            self._occupazione.append(max(0.0, min(alto, ay1) - max(basso, ay0)) / max(ay1 - ay0, 1e-6))
         scritti = [m for m in visti if m.vl["tipo"] in ("testo", "formula", "etichetta", "codice", "figura")]
         for i in range(len(scritti)):
             a = self._box(scritti[i])
@@ -1144,10 +1374,10 @@ def scrivi_srt(segmenti, percorso):
 def scrivi_ass(segmenti, percorso, pw, ph):
     """Sottotitoli da bruciare nel verticale: 3-6 parole su una riga, sopra la zona coperta in basso."""
     a, b, s, d = FORMATI["9:16"]["sicura"]
-    corpo = int(ph * 0.03)
+    corpo = int(ph * 0.032)
     larg_utile = pw * (1 - s - d)
     max_car = int(larg_utile / (corpo * 0.56))
-    margine_v = int(ph * (b - 0.085))       # dentro la fascia tra contenuto (35%) e interfaccia (~25%)
+    margine_v = int(ph * (b - 0.105))       # nella fascia sotto il contenuto, sopra la barra di avanzamento
     ml, mr = int(pw * s), int(pw * d)
 
     def t_ass(t):
@@ -1287,6 +1517,7 @@ def estrai_fotogrammi(mp4, cartella, ogni=5.0, segmenti=None, per_foglio=6, log=
     for f in cartella.glob("foglio_*.png"):
         f.unlink()
     foto, prec, t_cambio, fermo = [], None, 0.0, (0.0, 0.0, 0.0)
+    vuoto, t_vuoto, piu_vuoto = False, 0.0, []       # tratti con pochissimo contenuto a schermo
     prossimo = ogni / 2
     with av.open(str(mp4)) as c:
         v = c.streams.video[0]
@@ -1296,6 +1527,15 @@ def estrai_fotogrammi(mp4, cartella, ogni=5.0, segmenti=None, per_foglio=6, log=
             t = i / fps
             if i % passo == 0:
                 picc = fr.to_ndarray(width=160, height=int(160 * v.height / v.width) // 2 * 2, format="gray").astype(np.int16)
+                hh = picc.shape[0]
+                corpo = picc[int(hh * 0.11): int(hh * 0.93)]           # senza testata e barra di avanzamento
+                inchiostro = (np.abs(corpo - int(np.median(corpo))) > 30).mean()
+                if inchiostro < 0.006 and not vuoto:
+                    vuoto, t_vuoto = True, t
+                elif inchiostro >= 0.006 and vuoto:
+                    vuoto = False
+                    if t - t_vuoto >= 4.0:
+                        piu_vuoto.append((t_vuoto, t))
                 if prec is not None and (np.abs(picc - prec) > 12).mean() > 0.0004:
                     if t - t_cambio > fermo[0]:
                         fermo = (t - t_cambio, t_cambio, t)
@@ -1307,6 +1547,8 @@ def estrai_fotogrammi(mp4, cartella, ogni=5.0, segmenti=None, per_foglio=6, log=
                 prossimo += ogni
         if t - t_cambio > fermo[0]:
             fermo = (t - t_cambio, t_cambio, t)
+        if vuoto and t - t_vuoto >= 4.0:
+            piu_vuoto.append((t_vuoto, t))
     try:
         font = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 17)
     except OSError:
@@ -1337,7 +1579,10 @@ def estrai_fotogrammi(mp4, cartella, ogni=5.0, segmenti=None, per_foglio=6, log=
     if log:
         log(f"  fotogrammi: {len(foto)} in {len(fogli)} fogli; schermo fermo al massimo {fermo[0]:.1f} s "
             f"(da {fermo[1]:.0f} a {fermo[2]:.0f} s)")
-    return dict(fogli=fogli, fermo=fermo)
+    if log:
+        for a, b in piu_vuoto:
+            log(f"  AVVISO: schermo quasi vuoto da {a:.0f} a {b:.0f} s ({b - a:.0f} s)")
+    return dict(fogli=fogli, fermo=fermo, vuoti=piu_vuoto)
 
 
 def pulisci_media(cartella=None):
@@ -1345,6 +1590,20 @@ def pulisci_media(cartella=None):
     c = Path(cartella or MEDIA)
     if c.exists():
         shutil.rmtree(c, ignore_errors=True)
+
+
+def scrivi_capitoli(segmenti, percorso):
+    """Indice del video con i tempi di inizio di ogni segmento (formato dei capitoli di YouTube)."""
+    righe = []
+    for s in segmenti:
+        if s.t0 is None:
+            continue
+        t = int(s.t0)
+        righe.append(f"{t // 60}:{t % 60:02d} {s.titolo or s.id}")
+    if righe:
+        righe[0] = "0:00" + righe[0][righe[0].index(" "):]
+    Path(percorso).write_text("\n".join(righe) + "\n", encoding="utf-8")
+    return righe
 
 
 def scrivi_report(percorso, righe):

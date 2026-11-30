@@ -9,6 +9,7 @@ schermo -> audio a -14 LUFS, sottotitoli, MP4 -> fotogrammi e report in qa/<slug
   --solo       rende solo i segmenti indicati (per correggere una scena); implica --prova
   --voce       prova un'altra voce (es. it-IT-GiuseppeMultilingualNeural)
   --solo-voce  sintetizza e controlla il copione, senza render
+  --senza-pronuncia  salta il controllo della pronuncia con Whisper (che gira con --solo-voce e nel finale)
 
 Python: C:/Users/admin/AppData/Local/Programs/Python/Python312/python.exe, con PYTHONUTF8=1.
 """
@@ -33,6 +34,7 @@ def main():
     ap.add_argument("--voce", default=None)
     ap.add_argument("--solo-voce", action="store_true")
     ap.add_argument("--tieni-media", action="store_true")
+    ap.add_argument("--senza-pronuncia", action="store_true")
     a = ap.parse_args()
     if a.solo:
         a.prova = True
@@ -82,6 +84,17 @@ def main():
         report.append(f"  {g.upper()}: {m}")
     if not problemi:
         report.append("  nessun problema")
+    if (a.solo_voce or not a.prova) and not a.senza_pronuncia:
+        print("  pronuncia: Whisper riascolta la voce...")
+        sospetti = vl.controlla_voce(segmenti, log=None)
+        report += ["", "PRONUNCIA (Whisper riascolta la voce: tratti diversi dal copione, da ascoltare;",
+                   "           le parole davvero storpiate vanno in pronuncia.json)"]
+        for sid, t, att, sen in sospetti:
+            riga = f"  [{sid} a {t:.1f} s] atteso «{att}» -> sentito «{sen}»"
+            print(riga)
+            report.append(riga)
+        if not sospetti:
+            report.append("  nessuna differenza")
     if a.solo_voce:
         vl.scrivi_report(cartella_qa / "report.txt", report)
         return
@@ -126,6 +139,7 @@ def main():
         vl.scrivi_ass(fatti, ass, vl.config.pixel_width, vl.config.pixel_height)
     vl.finalizza(video_muto, wav, mp4, ass=ass)
     n_srt = vl.scrivi_srt(fatti, dest_dir / f"{base}.srt")
+    capitoli = vl.scrivi_capitoli(fatti, dest_dir / f"{base}_capitoli.txt")
     if not a.prova:
         shutil.copyfile(percorso, dest_dir / f"{base}_copione.py")
     info = vl.info_mp4(mp4)
@@ -147,6 +161,9 @@ def main():
                f"  schermo fermo al massimo {fr['fermo'][0]:.1f} s (da {fr['fermo'][1]:.0f} a {fr['fermo'][2]:.0f} s)"]
     if fr["fermo"][0] > F["fermo_max"]:
         report.append(f"  AVVISO: schermo fermo oltre {F['fermo_max']:.0f} s")
+    for x0, x1 in fr.get("vuoti", []):
+        report.append(f"  AVVISO: schermo quasi vuoto da {x0:.0f} a {x1:.0f} s ({x1 - x0:.0f} s): riempi o accorcia")
+    report += ["", "CAPITOLI", *[f"  {c}" for c in capitoli]]
     vl.scrivi_report(cartella_qa / "report.txt", report)
     if not a.tieni_media:
         vl.pulisci_media(media)

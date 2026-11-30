@@ -1,0 +1,14 @@
+{
+  "_come": "parola scritta nel copione -> come la deve dire la voce. Chiavi in minuscolo, una parola sola. I sottotitoli mostrano la parola scritta. Aggiungi qui ogni parola che controlla_voce segnala storpiata e che Emanuele conferma a orecchio.",
+  "dijkstra": "Dèikstra",
+  "printf": "print f",
+  "scanf": "scan f",
+  "sizeof": "size of",
+  "struct": "strakt",
+  "typedef": "taip def",
+  "malloc": "em alloc",
+  "calloc": "si alloc",
+  "realloc": "ri alloc",
+  "stdio": "standard i o",
+  "sumsquares": "sum squares"
+}

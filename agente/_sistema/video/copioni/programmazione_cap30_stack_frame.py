@@ -47,7 +47,7 @@ class StackFrame(ScenaBase):
     META = dict(materia="programmazione", slug="cap30_stack_frame",
                 titolo="Lo stack frame e il modello della chiamata di funzione",
                 formato="16:9", voce="it-IT-GiuseppeMultilingualNeural", velocita=-4,
-                fonte="_sistema/bozze/programmazione_cap30.md")
+                fonte="_sistema/bozze/programmazione_cap30.md", capitolo=30)
 
     SEGMENTI = [
         Seg("aggancio", "La domanda",
