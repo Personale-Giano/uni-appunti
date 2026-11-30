@@ -9,7 +9,10 @@ schermo -> audio a -14 LUFS, sottotitoli, MP4 -> fotogrammi e report in qa/<slug
   --solo       rende solo i segmenti indicati (per correggere una scena); implica --prova
   --voce       prova un'altra voce (es. it-IT-GiuseppeMultilingualNeural)
   --solo-voce  sintetizza e controlla il copione, senza render
-  --senza-pronuncia  salta il controllo della pronuncia con Whisper (che gira con --solo-voce e nel finale)
+  --senza-pronuncia  salta il controllo della pronuncia con Whisper (subito con --solo-voce, in parallelo al render con --prova e nel finale)
+
+Voce: VIDEO_VOCE=offline (default, voce di Windows) | online (edge-tts) | auto (online se la rete risponde).
+La voce online non puo' piu' bloccarsi: se il servizio non risponde in 12 s si passa alla voce offline.
 
 Python: C:/Users/admin/AppData/Local/Programs/Python/Python312/python.exe, con PYTHONUTF8=1.
 """
@@ -38,8 +41,17 @@ def main():
     a = ap.parse_args()
     if a.solo:
         a.prova = True
+    T_INIZIO = time.time()
 
     import videolib as vl
+
+    modo_voce = os.environ.get("VIDEO_VOCE", "offline").lower()
+    if modo_voce in ("online", "auto"):
+        if vl.voce_online_ok():
+            vl.VOCE_OFFLINE = False
+        else:
+            vl.VOCE_OFFLINE = True
+            print("  la voce online non risponde (rete): uso la voce offline")
 
     percorso = Path(a.copione).resolve()
     spec = importlib.util.spec_from_file_location("copione_video", percorso)
@@ -55,10 +67,11 @@ def main():
     slug = meta["slug"]
     nome_qa = slug + ("_prova" if a.prova else "")
     cartella_qa = vl.QA_DIR / nome_qa
+    media = vl.MEDIA / nome_qa
     if cartella_qa.exists():
         shutil.rmtree(cartella_qa, ignore_errors=True)
     cartella_qa.mkdir(parents=True, exist_ok=True)
-    media = vl.MEDIA / nome_qa
+    tempi = []
     vl.imposta_formato(formato, prova=a.prova, media_dir=media)
     F = vl.F
     report = [f"VIDEO {slug}  formato {formato}  {'PROVA' if a.prova else 'FINALE'}  {time.strftime('%Y-%m-%d %H:%M')}", ""]
@@ -74,6 +87,7 @@ def main():
     tot = sum(s.durata + s.pausa_dopo for s in segmenti)
     parole = sum(s.n_parole for s in segmenti)
     print(f"  totale {tot:.0f} s, {parole} parole  ({time.time() - t0:.0f} s)")
+    tempi.append(("voce", time.time() - t0))
     report += ["COPIONE", f"  durata prevista {tot:.0f} s, {parole} parole, {len(segmenti)} segmenti"]
     for s in segmenti:
         report.append(f"  {s.id:<16} {s.durata:5.1f} s  {s.n_parole:3d} parole  "
@@ -84,17 +98,41 @@ def main():
         report.append(f"  {g.upper()}: {m}")
     if not problemi:
         report.append("  nessun problema")
-    if (a.solo_voce or not a.prova) and not a.senza_pronuncia:
-        print("  pronuncia: Whisper riascolta la voce...")
-        sospetti = vl.controlla_voce(segmenti, log=None)
-        report += ["", "PRONUNCIA (Whisper riascolta la voce: tratti diversi dal copione, da ascoltare;",
-                   "           le parole davvero storpiate vanno in pronuncia.json)"]
-        for sid, t, att, sen in sospetti:
+    # pronuncia: Whisper riascolta la voce. Con --solo-voce subito; con --prova e nel finale IN PARALLELO
+    # al render (Whisper e Manim usano parti diverse della CPU: costa quasi zero). In cache per audio.
+    pron = {}
+
+    def _pronuncia():
+        t1 = time.time()
+        try:
+            pron["sospetti"] = vl.controlla_voce(segmenti, log=None)
+        except Exception as e:                       # il controllo non deve mai fermare il video
+            pron["errore"] = str(e)
+        pron["t"] = time.time() - t1
+
+    def _scrivi_pronuncia():
+        tempi.append(("pronuncia" + (" (in parallelo)" if not a.solo_voce else ""), pron.get("t", 0)))
+        report.extend(["", "PRONUNCIA (Whisper riascolta la voce: tratti diversi dal copione, da ascoltare;",
+                       "           le parole davvero storpiate vanno in pronuncia.json)"])
+        if "errore" in pron:
+            report.append(f"  controllo non riuscito: {pron['errore']}")
+        for sid, t, att, sen in pron.get("sospetti", []):
             riga = f"  [{sid} a {t:.1f} s] atteso «{att}» -> sentito «{sen}»"
             print(riga)
             report.append(riga)
-        if not sospetti:
+        if not pron.get("sospetti") and "errore" not in pron:
             report.append("  nessuna differenza")
+
+    filo_pron = None
+    if not a.senza_pronuncia and not a.solo:
+        if a.solo_voce:
+            print("  pronuncia: Whisper riascolta la voce...")
+            _pronuncia()
+            _scrivi_pronuncia()
+        else:
+            import threading
+            filo_pron = threading.Thread(target=_pronuncia, daemon=True)
+            filo_pron.start()
     if a.solo_voce:
         vl.scrivi_report(cartella_qa / "report.txt", report)
         return
@@ -102,28 +140,38 @@ def main():
     # 2. render -------------------------------------------------------------
     print(f"2/4 render {vl.config.pixel_width}x{vl.config.pixel_height} a {vl.config.frame_rate} fps")
     t0 = time.time()
+    # (provato il 30 nov 2026: dividere il render in piu' processi non accelera su questo PC a 4 core:
+    #  il tempo va nelle copie degli oggetti fatte dalle animazioni, che ogni processo dovrebbe rifare)
     scena = Classe()
     scena.cartella_qa = cartella_qa
     scena.solo_segmenti = [x for x in a.solo.split(",") if x] or None
     scena.render()
-    t_render = time.time() - t0
     video_muto = Path(scena.renderer.file_writer.movie_file_path)
     durata = scena.time
+    qa = scena.qa
+    t_render = time.time() - t0
+    tempi.append(("render", t_render))
     print(f"  {durata:.1f} s di video in {t_render:.0f} s")
+    if filo_pron is not None:
+        if filo_pron.is_alive():
+            print("  aspetto la fine del controllo della pronuncia...")
+        filo_pron.join(timeout=15 * 60)
+        _scrivi_pronuncia()
 
     # 3. controllo dello schermo ---------------------------------------------
     print("3/4 controllo")
     report += ["", f"SCHERMO (render {t_render:.0f} s per {durata:.0f} s di video)"]
-    errori = [q for q in scena.qa if q[0] == "errore"]
-    for g, sid, t, msg, _ in scena.qa:
+    errori = [q for q in qa if q[0] == "errore"]
+    for g, sid, t, msg, *_ in qa:
         riga = f"  {g.upper()} [{sid} a {t:.1f} s] {msg}"
         print(riga)
         report.append(riga)
-    if not scena.qa:
+    if not qa:
         report.append("  nessun problema rilevato in automatico")
 
     # 4. finalizzazione -------------------------------------------------------
     print("4/4 audio, sottotitoli, MP4")
+    t0 = time.time()
     fatti = [s for s in segmenti if s.t0 is not None]
     wav = cartella_qa / "traccia.wav"
     vl.traccia_audio(fatti, durata, wav)
@@ -164,6 +212,9 @@ def main():
     for x0, x1 in fr.get("vuoti", []):
         report.append(f"  AVVISO: schermo quasi vuoto da {x0:.0f} a {x1:.0f} s ({x1 - x0:.0f} s): riempi o accorcia")
     report += ["", "CAPITOLI", *[f"  {c}" for c in capitoli]]
+    tempi.append(("audio, MP4, fotogrammi", time.time() - t0))
+    tot_min = (time.time() - T_INIZIO) / 60
+    report += ["", f"TEMPI (totale {tot_min:.1f} min)", *[f"  {n:<24} {x:6.0f} s" for n, x in tempi]]
     vl.scrivi_report(cartella_qa / "report.txt", report)
     if not a.tieni_media:
         vl.pulisci_media(media)
@@ -171,8 +222,9 @@ def main():
             vl.MEDIA.rmdir()
     print(f"\n{mp4}\n  {info['larghezza']}x{info['altezza']}, {info['durata_video']:.1f} s, {info['mb']:.1f} MB, "
           f"{lufs:.1f} LUFS\n  report: {cartella_qa / 'report.txt'}")
-    print(f"  problemi automatici: {len(errori)} errori, {len(scena.qa) - len([q for q in scena.qa if q[0] == 'errore'])} avvisi, "
+    print(f"  problemi automatici: {len(errori)} errori, {len(qa) - len(errori)} avvisi, "
           f"{len(problemi)} sul copione.  ORA GUARDA I FOTOGRAMMI.")
+    print(f"  tempo totale {tot_min:.1f} min: " + ", ".join(f"{n} {x:.0f} s" for n, x in tempi))
 
 
 if __name__ == "__main__":

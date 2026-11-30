@@ -22,6 +22,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
+
+# Whisper (faster-whisper) e' gia' scaricato: senza questo, a ogni caricamento interroga huggingface.co
+# e con la rete che va e viene puo' restare appeso.
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+
 from manim import *  # noqa: F401,F403  (il copione fa «from videolib import *»)
 from manim import config
 
@@ -252,21 +257,101 @@ def _mp3_a_pcm(mp3: Path):
     return np.frombuffer(r.stdout, dtype=np.int16).copy()
 
 
+# Voce offline di Windows (Microsoft Elsa) di default dal 30 nov 2026, su richiesta di Emanuele:
+# non serve la rete. VIDEO_VOCE=online torna a edge-tts (voce del copione).
+VOCE_OFFLINE = os.environ.get("VIDEO_VOCE", "offline").lower() != "online"
+
+
+def _offline(testo, velocita, mp3, js):
+    import tempfile
+    d = Path(tempfile.mkdtemp())
+    (d / "t.txt").write_text(testo, encoding="utf-8")
+    rate = max(-10, min(10, round(velocita / 10)))
+    r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                        str(Path(__file__).with_name("voce_offline.ps1")), str(d / "t.txt"),
+                        str(mp3), str(d / "p.txt"), str(rate)], capture_output=True)
+    if r.returncode != 0 or not mp3.exists():
+        raise RuntimeError("voce offline: " + r.stderr.decode("utf-8", "replace")[:400])
+    # I tempi di SpeakProgress non tornano con l'audio: le parole si allineano con Whisper.
+    with _LOCK_ASR:                                    # un solo Whisper alla volta (la voce va in parallelo)
+        parole = _allinea_whisper(mp3, testo)
+    js.write_text(json.dumps({"testo": testo, "voce": "offline", "velocita": velocita, "parole": parole},
+                             ensure_ascii=False, indent=0), encoding="utf-8")
+
+
+def _allinea_whisper(wav, testo):
+    """[[t, d, parola]] per ogni parola di `testo`, con i tempi presi da faster-whisper."""
+    global _modello_asr
+    import difflib
+    from faster_whisper import WhisperModel
+    if _modello_asr is None:
+        _modello_asr = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, _ = _modello_asr.transcribe(str(wav), language="it", word_timestamps=True, beam_size=1,
+                                      condition_on_previous_text=False)
+    sentite = [(w.start, w.end, w.word) for sg in segs for w in (sg.words or [])]
+    norma = lambda x: re.sub(r"[^\w]", "", x.lower())
+    scritte = testo.split()
+    tempi = [None] * len(scritte)
+    m = difflib.SequenceMatcher(None, [norma(w) for w in scritte], [norma(w[2]) for w in sentite], autojunk=False)
+    for op, i1, i2, j1, j2 in m.get_opcodes():
+        if op == "equal":
+            for k in range(i2 - i1):
+                tempi[i1 + k] = (sentite[j1 + k][0], sentite[j1 + k][1])
+        elif j2 > j1:  # stessi suoni scritti diversi (3x / tre ics): spalma il tratto sulle parole
+            t0, t1 = sentite[j1][0], sentite[j2 - 1][1]
+            n = i2 - i1
+            for k in range(n):
+                tempi[i1 + k] = (t0 + (t1 - t0) * k / max(n, 1), t0 + (t1 - t0) * (k + 1) / max(n, 1))
+    noti = [i for i, t in enumerate(tempi) if t]
+    if not noti:
+        raise RuntimeError("voce offline: Whisper non ha riconosciuto nulla")
+    for i in range(len(tempi)):
+        if tempi[i] is None:
+            prima = max([j for j in noti if j < i], default=None)
+            dopo = min([j for j in noti if j > i], default=None)
+            ta = tempi[prima][1] if prima is not None else 0.0
+            tb = tempi[dopo][0] if dopo is not None else ta + 0.35 * (i - (prima or 0))
+            pa = prima if prima is not None else -1
+            pb = dopo if dopo is not None else len(tempi)
+            fr = (i - pa) / (pb - pa)
+            t = ta + (tb - ta) * fr
+            tempi[i] = (t, t + max(0.1, (tb - ta) / (pb - pa)))
+    return [[t0, max(0.05, t1 - t0), w] for (t0, t1), w in zip(tempi, scritte)]
+
+
+TIMEOUT_VOCE = 25          # secondi massimi per un pezzo di voce online
+_LOCK_ASR = __import__("threading").Lock()
+
+
+def voce_online_ok(voce=VOCE, attesa=12):
+    """True se la voce online risponde entro «attesa» secondi (prova breve, non va in cache)."""
+    try:
+        audio, _ = asyncio.run(asyncio.wait_for(_edge("Prova.", voce, "+0%"), attesa))
+        return bool(audio)
+    except Exception:
+        return False
+
+
 def sintetizza_pezzo(testo, voce=VOCE, velocita=0, tentativi=5):
     """Voce per un pezzo di testo, con cache su disco. Ritorna (pcm int16, [[t, d, parola], ...])."""
     CACHE_AUDIO.mkdir(parents=True, exist_ok=True)
+    if VOCE_OFFLINE:
+        voce = "offline"
     k = _chiave(testo, voce, velocita)
     mp3, js, wav = CACHE_AUDIO / f"{k}.mp3", CACHE_AUDIO / f"{k}.json", CACHE_AUDIO / f"{k}.wav"
+    if VOCE_OFFLINE and not (mp3.exists() and js.exists()):
+        _offline(testo, velocita, mp3, js)
     if not (mp3.exists() and js.exists()):
         rate = f"{'+' if velocita >= 0 else '-'}{abs(int(velocita))}%"
         errore = None
-        for i in range(tentativi):
+        for i in range(min(tentativi, 3)):
             try:
-                audio, parole = asyncio.run(_edge(testo, voce, rate))
+                # timeout: senza, con la rete che va e viene edge-tts resta appeso per ore (30 nov 2026)
+                audio, parole = asyncio.run(asyncio.wait_for(_edge(testo, voce, rate), TIMEOUT_VOCE))
                 break
             except Exception as e:  # rete, servizio non ufficiale: si riprova
                 errore = e
-                time.sleep(2 * (i + 1))
+                time.sleep(1 + i)
         else:
             raise RuntimeError(f"Sintesi vocale fallita dopo {tentativi} tentativi ({errore}). "
                                "Serve la rete; i pezzi gia' fatti restano in cache.")
@@ -295,8 +380,32 @@ def scrivi_wav(percorso, pcm):
         w.writeframes(np.asarray(pcm, dtype=np.int16).tobytes())
 
 
+def _prepara_voce(segmenti, voce, velocita, log=print, fili=6):
+    """Sintetizza IN PARALLELO i pezzi non ancora in cache (poi sintetizza() li legge dalla cache)."""
+    from concurrent.futures import ThreadPoolExecutor
+    lavori, visti = [], set()
+    for s in segmenti:
+        v = s.voce or voce
+        vel = s.velocita if s.velocita is not None else velocita
+        for testo, _ in s.pezzi():
+            parlato, _c = _da_pronunciare(testo)
+            k = _chiave(parlato, "offline" if VOCE_OFFLINE else v, vel)
+            if k in visti or ((CACHE_AUDIO / f"{k}.mp3").exists() and (CACHE_AUDIO / f"{k}.json").exists()):
+                continue
+            visti.add(k)
+            lavori.append((parlato, v, vel))
+    if not lavori:
+        return
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=fili) as ex:
+        list(ex.map(lambda x: sintetizza_pezzo(*x), lavori))
+    if log:
+        log(f"  {len(lavori)} pezzi di voce nuovi in {time.time() - t0:.0f} s ({'offline' if VOCE_OFFLINE else 'online'})")
+
+
 def sintetizza(segmenti, voce=VOCE, velocita=0, log=print):
     """Riempie parole/durata/audio di ogni segmento (cache per pezzo)."""
+    _prepara_voce(segmenti, voce, velocita, log=log)
     for s in segmenti:
         v = s.voce or voce
         vel = s.velocita if s.velocita is not None else velocita
@@ -1204,9 +1313,30 @@ class ScenaBase(Scene):
 
     @staticmethod
     def _box(m):
-        return (m.get_left()[0], m.get_right()[0], m.get_bottom()[1], m.get_top()[1])
+        """(sinistra, destra, basso, alto) dai punti della famiglia, in un solo passaggio numpy
+        (stesso risultato di get_left/get_right/get_bottom/get_top, ma ~10 volte piu' veloce)."""
+        pts = [x.points for x in m.get_family() if len(getattr(x, "points", ()))]
+        if not pts:
+            return (m.get_left()[0], m.get_right()[0], m.get_bottom()[1], m.get_top()[1])
+        p = pts[0] if len(pts) == 1 else np.concatenate(pts)
+        return (float(p[:, 0].min()), float(p[:, 0].max()), float(p[:, 1].min()), float(p[:, 1].max()))
 
     def _controlla_schermo(self):
+        memo = {}
+        _box_lento = self._box
+
+        def _box_memo(m):
+            k = id(m)
+            if k not in memo:
+                memo[k] = _box_lento(m)
+            return memo[k]
+        self._box = _box_memo
+        try:
+            return self._controlla_schermo_dentro()
+        finally:
+            del self._box                    # torna il metodo statico della classe
+
+    def _controlla_schermo_dentro(self):
         visti, nuovi = [], False
         for top in self.mobjects:
             fam = top.get_family()

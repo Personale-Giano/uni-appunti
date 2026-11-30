@@ -26,8 +26,21 @@ $PY fai_video.py copioni/<file>.py --solo id1,id2   # solo alcuni segmenti (prov
 $PY fai_video.py copioni/<file>.py                  # finale 1080p in agente/video/<materia>/
 $PY fai_video.py copioni/<file>.py --voce it-IT-DiegoNeural --solo-voce   # confronto tra voci
 ```
-`--verticale` forza il 9:16 (di norma lo decide `META["formato"]`). La voce richiede la rete; la sintesi
-con le voci «Multilingual» è lenta la prima volta (2-4 minuti per un video di 5), poi è in cache.
+`--verticale` forza il 9:16 (di norma lo decide `META["formato"]`).
+
+**Velocità (dal 30 nov 2026; obiettivo: un video in meno di 30 minuti in tutto).**
+- *Voce*: `VIDEO_VOCE=offline` (default, voce di Windows, senza rete) | `online` (edge-tts) | `auto`.
+  In `online`/`auto` una prova di 12 s decide: se la rete non risponde si usa subito la voce offline.
+  Ogni pezzo online ha un timeout di 25 s (prima edge-tts poteva restare appeso per ore: è successo).
+  I pezzi nuovi si sintetizzano in parallelo (6 alla volta) e restano in cache.
+- *Whisper* (pronuncia e allineamento della voce offline) lavora senza rete (`HF_HUB_OFFLINE=1`: prima a
+  ogni caricamento interrogava huggingface.co). Il controllo della pronuncia gira **in parallelo al render**
+  (`--prova` e finale); con `--solo-voce` subito. Risultati in cache per audio: il finale non lo rifà.
+- *Render*: il controllo automatico dello schermo calcola i riquadri in un solo passaggio numpy e li
+  memorizza per chiamata. Provato e scartato (30 nov): dividere il render in più processi (nessun guadagno
+  su 4 core: il tempo va nelle copie degli oggetti che fanno le animazioni) e preset x264 più veloci (−3%).
+- Tempi misurati (video di 6,5 min, 1080p): voce offline nuova ~2,5 min, prova ~3 min, finale ~5 min.
+- Il report finisce con **TEMPI**: quanto è durato ogni passaggio.
 
 Dopo ogni render: leggere `qa/<slug>/report.txt` e **guardare** `qa/<slug>/fotogrammi/foglio_NN.png`
 (un fotogramma ogni 5 s, 3 s nel verticale, con sotto il tempo e le parole dette in quel momento) e
