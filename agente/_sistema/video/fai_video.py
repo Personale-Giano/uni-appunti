@@ -11,7 +11,7 @@ schermo -> audio a -14 LUFS, sottotitoli, MP4 -> fotogrammi e report in qa/<slug
   --solo-voce  sintetizza e controlla il copione, senza render
   --senza-pronuncia  salta il controllo della pronuncia con Whisper (subito con --solo-voce, in parallelo al render con --prova e nel finale)
 
-Voce: VIDEO_VOCE=offline (default, voce di Windows) | online (edge-tts) | auto (online se la rete risponde).
+Voce: VIDEO_VOCE=auto (default: online se la rete risponde, se no offline) | offline (voce di Windows) | online.
 La voce online non puo' piu' bloccarsi: se il servizio non risponde in 12 s si passa alla voce offline.
 
 Python: C:/Users/admin/AppData/Local/Programs/Python/Python312/python.exe, con PYTHONUTF8=1.
@@ -45,7 +45,9 @@ def main():
 
     import videolib as vl
 
-    modo_voce = os.environ.get("VIDEO_VOCE", "offline").lower()
+    # default «auto» dal 1 dic 2026 (scelta di Emanuele): voce online migliore quando la rete va,
+    # altrimenti subito quella offline. VIDEO_VOCE=offline per forzare la voce di Windows.
+    modo_voce = os.environ.get("VIDEO_VOCE", "auto").lower()
     if modo_voce in ("online", "auto"):
         if vl.voce_online_ok():
             vl.VOCE_OFFLINE = False
@@ -83,7 +85,18 @@ def main():
     mancanti = [s.id for s in segmenti if not hasattr(Classe, "seg_" + s.id)]
     if mancanti:
         sys.exit(f"Mancano i metodi seg_<id> per: {', '.join(mancanti)}")
-    vl.sintetizza(segmenti, voce=a.voce or meta.get("voce", vl.VOCE), velocita=meta.get("velocita", 0))
+    try:
+        vl.sintetizza(segmenti, voce=a.voce or meta.get("voce", vl.VOCE), velocita=meta.get("velocita", 0))
+    except RuntimeError as e:
+        if vl.VOCE_OFFLINE or modo_voce == "online":
+            raise
+        # la rete e' caduta a meta': si rifa' TUTTA la voce offline (mai due voci nello stesso video)
+        print(f"  voce online interrotta ({str(e)[:80]}): rifaccio tutta la voce offline")
+        vl.VOCE_OFFLINE = True
+        vl.sintetizza(segmenti, voce=a.voce or meta.get("voce", vl.VOCE), velocita=meta.get("velocita", 0))
+    voce_usata = "offline (Windows)" if vl.VOCE_OFFLINE else f"online ({a.voce or meta.get('voce', vl.VOCE)})"
+    print(f"  voce usata: {voce_usata}")
+    report.append(f"VOCE {voce_usata}")
     tot = sum(s.durata + s.pausa_dopo for s in segmenti)
     parole = sum(s.n_parole for s in segmenti)
     print(f"  totale {tot:.0f} s, {parole} parole  ({time.time() - t0:.0f} s)")
