@@ -235,11 +235,19 @@ def _chiave(testo, voce, velocita):
     return hashlib.sha1(f"{voce}|{velocita}|{testo}".encode("utf-8")).hexdigest()[:20]
 
 
-async def _edge(testo, voce, rate):
+async def _edge(testo, voce, rate, inattivita=None):
+    """Voce online. Se per «inattivita» secondi non arriva nulla si interrompe (rete appesa);
+    un pezzo lungo che continua ad arrivare, anche lentamente, non viene mai interrotto."""
     import edge_tts
+    inattivita = inattivita or TIMEOUT_INATTIVITA
     com = edge_tts.Communicate(testo, voce, rate=rate, boundary="WordBoundary")
     audio, parole = b"", []
-    async for ch in com.stream():
+    flusso = com.stream().__aiter__()
+    while True:
+        try:
+            ch = await asyncio.wait_for(flusso.__anext__(), inattivita)
+        except StopAsyncIteration:
+            break
         if ch["type"] == "audio":
             audio += ch["data"]
         elif ch["type"] == "WordBoundary":
@@ -319,7 +327,8 @@ def _allinea_whisper(wav, testo):
     return [[t0, max(0.05, t1 - t0), w] for (t0, t1), w in zip(tempi, scritte)]
 
 
-TIMEOUT_VOCE = 25          # secondi massimi per un pezzo di voce online
+TIMEOUT_INATTIVITA = 20    # secondi senza ricevere nulla -> la connessione e' appesa, si riprova
+TIMEOUT_VOCE = 300         # tetto assoluto per un pezzo (un pezzo lungo su rete lenta puo' durare minuti)
 _LOCK_ASR = __import__("threading").Lock()
 
 
@@ -332,7 +341,7 @@ def voce_online_ok(voce=VOCE, attesa=12):
         return False
 
 
-def sintetizza_pezzo(testo, voce=VOCE, velocita=0, tentativi=5):
+def sintetizza_pezzo(testo, voce=VOCE, velocita=0, tentativi=8):
     """Voce per un pezzo di testo, con cache su disco. Ritorna (pcm int16, [[t, d, parola], ...])."""
     CACHE_AUDIO.mkdir(parents=True, exist_ok=True)
     if VOCE_OFFLINE:
@@ -344,14 +353,14 @@ def sintetizza_pezzo(testo, voce=VOCE, velocita=0, tentativi=5):
     if not (mp3.exists() and js.exists()):
         rate = f"{'+' if velocita >= 0 else '-'}{abs(int(velocita))}%"
         errore = None
-        for i in range(min(tentativi, 3)):
+        for i in range(tentativi):           # rete che perde pacchetti: si riprova con pazienza (1 dic 2026)
             try:
                 # timeout: senza, con la rete che va e viene edge-tts resta appeso per ore (30 nov 2026)
                 audio, parole = asyncio.run(asyncio.wait_for(_edge(testo, voce, rate), TIMEOUT_VOCE))
                 break
             except Exception as e:  # rete, servizio non ufficiale: si riprova
                 errore = e
-                time.sleep(1 + i)
+                time.sleep(min(2 + 2 * i, 10))
         else:
             raise RuntimeError(f"Sintesi vocale fallita dopo {tentativi} tentativi ({errore}). "
                                "Serve la rete; i pezzi gia' fatti restano in cache.")
@@ -380,7 +389,7 @@ def scrivi_wav(percorso, pcm):
         w.writeframes(np.asarray(pcm, dtype=np.int16).tobytes())
 
 
-def _prepara_voce(segmenti, voce, velocita, log=print, fili=6):
+def _prepara_voce(segmenti, voce, velocita, log=print, fili=4):
     """Sintetizza IN PARALLELO i pezzi non ancora in cache (poi sintetizza() li legge dalla cache)."""
     from concurrent.futures import ThreadPoolExecutor
     lavori, visti = [], set()

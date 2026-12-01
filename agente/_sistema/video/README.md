@@ -29,9 +29,11 @@ $PY fai_video.py copioni/<file>.py --voce it-IT-DiegoNeural --solo-voce   # conf
 `--verticale` forza il 9:16 (di norma lo decide `META["formato"]`).
 
 **Velocità (dal 30 nov 2026; obiettivo: un video in meno di 30 minuti in tutto).**
-- *Voce*: `VIDEO_VOCE=auto` (default dal 1 dic) | `offline` (voce di Windows, senza rete) | `online` (edge-tts).
-  In `auto` una prova di 12 s decide: se la rete non risponde si usa subito la voce offline; se cade a metà
-  si rifà tutta la voce offline. Il report ha la riga `VOCE` con la voce usata.
+- *Voce*: `VIDEO_VOCE=online` (default dal 1 dic: la voce offline di Windows è inascoltabile) | `auto`
+  (online, se non risponde offline) | `offline`. Online: interruzione solo dopo 20 s senza ricevere nulla
+  (un pezzo lungo su rete lenta non va interrotto: il limite fisso di 25 s li faceva fallire tutti),
+  8 tentativi, 4 pezzi in parallelo, cache per pezzo; se non risponde per 2 minuti si ferma con un messaggio.
+  Il report ha la riga `VOCE` con la voce usata.
   Ogni pezzo online ha un timeout di 25 s (prima edge-tts poteva restare appeso per ore: è successo).
   I pezzi nuovi si sintetizzano in parallelo (6 alla volta) e restano in cache.
 - *Whisper* (pronuncia e allineamento della voce offline) lavora senza rete (`HF_HUB_OFFLINE=1`: prima a

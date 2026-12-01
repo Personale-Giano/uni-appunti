@@ -11,8 +11,8 @@ schermo -> audio a -14 LUFS, sottotitoli, MP4 -> fotogrammi e report in qa/<slug
   --solo-voce  sintetizza e controlla il copione, senza render
   --senza-pronuncia  salta il controllo della pronuncia con Whisper (subito con --solo-voce, in parallelo al render con --prova e nel finale)
 
-Voce: VIDEO_VOCE=auto (default: online se la rete risponde, se no offline) | offline (voce di Windows) | online.
-La voce online non puo' piu' bloccarsi: se il servizio non risponde in 12 s si passa alla voce offline.
+Voce: VIDEO_VOCE=online (default; ritenta, mai voce offline di nascosto) | auto (online, se no offline) | offline (Windows).
+La voce online non puo' piu' bloccarsi: timeout 25 s per pezzo, 8 tentativi; se non risponde per 2 min si ferma.
 
 Python: C:/Users/admin/AppData/Local/Programs/Python/Python312/python.exe, con PYTHONUTF8=1.
 """
@@ -45,12 +45,23 @@ def main():
 
     import videolib as vl
 
-    # default «auto» dal 1 dic 2026 (scelta di Emanuele): voce online migliore quando la rete va,
-    # altrimenti subito quella offline. VIDEO_VOCE=offline per forzare la voce di Windows.
-    modo_voce = os.environ.get("VIDEO_VOCE", "auto").lower()
+    # default «online» dal 1 dic 2026: Emanuele ha trovato la voce offline di Windows «inascoltabile,
+    # robotica». Con la rete che perde pacchetti la voce online funziona lo stesso ritentando (timeout 25 s
+    # per pezzo, 8 tentativi, pezzi fatti in cache). Se proprio non risponde per 2 minuti ci si FERMA con un
+    # messaggio chiaro: niente voce offline di nascosto. VIDEO_VOCE=auto (ripiega) o offline restano possibili.
+    modo_voce = os.environ.get("VIDEO_VOCE", "online").lower()
     if modo_voce in ("online", "auto"):
-        if vl.voce_online_ok():
+        t_prova = time.time()
+        ok = vl.voce_online_ok()
+        while not ok and modo_voce == "online" and time.time() - t_prova < 120:
+            print("  la voce online non risponde: riprovo...")
+            time.sleep(5)
+            ok = vl.voce_online_ok()
+        if ok:
             vl.VOCE_OFFLINE = False
+        elif modo_voce == "online":
+            sys.exit("La voce online non risponde da 2 minuti (rete). Riprova piu' tardi, oppure "
+                     "VIDEO_VOCE=offline per la voce di Windows (molto peggiore).")
         else:
             vl.VOCE_OFFLINE = True
             print("  la voce online non risponde (rete): uso la voce offline")
