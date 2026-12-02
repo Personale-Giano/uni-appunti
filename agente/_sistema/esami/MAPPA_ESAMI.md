@@ -19,7 +19,7 @@ Fonti: 15 prove da 10 quiz (150 domande, in `quiz_*.md`) e 15 sessioni da 2 prob
 | Funzioni, composizione, iniettiva/suriettiva | 15 + 11 + 7 | 2 + 1 + 1 | sì (cap. 10-20) |
 | Appartenenza e inclusione, ⊆ vs ∈ | **17** | 0 | sì (cap. 1-2) |
 | Prodotto cartesiano, operazioni sugli insiemi, insiemi | 12 + 9 + 8 | 2 + 2 | sì (cap. 1-4) |
-| Base 2 (e altre basi) | 8 | 1 | non in Mate discreta (c'è in Fondamenti, cap. 6) |
+| Base 2 (e altre basi) | 8 | 1 | non in Mate discreta (c'è in Fondamenti, cap. 3) |
 | Partizioni | 2 | 0 | sì (cap. 6-7) |
 | Relazioni, classi di equivalenza, induzione | **0** | **0** | sì (cap. 5, 7-9) |
 
