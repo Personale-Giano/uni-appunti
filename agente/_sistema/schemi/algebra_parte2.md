@@ -714,3 +714,224 @@ g_S(v₁, v₁) = 3   g_S(v₁, v₂) = 5   g_S(v₂, v₂) = 8
 - parallelo con gli endomorfismi: g ↔ T, S ↦ g_{S} ↔ A ↦ L_{A}, g_{I_{n}} euclideo ↔ L_{I_{n}} identità, [g]_{B} ↔ [T]^{B}_{B}
 ! Trabocchetto: in [T(v)]_{B} = [T]^{B}_{B}[v]_{B} il risultato è un vettore; in ᵗ[v]_{B}[g]_{B}[w]_{B} la matrice sta fra una riga e una colonna e il risultato è un numero. E [g]_{B} è sempre simmetrica, [T]^{B}_{B} no.
 > Vedi anche: Matrice associata a un prodotto scalare, Calcolare con la matrice associata
+
+# Congruenza e forme quadratiche
+
+## Cambio di base per un prodotto scalare {68}
+= Se S = [g]_{B} e S′ = [g]_{B′}, allora S′ = ᵗM · S · M, con M = [I_{V}]^{B′}_{B} la matrice del cambio di base (Prop. 20.1).
+- le colonne di M sono le coordinate dei vettori nuovi nella base vecchia, come per gli endomorfismi
+- si dimostra entrata per entrata: S′_{ij} = g(v′_{i}, v′_{j}) = ᵗ(M^{i}) · S · M^{j}, cioè (riga i di ᵗM) · S · (colonna j di M)
+- ᵗM S M è di nuovo simmetrica: ᵗ(ᵗM S M) = ᵗM ᵗS M = ᵗM S M
+- esempio: euclideo in B = {(1, 0), (1, 1)}: M = ( 1 1 ; 0 1 ) e ᵗM · I_{2} · M = ( 1 1 ; 1 2 )
+```
+S = ( 1 2 ; 2 3 ),  B′ = {(0, 1), (1, 1)},  M = ( 0 1 ; 1 1 ) = ᵗM
+S · M = ( 2 3 ; 3 5 )
+S′ = ᵗM · (S M) = ( 3 5 ; 5 8 )
+```
+! Trabocchetto: per gli endomorfismi A′ = M^{−1} A M, con l'inversa; per i prodotti scalari S′ = ᵗM S M, con la trasposta. In generale ᵗM ≠ M^{−1}.
+> Vedi anche: Matrice associata a un prodotto scalare, Matrice associata in basi diverse, Matrici congruenti
+
+## Matrici congruenti {68}
+= Due matrici simmetriche S, S′ ∈ S(n) sono **congruenti** se esiste M ∈ M(n) invertibile con S′ = ᵗM · S · M: descrivono lo stesso prodotto scalare in due basi diverse.
+- la congruenza è una relazione di equivalenza: riflessiva (M = I_{n}), simmetrica (con M^{−1}), transitiva (con MN)
+- det S′ = det(ᵗM) · det S · det M = (det M)^{2} · det S: det S e det S′ hanno lo **stesso segno**
+- esempio: ( 1 2 ; 2 3 ) ha det −1 e I_{2} ha det 1, quindi non sono congruenti
+- il docente aggiunge, senza dimostrarlo, che il numero di autovalori positivi e quello di autovalori negativi non cambiano
+```
+S = I₂,  M = ( 2 0 ; 0 1 ):  ᵗM · I₂ · M = ( 4 0 ; 0 1 ) = S′
+congruenti, ma det 1 ≠ 4, traccia 2 ≠ 5: non simili
+```
+! Trabocchetto: congruenti non vuol dire simili: il determinante cambia valore (qui da 1 a 4 = 2^{2} · 1), conserva solo il segno.
+> Vedi anche: Matrici simili, Cambio di base per un prodotto scalare, Teorema di Binet
+
+## Forma quadratica {69}
+= Una **forma quadratica** su ℝⁿ è un polinomio omogeneo di grado 2; quella associata a S ∈ S(n) è q_{S}(x) = g_{S}(x, x) = ᵗx S x (Def. 20.3).
+- **omogeneo**: tutti i monomi hanno lo stesso grado; x_{1}^{2} + x_{2} non lo è
+- si scrive sempre q(x) = Σ_{i} Σ_{j} a_{ij} x_{i} x_{j}: è g_{S} con y = x
+- regola pratica: il coefficiente di x_{i}^{2} è S_{ii}, quello di x_{i}x_{j} (i < j) è S_{ij} + S_{ji} = 2S_{ij}
+- esempio 3 × 3: S = ( 3 1 0 ; 1 1 5 ; 0 5 1 ) dà 3x_{1}^{2} + 2x_{1}x_{2} + x_{2}^{2} + x_{3}^{2} + 10x_{2}x_{3}
+```
+S = ( 3 2 ; 2 5 )
+q_S(x) = (x₁ x₂) · (3x₁ + 2x₂ ; 2x₁ + 5x₂) = 3x₁² + 4x₁x₂ + 5x₂²
+il 4 è 2 + 2: le due entrate fuori diagonale
+```
+> Vedi anche: Formula con le entrate di S, Dalla forma quadratica alla matrice
+
+## Dalla forma quadratica alla matrice {69}
+= Ogni forma quadratica q si scrive in modo unico come q = q_{S} con S **simmetrica** (Prop. 20.4): i quadrati vanno sulla diagonale, ogni coefficiente misto si divide a metà fra (i, j) e (j, i).
+- S_{ii} = a_{ii} e S_{ij} = S_{ji} = ½ a_{ij} per i < j
+- un termine che manca dà degli zeri nelle caselle corrispondenti
+- esempio: −x_{1}^{2} + 2x_{1}x_{2} + 4x_{1}x_{3} − x_{3}^{2} dà S = ( −1 1 2 ; 1 0 0 ; 2 0 −1 )
+- con matrici qualsiasi l'unicità si perde: anche ( 3 4 ; 0 5 ) dà 3x_{1}^{2} + 4x_{1}x_{2} + 5x_{2}^{2}
+! Trabocchetto: la metà non va dimenticata: x_{1}^{2} + 4x_{1}x_{2} + 3x_{2}^{2} ha matrice ( 1 2 ; 2 3 ), non ( 1 4 ; 4 3 ), che darebbe 8x_{1}x_{2}.
+> Vedi anche: Forma quadratica, Prodotto scalare da una matrice simmetrica
+
+## Definita positività con la forma quadratica {69}
+= g_{S} è definito positivo se e solo se q_{S}(x) > 0 per ogni x ≠ 0: basta studiare il segno di un solo polinomio.
+- per dire sì si completa il quadrato e si ottiene una somma di termini ≥ 0, nulla solo per x = 0
+- per dire no basta un x ≠ 0 con q_{S}(x) ≤ 0
+- controesempio: S = ( 1 −3 ; −3 0 ) dà q_{S} = x_{1}^{2} − 6x_{1}x_{2} e q_{S}(1, 1) = −5 < 0
+- da qui in poi si assume g definito positivo: serve per le lunghezze
+```
+q_S = 3x₁² + 4x₁x₂ + 5x₂² = 3(x₁ + ⅔x₂)² + (11/3)x₂²
+nullo solo per x₂ = 0 e x₁ = 0: definito positivo
+```
+> Vedi anche: Degenere e definito positivo, Forma quadratica
+
+# Norma, distanza e angolo
+
+## Norma {70}
+= Con g definito positivo, la **norma** di v è ‖v‖ = √g(v, v): la lunghezza del vettore misurata con g (Def. 20.6).
+![a sinistra Pitagora in ℝ² per v = (3, 4); a destra in ℝ³, con i triangoli rettangoli ORQ e OPQ](figure/alg/norma_pitagora.png)
+- serve g definito positivo, perché la radice deve essere di un numero > 0 per ogni v ≠ 0; ‖0‖ = 0
+- con il prodotto euclideo ‖(x_{1}, …, x_{n})‖ = √(x_{1}^{2} + … + x_{n}^{2}) è la lunghezza di Pitagora: ‖(3, 4)‖ = 5
+- in ℝ³ è Pitagora applicato due volte
+- con S = ( 2 1 ; 1 1 ): ‖e_{1}‖ = √2 e ‖(1, −1)‖ = √(2 − 2 + 1) = 1, mentre per l'euclideo valgono 1 e √2
+! Trabocchetto: la norma dipende dal prodotto scalare, non solo dal vettore: lo stesso vettore ha lunghezze diverse con g diversi.
+> Vedi anche: Prodotto scalare euclideo, Proprietà della norma, Definita positività con la forma quadratica
+
+## Proprietà della norma {70}
+= Per ogni v, w ∈ V e λ ∈ ℝ: ‖λv‖ = |λ| · ‖v‖, ‖v‖ > 0 se v ≠ 0, ‖v + w‖ ≤ ‖v‖ + ‖w‖ e |g(v, w)| ≤ ‖v‖ · ‖w‖ (Prop. 20.7).
+- **omogeneità**: g(λv, λv) = λ^{2} g(v, v) e √(λ^{2}) = |λ|, quindi ‖−v‖ = ‖v‖
+- **positività**: solo il vettore nullo ha lunghezza zero
+- **disuguaglianza triangolare**: si sviluppa ‖v + w‖^{2} = ‖v‖^{2} + 2g(v, w) + ‖w‖^{2} e si usa Cauchy-Schwarz
+- l'ordine delle dimostrazioni è 1, 2, 4, 3: Cauchy-Schwarz serve per la triangolare
+- v = (1, 2), w = (3, −1): ‖v + w‖ = √17 ≈ 4,12 ≤ √5 + √10 ≈ 5,40
+! Trabocchetto: la norma non è lineare, in generale ‖v + w‖ ≠ ‖v‖ + ‖w‖; e ‖λv‖ = |λ| ‖v‖, non λ‖v‖: una lunghezza non è mai negativa.
+> Vedi anche: Norma, Disuguaglianza di Cauchy-Schwarz
+
+## Disuguaglianza di Cauchy-Schwarz {70, 72}
+= Per ogni v, w ∈ V vale |g(v, w)| ≤ ‖v‖ · ‖w‖: il prodotto scalare, in valore assoluto, non supera il prodotto delle lunghezze.
+- idea: 0 ≤ ‖av + bw‖^{2} = a^{2}‖v‖^{2} + 2ab g(v, w) + b^{2}‖w‖^{2} per ogni a, b
+- con a = ‖w‖^{2} e b = −g(v, w) si ottiene 0 ≤ ‖w‖^{2} (‖v‖^{2}‖w‖^{2} − g(v, w)^{2})
+- si divide per ‖w‖^{2} > 0 e si prende la radice
+- esempio: v = (1, 2), w = (3, −1): |g(v, w)| = 1 ≤ √5 · √10 = √50
+- per v, w ≠ 0 dice che g(v, w) / (‖v‖ · ‖w‖) sta fra −1 e 1: permette di definire l'angolo
+! Trabocchetto: la divisione per ‖w‖^{2} richiede w ≠ 0; il caso w = 0 va trattato a parte (lì i due membri valgono 0).
+> Vedi anche: Proprietà della norma, Angolo fra due vettori
+
+## Distanza e metrica {71}
+= La **distanza** fra P e Q è d(P, Q) = ‖Q − P‖, la lunghezza del vettore che va da P a Q (Def. 20.10).
+![a sinistra la disuguaglianza triangolare; a destra la distanza fra P = (1, 2) e Q = (4, 6)](figure/alg/triangolare_distanza.png)
+- esempio euclideo: P = (1, 2), Q = (4, 6), Q − P = (3, 4), d(P, Q) = 5
+- proprietà: d(P, P) = 0 e d(P, Q) > 0 se P ≠ Q; d(P, Q) = d(Q, P); d(P, Q) ≤ d(P, R) + d(R, Q) (Prop. 20.11)
+- si dimostrano con positività, omogeneità (P − Q = (−1)(Q − P)) e triangolare della norma, spezzando Q − P = (R − P) + (Q − R)
+- **metrica**: qualunque funzione d : V × V → ℝ con queste tre proprietà
+- come la norma, dipende da g: con S = ( 2 1 ; 1 1 ) la distanza fra 0 e (1, −1) è 1, non √2
+> Vedi anche: Norma, Proprietà della norma
+
+## Angolo fra due vettori {71, 72}
+= L'**angolo** fra v, w ≠ 0 è l'unico ϑ ∈ [0, π] con cos ϑ = g(v, w) / (‖v‖ · ‖w‖) (Def. 20.12); Cauchy-Schwarz garantisce che esista.
+- il segno di cos ϑ è quello di g(v, w): positivo acuto, zero retto, negativo ottuso
+- con il prodotto euclideo coincide con l'angolo classico, quello della formula della fisica v • w = ‖v‖ · ‖w‖ · cos ϑ
+- euclideo, v = (1, 2), w = (3, −1): cos ϑ = 1/√50 ≈ 0,141, ϑ ≈ 81,9°
+- con S = ( 2 1 ; 1 2 ): g_{S}(e_{1}, e_{2}) = S_{12} = 1 e ‖e_{1}‖ = ‖e_{2}‖ = √2, quindi cos ϑ = 1/2 e ϑ = π/3
+- similarità coseno degli embedding: sim(x, y) = g(x, y) / (‖x‖ · ‖y‖), dipende solo dall'angolo
+! Trabocchetto: l'angolo dipende dal prodotto scalare: e_{1} ed e_{2} sono perpendicolari per l'euclideo, ma per g_{S} formano 60°. E servono v, w ≠ 0 e g definito positivo.
+> Vedi anche: Disuguaglianza di Cauchy-Schwarz, Prodotto scalare euclideo, Vettori e sottospazi ortogonali
+
+# Ortogonalità e proiezioni
+
+## Vettori e sottospazi ortogonali {72}
+= Due vettori sono **ortogonali** se g(v, w) = 0; due sottospazi U_{1}, U_{2} sono ortogonali se g(u_{1}, u_{2}) = 0 per **ogni** u_{1} ∈ U_{1} e u_{2} ∈ U_{2}.
+- per v, w ≠ 0 vuol dire angolo π/2; con la definizione g(v, w) = 0 il vettore nullo è ortogonale a tutti
+- con l'euclideo e_{i} • e_{j} = 0 per i ≠ j; con g_{S}, S = ( 2 1 ; 1 2 ), e_{1} ed e_{2} non lo sono
+- (a, b) • (−b, a) = −ab + ba = 0: per esempio (2, 1) e (−1, 2)
+- il piano z = 0 e l'asse z sono ortogonali: (x, y, 0) • (0, 0, z) = 0
+- per due sottospazi basta controllare i vettori di una base di ciascuno, per la bilinearità
+! Trabocchetto: per i sottospazi non basta una coppia: il piano z = 0 e Span(1, 0, 1) non sono ortogonali, anche se e_{2} ⟂ (1, 0, 1), perché e_{1} • (1, 0, 1) = 1.
+> Vedi anche: Angolo fra due vettori, Complemento ortogonale
+
+## Complemento ortogonale {73}
+= Il **complemento ortogonale** di U ≤ V è U^{⊥} = { v ∈ V | g(v, u) = 0 per ogni u ∈ U }: tutti i vettori perpendicolari a ogni vettore di U (Def. 21.3).
+![U = Span(2, 1) e U^{⊥} = Span(−1, 2) in ℝ² con il prodotto euclideo](figure/alg/complemento_r2.png)
+- U^{⊥} è un sottospazio (Prop. 21.4), anche senza g definito positivo
+- se g è definito positivo, U ∩ U^{⊥} = {0}: un vettore ortogonale a se stesso è nullo
+- in ℝ² euclideo, per (a, b) ≠ (0, 0): Span((a, b))^{⊥} = Span((−b, a))
+- calcolo: se U = Span(u_{1}, …, u_{k}), v ∈ U^{⊥} ⟺ g(v, u_{1}) = … = g(v, u_{k}) = 0, un sistema omogeneo con i generatori come righe
+```
+U = Span((1, 1, 0), (0, 1, 1)) in ℝ³
+x + y = 0,  y + z = 0  ⟹  U^⊥ = Span((1, −1, 1))
+dim U + dim U^⊥ = 2 + 1 = 3
+```
+! Trabocchetto: U^{⊥} non è il complementare insiemistico V ∖ U: è un sottospazio e contiene 0; in ℝ² il complemento di una retta è un'altra retta.
+> Vedi anche: Vettori e sottospazi ortogonali, Sistema omogeneo associato, Decomposizione ortogonale
+
+## Somma diretta di due sottospazi {74}
+= V = U_{1} ⊕ U_{2} se ogni v ∈ V si scrive in modo **unico** come u_{1} + u_{2}, con u_{1} ∈ U_{1} e u_{2} ∈ U_{2}.
+- criterio per due sottospazi: ogni v si scrive come u_{1} + u_{2} e U_{1} ∩ U_{2} = {0}
+- perché: da u_{1} + u_{2} = u_{1}′ + u_{2}′ segue u_{1} − u_{1}′ = u_{2}′ − u_{2}, che sta nell'intersezione ed è 0
+- se c'è w ≠ 0 in U_{1} ∩ U_{2}, allora 0 = 0 + 0 = w + (−w) e l'unicità salta
+- esempio: ℝ³ = (piano z = 0) ⊕ (asse z), con (x, y, z) = (x, y, 0) + (0, 0, z)
+! Trabocchetto: i piani z = 0 e y = 0 generano ℝ³, ma si intersecano nell'asse x: la loro somma non è diretta.
+> Vedi anche: Somma diretta e autospazi, Decomposizione ortogonale
+
+## Decomposizione ortogonale {74}
+= Se V ha dimensione finita e g è definito positivo, per ogni U ≤ V vale V = U ⊕ U^{⊥}: ogni v si spezza in un modo solo in un pezzo in U e uno in U^{⊥} (Teorema 21.8).
+- in particolare dim U + dim U^{⊥} = dim V
+- U ∩ U^{⊥} = {0} usa g definito positivo; l'esistenza della scrittura usa una base ortogonale di U (Gram-Schmidt), quindi la dimensione finita
+- per una retta U = Span(u) la scrittura è v = pr_{u}(v) + (v − pr_{u}(v))
+- il pezzo in U si chiama proiezione ortogonale di v su U
+! Trabocchetto: le due ipotesi servono entrambe, anche se alla lavagna non sono sempre scritte: g definito positivo e V di dimensione finita.
+> Vedi anche: Somma diretta di due sottospazi, Complemento ortogonale, Proiezione ortogonale
+
+## Proiezione ortogonale {74}
+= La **proiezione ortogonale** pr_{U}(v) è l'unico vettore di U tale che v − pr_{U}(v) ∈ U^{⊥}: l'«ombra» di v su U.
+![proiezione di v = (3, 1) sulla retta U = Span(1, 2): l'errore (2, −1) è perpendicolare a U](figure/alg/proiezione_minima.png)
+- è il punto di U più vicino a v: ‖v − pr_{U}(v)‖ ≤ ‖v − u‖ per ogni u ∈ U, con l'uguaglianza solo per u = pr_{U}(v) (Prop. 21.9)
+- si dimostra con Pitagora: se g(a, b) = 0, ‖a + b‖^{2} = ‖a‖^{2} + ‖b‖^{2}
+- v − pr_{U}(v) è l'**errore**; la distanza di v da U è ‖v − pr_{U}(v)‖
+- nelle applicazioni (machine learning) è il modo di correggere un dato minimizzando l'errore
+> Vedi anche: Decomposizione ortogonale, Proiezione su una retta, Distanza e metrica
+
+## Proiezione su una retta {74}
+= Se u ≠ 0 e U = Span(u), pr_{u}(v) = ( g(v, u) / g(u, u) ) · u = ( g(v, u) / ‖u‖^{2} ) · u (Prop. 21.5).
+- si cerca ku con g(v − ku, u) = 0, da cui k = g(v, u) / g(u, u)
+- k si chiama **coefficiente di Fourier** di v rispetto a u
+- se l'angolo è ottuso g(v, u) < 0 e pr_{u}(v) punta nel verso opposto a u: con v = (−3, 1) si ha pr_{u}(v) = (−1/5, −2/5)
+- se ‖u‖ = 1 il denominatore sparisce: pr_{u}(v) = g(v, u) · u
+```
+u = (1, 2), v = (3, 1):  g(v, u) = 5,  ‖u‖² = 5
+pr_u(v) = (5/5) · (1, 2) = (1, 2)
+errore (2, −1), con (2, −1) • (1, 2) = 0;  distanza √5
+```
+! Trabocchetto: il denominatore è ‖u‖^{2} = g(u, u), non ‖u‖.
+> Vedi anche: Proiezione ortogonale, Proiezione su un sottospazio
+
+## Basi ortogonali e ortonormali {75}
+= Una **base ortogonale** ha vettori ortogonali a due a due; è **ortonormale** se in più ognuno ha norma 1.
+- la base canonica di ℝⁿ è ortonormale per l'euclideo
+- vettori non nulli e ortogonali a due a due sono linearmente indipendenti
+- in una base ortogonale ogni coordinata è un coefficiente di Fourier: a_{i} = g(v, v_{i}) / g(v_{i}, v_{i}), senza risolvere sistemi (Prop. 21.6)
+- se la base è ortonormale, a_{i} = g(v, v_{i})
+```
+B = {(1, 1, 0), (−1, 1, 1), (1, −1, 2)}: prodotti a due a due nulli
+v = (3, −2, 5):  a₁ = 1/2,  a₂ = 0/3 = 0,  a₃ = 15/6 = 5/2
+(1/2)(1, 1, 0) + (5/2)(1, −1, 2) = (3, −2, 5)
+```
+! Trabocchetto: ortogonale non basta per ortonormale: ‖(1, 1, 0)‖ = √2, quindi questa B non è ortonormale.
+> Vedi anche: Coordinate in una base, Indipendenza lineare, Ortogonalizzazione di Gram-Schmidt
+
+## Proiezione su un sottospazio {75}
+= Se {w_{1}, …, w_{k}} è una base **ortogonale** di U, pr_{U}(v) = pr_{w_{1}}(v) + … + pr_{w_{k}}(v): si sommano le ombre sulle direzioni della base.
+- dimostrazione: la somma sta in U, e v meno la somma fa zero con ogni w_{j}, perché gli altri w_{i} sono ortogonali a w_{j}
+- è la parte che mancava alla decomposizione ortogonale: resta solo da sapere che una base ortogonale esiste sempre
+- esempio: U = Span((1, 1, 0), (0, 1, 1)), v = (1, 1, 1): pr_{U}(v) = (2/3, 4/3, 2/3)
+- l'errore (1/3, −1/3, 1/3) è multiplo di (1, −1, 1), che genera U^{⊥}; la distanza di v da U è 1/√3
+! Trabocchetto: con una base non ortogonale la formula sbaglia: sommare le proiezioni sui generatori (1, 1, 0) e (0, 1, 1) dà (1, 2, 1), non (2/3, 4/3, 2/3).
+> Vedi anche: Proiezione su una retta, Ortogonalizzazione di Gram-Schmidt
+
+## Ortogonalizzazione di Gram-Schmidt {75}
+= Da una base {v_{1}, …, v_{n}} si ottiene una base ortogonale dello stesso spazio togliendo a ogni vettore le sue ombre sui vettori già costruiti.
+![il primo passo: a v₂ si toglie la proiezione su u₁ = v₁, e resta u₂ perpendicolare a u₁](figure/alg/gram_schmidt.png)
+- u_{1} = v_{1}; u_{i} = v_{i} − Σ_{j<i} ( g(v_{i}, u_{j}) / g(u_{j}, u_{j}) ) · u_{j}
+- funziona perché u_{i} = v_{i} − pr_{W}(v_{i}), con W = Span(u_{1}, …, u_{i−1}), e u_{i} ≠ 0 per l'indipendenza dei v
+- per una base ortonormale si divide ogni u_{i} per ‖u_{i}‖
+```
+v₁ = (1, 1, 0), v₂ = (0, 1, 1), v₃ = (1, 0, 1)
+u₁ = (1, 1, 0)                         ‖u₁‖² = 2
+u₂ = v₂ − (1/2)u₁ = (−1/2, 1/2, 1)      ‖u₂‖² = 3/2
+u₃ = v₃ − (1/2)u₁ − (1/3)u₂ = (2/3, −2/3, 2/3)
+```
+! Trabocchetto: i denominatori sono le norme al quadrato dei vettori già ortogonalizzati u_{j}, non dei vettori di partenza v_{j}.
+> Vedi anche: Basi ortogonali e ortonormali, Proiezione su un sottospazio

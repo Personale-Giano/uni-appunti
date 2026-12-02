@@ -675,3 +675,198 @@ while (i < n && found == false) {
 - contare le frecce entranti e uscenti spesso risponde subito
 ! Trabocchetto: con ∨ al posto di ∧ la formula sull'immagine comune diventa vera; e in ∀x ∀y anche il caso x = y va controllato.
 > Vedi anche: Quantificatori annidati, Dimostrare o confutare un annidato, Funzione suriettiva
+
+# Circuiti e formule
+
+## Circuito combinatorio {53, 57}
+= Un **circuito combinatorio** ha l'uscita determinata solo dagli ingressi del momento: non ha memoria e non ha cicli. Se ha un ciclo e l'uscita dipende dallo **stato**, è **sequenziale**.
+![il circuito degli Esercizi 7-9 del §11.1: l'uscita y torna come secondo ingresso dell'AND](figure/fond/circuito_ciclo.png)
+- si ottiene **combinando** circuiti di base; un ciclo fa circolare un'informazione precedente, ed è così che nascono le memorie
+- porte di base: AND (punta smussata, il minimo dei due bit), OR (punta acuta, il massimo), NOT (triangolo con il pallino)
+- il «flip-flop fatto male» y = ¬(x ∧ y): con x = 0 si stabilizza su y = 1, con x = 1 oscilla senza fermarsi
+- all'esame: è combinatorio se, seguendo il verso delle frecce, non si torna mai a una porta precedente
+! Trabocchetto: due rami che si separano e poi si ritrovano non formano un ciclo: conta solo collegare un'uscita all'ingresso di una porta che sta prima.
+> Vedi anche: Circuiti sequenziali e flip-flop, Operazioni booleane e porte logiche
+
+## Dal circuito alla formula {53}
+= Ogni circuito combinatorio con una sola uscita si descrive con un'**espressione booleana**: si seguono i fili e si scrive, porta per porta, che cosa esce.
+- espressioni booleane: 0, 1, x_{1}, …, x_{n}, e poi (X), ¬X, X_{1} ∨ X_{2}, X_{1} ∧ X_{2}; x e ¬x sono **letterali**
+- senza parentesi ∧ si esegue prima di ∨
+- la formula si legge meglio del disegno, e due circuiti sono equivalenti se le formule hanno la stessa tavola di verità
+- dopo la traduzione conviene semplificare: con De Morgan ¬(¬x_{1} ∨ x_{2}) = x_{1} ∧ ¬x_{2}, da tre porte (NOT, OR, NOT) a due
+- una porta in meno, su miliardi di circuiti, vuol dire meno corrente, meno calore e meno usura
+> Vedi anche: Composizione e fan out, Formule equivalenti, Leggi di De Morgan
+
+## Composizione e fan out {53}
+= Collegare l'uscita di un circuito all'ingresso di un altro corrisponde a **sostituire** la variabile con la formula che le fornisce il valore.
+![l'uscita di C₁ entra in x₅ (con un fan out, perché x₅ si usa due volte) e l'uscita di C₂ entra in x₆](figure/fond/composizione_circuiti.png)
+- il **fan out** è il punto in cui un filo si biforca: nella formula la stessa variabile o sottoformula si scrive due volte
+- il fan out non è gratis: per duplicare il segnale serve corrente
+- la formula composta si allunga, perché la sottoformula si ricopia a ogni uso
+- con C₁ = ¬(x_{1} ∧ x_{2}), C₂ = ¬x_{3} ∨ x_{4}, C₃ = ¬((x_{5} ∧ x_{6}) ∨ x_{5}) si ottiene C = ¬((¬(x_{1} ∧ x_{2}) ∧ (¬x_{3} ∨ x_{4})) ∨ ¬(x_{1} ∧ x_{2}))
+- per assorbimento C₃ vale ¬x_{5}, quindi C = x_{1} ∧ x_{2}: il circuito C₂ non serve
+! Trabocchetto: la formula sostituita va messa tutta tra parentesi: con AND e OR mescolati l'ordine delle operazioni conta.
+> Vedi anche: Dal circuito alla formula, Dalla formula al circuito, Leggi di assorbimento
+
+## Dalla formula al circuito {53}
+= Si parte dalle sottoformule più interne e si costruisce il circuito a tappe, verso l'esterno.
+- prima conviene portare le negazioni davanti alle variabili, con De Morgan e cancellando le doppie negazioni
+- ogni uscita intermedia entra come ingresso della porta successiva
+- una variabile che compare due volte richiede un fan out su quella variabile
+- esempio del libro: (x_{1} ∧ (¬x_{2} ∨ x_{3})) ∨ x_{2}, con fan out su x_{2}; vale 0 solo per x_{1} = x_{2} = 0, quindi equivale a x_{1} ∨ x_{2}
+- il passaggio formula → circuito stampato è più complicato (dove mettere porte e fili sul piano): è un problema da ingegnere
+> Vedi anche: Composizione e fan out, Doppia negazione e proprietà della disgiunzione
+
+## Esercizi d'esame sui circuiti {57}
+= Due tipi di quiz: la **traduzione letterale** del circuito, porta per porta, oppure una formula **equivalente**, già semplificata.
+- traduzione letterale: si guarda il connettivo principale (l'ultima porta) e si scartano le opzioni che non lo hanno, poi si controllano gli argomenti
+- formula equivalente: si trascrive il circuito per esteso e lo si semplifica con De Morgan, associatività e commutatività, terzo escluso, limitazione, elemento neutro
+- una disgiunzione che contiene una formula e la sua negazione vale 1
+- per escludere un'opzione basta una riga: (a ∧ ¬c) ∨ (¬c ∧ b) e (¬c ∨ a) ∧ (¬c ∨ b) differiscono per a = b = c = 1 (0 contro 1)
+```
+a ∧ (¬(a ∧ c) ∨ (b ∨ c) ∨ ¬c)
+= a ∧ (¬a ∨ ¬c ∨ b ∨ c ∨ ¬c)     De Morgan
+= a ∧ 1                         c ∨ ¬c = 1, poi 1 + y = 1
+= a
+```
+! Trabocchetto: per l'equivalenza servono tutte le righe, per la non equivalenza ne basta una; e non va scartata l'opzione più corta: la semplificazione può essere drastica.
+> Vedi anche: Formule equivalenti, Tautologia e contraddizione, Leggi di limitazione
+
+# Algebre di Boole e certificati
+
+## Algebra di Boole {54}
+= Un'**algebra di Boole** (S, +, ·, ′, 0, 1) ha due elementi distinti 0 e 1, due operazioni + e ·, una negazione ′, e leggi associative, commutative, distributive, di identità e del complemento (Def. 11.3.1).
+- identità: x + 0 = x e x · 1 = x; complemento: x + x′ = 1 (terzo escluso) e x · x′ = 0 (non contraddizione)
+- esempio principale: i circuiti, (ℤ₂, ∨, ∧, ¬, 0, 1), con + = «oppure», · = «e», ′ = «non»
+- si scrive xy per x · y, e · si esegue prima di +
+- le leggi sono **corrette** (deducono solo equivalenze vere) e **complete** (deducono tutte le equivalenze vere), ma non dicono come trovare una prova né quanto è lunga
+! Trabocchetto: + non è la somma: fra i valori di verità 1 + 1 = 1, perché vero oppure vero è vero. E 0, 1 sono solo nomi.
+> Vedi anche: Le due leggi distributive, Algebra dei sottoinsiemi, Formule equivalenti
+
+## Le due leggi distributive {54}
+= x(y + z) = xy + xz, come fra i numeri; e x + yz = (x + y)(x + z), che fra i numeri è falsa ma per le formule vale.
+- la prima si verifica con la tavola: otto righe da 111 a 000, così non se ne dimentica nessuna
+- fra i numeri la seconda è falsa: con x = 2, y = 3, z = 5 si ha 2 + 15 = 17 e 5 · 7 = 35
+- la seconda si deduce dalla prima: si negano tutte le variabili, si negano i due lati, si usa De Morgan due volte, si cancellano le doppie negazioni
+- funziona perché De Morgan scambia ∧ e ∨, quindi trasforma una distributiva nell'altra
+- come circuiti: a ∨ (b ∧ c) ha 2 porte, (a ∨ b) ∧ (a ∨ c) ne ha 3 più un fan out su a
+> Vedi anche: Algebra di Boole, Leggi di De Morgan, Circuiti equivalenti
+
+## Circuiti equivalenti {54}
+= Due espressioni booleane sono **uguali** se danno lo stesso valore su tutti gli ingressi; due circuiti sono **equivalenti** se, con gli stessi ingressi, danno sempre la stessa uscita.
+- teorema: due circuiti sono equivalenti se e solo se le loro espressioni sono uguali (Teorema 11.2.7)
+- il valore della formula sugli ingressi è proprio l'uscita del circuito
+- «uguali» ed «equivalenti» sono relazioni di equivalenza
+- fra due circuiti equivalenti si sceglie in base a cosa si vuole risparmiare: porte, fan out, disposizione dei fili
+> Vedi anche: Formule equivalenti, Tavola di verità, Relazione di equivalenza
+
+## Algebra dei sottoinsiemi {55}
+= (P(U), ∪, ∩, ′, ∅, U) è un'algebra di Boole: l'unione fa da «oppure», l'intersezione da «e», il complemento da «non», il vuoto da 0 e l'universo da 1.
+- esempi di leggi: X ∪ ∅ = X, X ∩ U = X, X ∪ X′ = U, X ∩ X′ = ∅
+- un'uguaglianza fra insiemi è una doppia inclusione: x ∈ lato sinistro ⟺ x ∈ lato destro
+- si espandono le definizioni (∩ diventa ∧, ∪ diventa ∨) e si sostituiscono x ∈ X, x ∈ Y, x ∈ Z con p, q, r
+- resta la stessa legge della logica proposizionale, già verificata: p ∧ (q ∨ r) ⟺ (p ∧ q) ∨ (p ∧ r)
+> Vedi anche: Algebra di Boole, Insieme delle parti, Espandere le definizioni, Doppia inclusione
+
+## Certificato {55, 56}
+= Un **certificato** è una prova scritta come catena di espressioni, in cui ogni passo applica una sola legge a una sola sottoespressione; controllarlo è meccanico.
+- a ogni passo si sostituisce un lato di una legge con l'altro, in un verso o nell'altro (l'uguaglianza è simmetrica)
+- trovare la prova è difficile, controllarla è facile, anche se noioso
+- una prova può citare un teorema precedente, purché ne sia salvata la prova e questa non usi il teorema stesso
+- serve per equivalenze enormi (milioni di passi): una macchina produce il certificato, un'altra lo controlla
+```
+x = x + 0            identità
+  = x + xx′          non contraddizione, da destra a sinistra
+  = (x + x)(x + x′)  seconda distributiva
+  = (x + x)1         terzo escluso
+  = x + x            identità            (idempotenza)
+```
+! Trabocchetto: al passo 3 la macchina non «porta dentro» niente: controlla che x + xx′ sia il lato sinistro della distributiva con x, x, x′ al posto di x, y, z.
+> Vedi anche: Algebra di Boole, Principio di dualità
+
+## Principio di dualità {56}
+= Il **duale** di un'affermazione si ottiene scambiando + con · e 0 con 1; la negazione resta com'è (è **autoduale**). Il duale di un teorema è ancora un teorema (Teorema 11.3.10).
+- gli assiomi sono chiusi per dualità: il duale di x + 0 = x è x · 1 = x, quello del terzo escluso è la non contraddizione
+- le due leggi di De Morgan sono una il duale dell'altra: (x + y)′ = x′y′ e (xy)′ = x′ + y′
+- la prova duale si ottiene dualizzando ogni passo, ed è un nuovo certificato controllabile
+- dualizzando la prova di x = x + x si ottiene quella di x = x · x
+! Trabocchetto: dualizzando a mano basta dimenticare uno scambio perché il risultato sia sbagliato: a volte conviene rifare la prova da capo.
+> Vedi anche: Certificato, Leggi di De Morgan, Leggi di limitazione
+
+## Leggi di limitazione {56}
+= x + 1 = 1 e x · 0 = 0: «x oppure vero» è vero, «x e falso» è falso.
+- come circuito, x + 1 è un OR con un ingresso fisso a 1: l'uscita ignora x
+- la seconda è la duale della prima, con la stessa prova dualizzata
+- le leggi del Teorema 11.3.6: idempotenza, limitazione, assorbimento, involuzione (x′)′ = x, 0′ = 1 e 1′ = 0, De Morgan
+- ogni legge compare con la sua duale, tranne l'involuzione, che è duale di se stessa
+```
+x + 1 = (x + 1) · 1 = (x + 1)(x + x′)   identità, terzo escluso
+      = x + 1 · x′ = x + x′ · 1         seconda distributiva al contrario, commutativa
+      = x + x′ = 1                      identità, terzo escluso
+```
+> Vedi anche: Principio di dualità, Leggi di assorbimento
+
+## Leggi di assorbimento {56}
+= x + xy = x e x(x + y) = x: aggiungere a x una condizione che contiene già x non cambia niente.
+- a parole: «piove, oppure piove e fa freddo» equivale a «piove»
+- il trucco del certificato: si scrive x come x · 1, così si raccoglie «x ·» con la distributiva
+- la prova usa il teorema già dimostrato y + 1 = 1 (limitazione), dopo una commutativa
+- la seconda legge è la duale della prima
+```
+x + xy = x · 1 + xy = x(1 + y)    identità, prima distributiva al contrario
+       = x(y + 1) = x · 1 = x     commutativa, limitazione, identità
+```
+> Vedi anche: Leggi di limitazione, Composizione e fan out
+
+# Forme normali e connettivi completi
+
+## Funzione booleana {58}
+= Una funzione f : ℤ₂ⁿ → ℤ₂ è **booleana** se si può scrivere come un'espressione booleana nelle variabili x_{1}, …, x_{n} (Def. 11.4.2).
+- una tavola di verità con una sola uscita è una funzione: prende n valori di verità e ne restituisce uno
+- in un linguaggio di programmazione: prende n `bool` e restituisce un `bool`
+- con più uscite si risolve un'uscita alla volta e poi si fanno condividere gli ingressi
+- il teorema dei mintermini dice che **ogni** funzione ℤ₂ⁿ → ℤ₂ è booleana
+> Vedi anche: Mintermini e forma normale disgiuntiva, Tavola di verità
+
+## Mintermini e forma normale disgiuntiva {58}
+= Il **mintermine** di una riga è la congiunzione di tutte le variabili, negando quelle che lì valgono 0; la **forma normale disgiuntiva** è la disgiunzione dei mintermini delle righe in cui f vale 1.
+- il mintermine vale 1 solo nella sua riga: è la sua «carta d'identità»
+- quindi la disgiunzione vale 1 esattamente nelle righe giuste: ogni funzione si scrive con ∧, ∨, ¬ (Teorema 11.4.6)
+- se f vale sempre 0, la formula è la costante 0
+- è una soluzione di partenza, enorme: con 100 ingressi 2^{100} righe, circa 2^{99} mintermini di 100 letterali; poi si ottimizza
+- la versione duale è la forma normale congiuntiva, con i ~maxterm~
+```
+f = 1 nelle righe 111, 100, 010
+f = (x₁ ∧ x₂ ∧ x₃) ∨ (x₁ ∧ ¬x₂ ∧ ¬x₃) ∨ (¬x₁ ∧ x₂ ∧ ¬x₃)
+```
+! Trabocchetto: il mintermine è una congiunzione e contiene tutte le variabili: le condizioni devono valere contemporaneamente.
+> Vedi anche: Funzione booleana, Lo XOR con 5 o 4 porte
+
+## Lo XOR con 5 o 4 porte {58}
+= In forma normale disgiuntiva x ⊕ y = (x ∧ ¬y) ∨ (¬x ∧ y), con 5 porte; come «oppure, ma non tutti e due» x ⊕ y = (x ∨ y) ∧ ¬(x ∧ y), con 4.
+![lo XOR in forma normale disgiuntiva, con 5 porte, e come (x ∨ y) ∧ ¬(x ∧ y), con 4 porte](figure/fond/xor_cinque_quattro.png)
+- lo XOR vale 1 quando gli ingressi sono diversi: righe 10 e 01
+- la seconda formula ha una negazione in meno: un guadagno del 20%
+- il minimo dipende dai connettivi disponibili, cioè da cosa la tecnologia permette di stampare
+- **problema della minimizzazione**: negli anni '50 con metodi come Quine-McCluskey e le mappe di Karnaugh
+> Vedi anche: Mintermini e forma normale disgiuntiva, Xor ed equivalenza
+
+## Insieme completo di connettivi {59}
+= Un insieme di connettivi è **completo** (una **base**) se con i soli suoi connettivi si costruisce un circuito per qualunque funzione ℤ₂ⁿ → ℤ₂ (Def. 11.5.3).
+- {∧, ∨, ¬} è una base (forma normale disgiuntiva); anche {∧, ¬} e {∨, ¬}, con x ∨ y = ¬(¬x ∧ ¬y) e x ∧ y = ¬(¬x ∨ ¬y)
+- per dire che un insieme è completo basta definire i connettivi di una base già nota
+- per dire che non lo è serve una proprietà che tutti i suoi circuiti conservano e che una funzione non ha
+- {∧, ∨} non è una base: con tutti gli ingressi a 1 dà sempre 1, mentre ¬1 = 0
+- {⊕} non è una base: da x si ottengono solo x e 0 (x ⊕ x = 0), mai ¬x
+! Trabocchetto: lo XOR sembra potente, ma senza la costante 1 non dà la negazione: ¬x = x ⊕ 1 richiederebbe l'1, che i connettivi da soli non producono.
+> Vedi anche: Mintermini e forma normale disgiuntiva, Leggi di De Morgan, NAND e NOR
+
+## NAND e NOR {59}
+= Il **NAND** è x ↑ y = ¬(x ∧ y), che vale 0 solo con due 1; il **NOR** è x ↓ y = ¬(x ∨ y), che vale 1 solo con due 0. Ognuno da solo è una base.
+- negazione: ¬x = x ↑ x = x ↓ x, per l'idempotenza (un fan out su x verso i due ingressi)
+- con il NAND: x ∧ y = (x ↑ y) ↑ (x ↑ y) e x ∨ y = (x ↑ x) ↑ (y ↑ y)
+- con il NOR: x ∨ y = (x ↓ y) ↓ (x ↓ y) e x ∧ y = (x ↓ x) ↓ (y ↓ y)
+- NAND e NOR sono duali: le formule dell'uno sono quelle dell'altro con le frecce girate
+- nei disegni sono un AND e un OR con il pallino; il NAND è il più usato in pratica, perché è facile da realizzare con i transistor
+! Trabocchetto: x ↑ y = ¬(x ∧ y) è, per De Morgan, ¬x ∨ ¬y, non ¬x ∧ ¬y: quella è il NOR.
+> Vedi anche: Insieme completo di connettivi, Principio di dualità, Leggi di De Morgan

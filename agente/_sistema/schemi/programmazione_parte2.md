@@ -919,3 +919,353 @@ bool startswith(const char* str, const char* prefix) {
 ```
 ! Trabocchetto: con i `size_t` si scrive `i + subLen <= strLen`, non `i <= strLen - subLen`, e si controlla `strLen > 0` prima di `strLen - 1`: le sottrazioni andrebbero in wrap-around.
 > Vedi anche: Le funzioni di string.h, Intervallo semiaperto di indici, size_t e wrap-around
+
+# Matrici in laboratorio
+
+## Matrice rettangolare e VLA {lab 22}
+= Una **matrice rettangolare** ha tutte le righe della stessa lunghezza: è `ROWS × COLS`, con indici di riga in [0, ROWS) e di colonna in [0, COLS).
+- dimensione nota in compilazione: `int mat[ROWS][COLS];` e parametro `int m[ROWS][COLS]`, senza passare le dimensioni
+- dimensione nota in esecuzione (C99): `int mat[rows][cols];`, e rows e cols vanno passati **prima** della matrice
+- in entrambi i casi si passa il nome `mat`: la funzione lavora sull'originale; `const` per le funzioni che leggono soltanto
+- `mat[i]` è l'array della riga i, lungo cols; una colonna invece non è contigua e si percorre fissando j e ciclando sulle righe
+```c
+void fn(const size_t rows, const size_t cols,
+        int m[rows][cols]);
+fn(rows, cols, mat);            // chiamata
+fn_su_array(cols, mat[i]);      // una riga come array
+```
+! Trabocchetto: il C non controlla gli indici: in una 4 × 5, `mat[0][5]` non dà errore ma finisce sul primo elemento della riga 1.
+> Vedi anche: Matrice: dichiarazione e accesso, Passare una riga, Variable Length Array (VLA)
+
+## Impostare e confrontare righe e colonne {lab 23}
+= Con `#define ROWS 5` e `#define COLS 8` le funzioni di rettangolari.c ricevono solo la matrice; si scorre sempre righe fuori e colonne dentro.
+- matrici_uguali: verifica universale su tutte le coppie di indici, con la guardia `&& uguali` in tutti e due i cicli
+- imposta_riga fa variare l'indice di colonna; imposta_colonna fissa c e fa variare l'indice di riga
+- per un indice `size_t` basta il controllo `r < ROWS`: non può essere negativo
+- il `main` prova anche `r == ROWS` e `c == COLS`, il primo indice fuori: scopre i controlli sbagliati come `r <= ROWS`
+```c
+void imposta_colonna(int mat[ROWS][COLS], const size_t c, const int val) {
+    if (c < COLS)
+        for (size_t r = 0; r < ROWS; r++)
+            mat[r][c] = val;
+}
+```
+! Trabocchetto: `matA == matB` non confronta il contenuto ma gli indirizzi: serve il doppio ciclo.
+> Vedi anche: Matrice rettangolare e VLA, Verificare una proprietà su tutta la matrice
+
+## Matrice divisiva {lab 23}
+= Una riga ha un **elemento divisivo** in posizione j se tutti i suoi elementi sono divisibili per quello in posizione j; la matrice è **divisiva** se ogni riga ha almeno una posizione divisiva.
+- «per ogni riga esiste una posizione»: verifica universale sulle righe (sentinella `true`), ricerca lineare dentro (sentinella `false`)
+- la funzione sulla riga riceve l'array `mat[r]` e la posizione j
+- esempio: in `4 8 12 … 32` il 4 è divisivo; in `3 5 7 11 13 17 19 23` nessun elemento lo è
+- `x % d == 0` funziona anche con i negativi: −6 % 3 e 6 % −3 valgono 0
+```c
+bool trovato = false;
+for (size_t j = 0; j < COLS && !trovato; j++)
+    if (elem_div_riga(mat[r], j))
+        trovato = true;
+if (!trovato) tutte = false;
+```
+! Trabocchetto: con il divisore 0, `x % 0` è comportamento indefinito: il caso `d == 0` va trattato a parte (qui uno 0 è divisivo solo in una riga di zeri).
+> Vedi anche: Quantificatori annidati in due funzioni, Passare una riga
+
+## Matrice ragged {lab 24}
+= Una **matrice ragged** ha righe di lunghezze diverse: si realizza con una matrice `ROWS × COLS` e un array `rags[]`, e la riga r usa solo gli indici in [0, rags[r]).
+- è il modello dimensione-capacità riga per riga: COLS è la capacità, `rags[r]` la dimensione
+- media: somma diviso `rags[r]`, divisione reale perché il `size_t` viene convertito in `float`; minimo e massimo: due risultati, quindi due puntatori
+- il filtro sul posto tiene solo i valori fra min e max e aggiorna `rags[r]`: il `main` lo vede, perché un parametro array è un indirizzo
+- nel file iris.c dopo il filtro restano 19, 16 e 29 campioni (la slide riporta numeri diversi per Setosa e Virginica)
+```c
+size_t k = 0;
+for (size_t j = 0; j < rags[r]; j++)
+    if (mat[r][j] > min && mat[r][j] < max) { mat[r][k] = mat[r][j]; k++; }
+rags[r] = k;    // nuova lunghezza della riga
+```
+! Trabocchetto: i cicli su una riga si fermano a `rags[r]`, mai a COLS: oltre ci sono residui (qui degli zeri) che non sono dati.
+> Vedi anche: Modello dimensione-capacità, Riduzione sul posto, Parametri di uscita
+
+## Validare un Sudoku {lab 25}
+= Una griglia di **Sudoku** 9 × 9 è valida se ogni riga, ogni colonna e ognuno dei nove riquadri 3 × 3 contiene le cifre da 1 a 9 senza ripetizioni.
+- una sola funzione controlla un rettangolo di partenza (r0, c0), alto h e largo w, con un array `visto[N + 1]` di booleani
+- riga k: (k, 0) alta 1 e larga 9; colonna k: (0, k) alta 9 e larga 1; riquadro k: parte da `((k / 3) * 3, (k % 3) * 3)`
+- nove caselle e nove cifre: «nessuna ripetizione» basta già a dire «tutte presenti»
+- servono tutti e 27 i controlli: righe spostate di una posizione hanno righe e colonne valide ma riquadri no
+```c
+const int v = s[i][j];
+if (v < 1 || v > N || visto[v])
+    ok = false;          // cifra non valida o ripetuta
+else
+    visto[v] = true;
+```
+! Trabocchetto: il test `v < 1 || v > N` va prima di `visto[v]`: la cortocircuitazione evita di leggere fuori dall'array.
+> Vedi anche: Il valore come indice (frequenze), Cortocircuitazione
+
+## Righe e colonne pari e non negative {lab 25}
+= Una riga o colonna ha la proprietà se tutti i suoi elementi sono pari e ≥ 0: è una verifica universale.
+- per la riga i si passa `m[i]` a una funzione sugli array, con lunghezza cols
+- per la colonna serve una funzione che riceve la matrice, fissa j e scorre le righe
+- nell'esempio della slide la colonna 4 (4, −2, 0, 8) è tutta pari ma contiene −2, quindi non va
+```c
+bool pari_nonneg(const int x) {
+    return x >= 0 && x % 2 == 0;
+}
+```
+! Trabocchetto: in C anche −2 % 2 vale 0: senza `x >= 0` i negativi pari passerebbero il test.
+> Vedi anche: Quantificazione universale, Passare una riga
+
+## Sottomatrice e cambio treni {lab 25}
+= B è una **sottomatrice** di A se compare in A come blocco di righe e colonne consecutive, a partire da una posizione (r0, c0).
+- «esiste una partenza tale che per ogni riga»: ricerca lineare fuori, verifica universale dentro
+- fissata (r0, c0), ogni riga di B deve essere un prefisso di `A[r0 + i] + c0`, il puntatore alla colonna c0 della riga r0 + i
+- cambio treni: diretta se `mat[a][b] == 1`, con un cambio se esiste k con `mat[a][k] == 1` e `mat[k][b] == 1`
+- l'elemento (a, b) del prodotto della matrice per sé stessa conta proprio le città in cui si può cambiare
+```c
+for (size_t r0 = 0; r0 + br <= ar && !trovata; r0++)
+    for (size_t c0 = 0; c0 + bc <= ac && !trovata; c0++) {
+        bool ok = true;
+        for (size_t i = 0; i < br && ok; i++)
+            ok = prefisso(bc, A[r0 + i] + c0, B[i]);
+        trovata = ok;
+    }
+```
+! Trabocchetto: i limiti si scrivono con la somma, `r0 + br <= ar`: con i `size_t`, `ar - br` diventa enorme se B è più grande di A.
+> Vedi anche: Funzioni sulle stringhe senza string.h, Prodotto di matrici, size_t e wrap-around
+
+# Ricorsione
+
+## Funzione ricorsiva {53}
+= Una **funzione ricorsiva** chiama se stessa su un problema più piccolo dello stesso tipo, finché arriva a un **caso base** che si risolve direttamente.
+- motto: «fai il meno possibile e delega il resto, fino a ridurlo all'ovvio»; è fondata sul principio di induzione
+- deve esistere un caso di arresto, e ogni riduzione deve avvicinarsi a esso
+- **ricorsione lineare**: ogni chiamata ne genera al massimo un'altra, e le chiamate formano una catena
+- il fattoriale, n! = n × (n − 1)! con 0! = 1, si traduce riga per riga
+```c
+int fattoriale(int n) {
+    if (n == 0)
+        return 1;                    // caso base
+    return n * fattoriale(n - 1);    // passo induttivo
+}
+```
+! Trabocchetto: con n negativo la riduzione n − 1 si allontana dal caso base e si arriva allo stack overflow; con un `int` da 4 byte il risultato è giusto solo fino a 12!.
+> Vedi anche: Caso base e passo induttivo, Ricorsione nello stack
+
+## Caso base e passo induttivo {53, 54}
+= Il **caso base** ferma la catena con una **soluzione semplice**; il **passo induttivo** fa una **riduzione** e una **combinazione**.
+- riduzione: il problema si divide in una porzione minima, risolta subito, e nel resto, affidato a una nuova chiamata
+- combinazione: la porzione minima si unisce al risultato del resto
+- fattoriale: parametro n, caso base n = 0, soluzione semplice 1, riduzione n → n − 1, combinazione n × (n − 1)!
+- stessi ingredienti per somma dei primi n, potenza, conteggio e somma delle cifre (`n % 10` è l'ultima cifra, `n / 10` la toglie)
+```c
+int contaCifre(int n) {
+    if (n < 10)
+        return 1;                    // anche 0 ha una cifra
+    return 1 + contaCifre(n / 10);
+}
+```
+> Vedi anche: Funzione ricorsiva, Divide et impera
+
+## Ricorsione nello stack {54}
+= Ogni chiamata ricorsiva ha il suo **stack frame**, con i propri parametri e le proprie locali: il codice è uno solo, i dati sono separati.
+![gli stati dello stack per fatt = fattoriale(2): a sinistra l'espansione, a destra la contrazione](figure/prog/stack_fattoriale.png)
+- è la proprietà di indipendenza del codice: la `n` di `fattoriale(2)` e quella di `fattoriale(1)` sono due variabili diverse
+- le chiamate che aspettano il risultato della chiamata sottostante restano **sospese**
+- **profondità ricorsiva**: il numero di frame in sospeso insieme; per `fattoriale(n)` sono n + 1
+- lo **stack overflow** arriva quando lo stack supera la sua dimensione massima: caso base mancante o mai raggiunto
+! Trabocchetto: `fattoriale(-1)` chiama `fattoriale(-2)`, poi `fattoriale(-3)`…: nessuna chiamata ritorna e ogni chiamata aggiunge un frame.
+> Vedi anche: Stack frame, Espansione e contrazione, Record di attivazione
+
+## Espansione e contrazione {54}
+= Nella **catena di chiamate in espansione** lo stack cresce e si accumulano chiamate sospese; nella **catena di ritorni in contrazione**, dal caso base, ogni frame restituisce il risultato e si toglie.
+- in espansione non c'è ancora nessun risultato: si riduce e basta
+- la combinazione avviene in risalita: per `fattoriale(2)` le moltiplicazioni 1 · 1 e 2 · 1 si fanno tutte in salita
+- ricorsione e iterazione hanno lo stesso potere: ogni algoritmo ricorsivo si riscrive con un ciclo, e viceversa, purché ci sia uno stack per lo stato intermedio
+- il fattoriale iterativo è la produttoria 1 × 2 × … × n: il `for` fa le stesse moltiplicazioni che la ricorsione costruisce nello stack
+```c
+int prodotto = 1;
+for (int k = 1; k <= n; k++)
+    prodotto *= k;      // con n = 0 nessun giro: 1
+```
+> Vedi anche: Ricorsione nello stack, Prologo ed epilogo ricorsivi
+
+## Prologo ed epilogo ricorsivi {55}
+= Nella ricorsione lineare il **prologo** sono le istruzioni prima della chiamata ricorsiva, eseguite in discesa; l'**epilogo** quelle dopo, eseguite in risalita.
+- con un parametro n che scende: istruzione nel prologo → argomenti in ordine **decrescente**, nell'epilogo → **crescente**
+- stampaD (stampa nel prologo) dà `5 4 3 2 1 0`; stampaC (stampa nell'epilogo) dà `0 1 2 3 4 5`: cambia solo la posizione di una riga
+- oltre al parametro di ricorsione possono esserci parametri **di contesto** costanti: `multipliC(3, 4)` stampa `4 8 12`
+```c
+void stampaC(int n) {
+    if (n == 0) { printf("0 "); }
+    else {
+        stampaC(n - 1);         // prima scende
+        printf("%d ", n);       // epilogo: stampa in risalita
+    }
+}
+```
+! Trabocchetto: qui prologo ed epilogo sono le parti del codice prima e dopo la chiamata a se stessa, non la preparazione e la chiusura dello stack frame del cap. 31.
+> Vedi anche: Chiamata e ritorno: prologo ed epilogo, Espansione e contrazione, Ricorsione crescente su array
+
+## Test di primalità ricorsivo {55}
+= `primoR(m, d)` verifica che nessun d ∈ [2, m) divida m scorrendo i divisori in discesa: il «per ogni» diventa una **congiunzione ricorsiva**.
+- test d'ipotesi: H₀ «m è primo», cioè ∀d ∈ [2, m) d non divide m; H₁ «m è composto»
+- H₀(d) = (d non divide m) ∧ H₀(d − 1), con caso base d < 2 che restituisce `true`
+- la cortocircuitazione di `&&` ferma la catena al primo divisore: `primoR(9, 8)` si ferma a d = 3
+- per controllare tutto il dominio la ricorsione parte da d = m − 1
+```c
+bool primoR(int m, int d) {
+    if (d < 2)
+        return true;                         // nessun divisore rimasto
+    return (m % d != 0) && primoR(m, d - 1);
+}
+```
+! Trabocchetto: `primoR(1, 0)` fa scattare subito il caso base e dice «primo»: i casi m ≤ 1 li deve escludere l'involucro.
+> Vedi anche: Funzione involucro, Quantificazione universale, Cortocircuitazione
+
+## Funzione involucro {55, 57}
+= Una **funzione involucro** (wrapper) prepara la chiamata ricorsiva: imposta gli indici iniziali, gestisce i casi non validi e offre un'interfaccia semplice.
+- `primo(m)` restituisce `false` se m ≤ 1, altrimenti chiama `primoR(m, m - 1)`
+- l'involucro non è ricorsivo: è `primoR`, la funzione che chiama, a chiamare se stessa
+- negli algoritmi su array l'involucro chiama la ricorsiva con l'indice `i = 0`, o con [0, len)
+```c
+bool primo(int m) {
+    if (m <= 1) return false;   // casi non primi
+    return primoR(m, m - 1);    // inizializza d
+}
+```
+> Vedi anche: Test di primalità ricorsivo, Array come struttura ricorsiva
+
+## Ricorsione non lineare: Fibonacci {56}
+= Una ricorsione è **non lineare** (o ramificata) se il passo induttivo genera più di una chiamata: le chiamate formano un **albero**.
+![l'albero delle chiamate di fib(5): i sottoalberi colorati compaiono più volte](figure/prog/albero_fib.png)
+- F(0) = 0, F(1) = 1, F(n) = F(n − 1) + F(n − 2): due casi base, perché n − 2 da n = 1 scenderebbe sotto lo zero
+- molte chiamate si ripetono: `fib(5)` fa 15 chiamate, `fib(30)` 2 692 537, mentre un ciclo fa n − 1 somme
+- nello stack c'è solo il cammino dalla radice al nodo corrente: per `fib(5)` al massimo cinque frame; esplode il tempo, non lo stack
+```c
+int fib(int n) {
+    if (n == 0) return 0;              // caso base 1
+    if (n == 1) return 1;              // caso base 2
+    return fib(n - 1) + fib(n - 2);    // due chiamate
+}
+```
+! Trabocchetto: è «inefficiente ma elegante»: ricopia la definizione, ma ricalcola da capo ogni sottoalbero (`fib(2)` tre volte dentro `fib(5)`).
+> Vedi anche: Funzione ricorsiva, Ricorsione nello stack
+
+# Ricorsione su array e stringhe
+
+## Array come struttura ricorsiva {57}
+= Nella **ricorsione strutturale** un array è vuoto oppure è una **testa** seguita da una **coda**, che è ancora un array: array = [] | [x|xs].
+- caso base: array vuoto; riduzione: testa e coda; combinazione: risultato sulla coda unito alla testa
+- head([x|xs]) = x e tail([x|xs]) = xs sono **parziali**: sull'array vuoto non sono definite
+- sommaR([]) = 0 e sommaR([x|xs]) = x + sommaR(xs): sommaR([3,7,4]) = 3 + (7 + (4 + 0)) = 14
+- in C non si crea un nuovo array: si passa sempre lo stesso con un **indice di ricorsione** i, e la coda è «da i + 1 in poi»
+```c
+int sommaR(const size_t aLen, const int a[], size_t i) {
+    if (i == aLen)
+        return 0;                         // coda vuota
+    return a[i] + sommaR(aLen, a, i + 1); // testa + coda
+}
+int somma(const size_t aLen, const int a[]) { return sommaR(aLen, a, 0); }
+```
+> Vedi anche: Funzione involucro, Ricorsione crescente su array
+
+## Ricorsione crescente su array {57}
+= Nella **ricorsione crescente** la chiamata con indice i lavora su [i, aLen): caso base `i == aLen`, porzione minima `a[i]`, ricorsione su `i + 1`.
+- la lunghezza aLen − i scende di 1 a ogni passo e garantisce che il caso base arrivi
+- con l'indice che **sale**, il prologo visita l'array da sinistra a destra, l'epilogo da destra a sinistra
+- regola generale: il prologo segue l'ordine delle chiamate, l'epilogo l'ordine inverso
+- su [3, 7, 4] la stampa nel prologo dà `3 7 4`, quella nell'epilogo `4 7 3`
+```c
+void stampaArrayD_rec(const size_t aLen, const int a[], size_t i) {
+    if (i == aLen)
+        return;
+    stampaArrayD_rec(aLen, a, i + 1);
+    printf("%d ", a[i]);        // epilogo: ordine decrescente
+}
+```
+! Trabocchetto: con i numeri del cap. 55 il prologo dava l'ordine decrescente perché n scendeva; qui i sale e succede il contrario.
+> Vedi anche: Prologo ed epilogo ricorsivi, Array come struttura ricorsiva
+
+## Conteggio e minimo ricorsivi {58}
+= Stesso schema crescente, cambiano tre cose: il valore del caso base, il lavoro su `a[i]` e il modo di combinare.
+- conteggio: caso base 0, combinazione «1 se Cond(a[i]), più il conteggio della coda»; tipo di ritorno `size_t`
+- minimo: il caso base restituisce l'**elemento neutro** `INT_MAX`, perché min(x, `INT_MAX`) = x; per il massimo `INT_MIN`
+- `INT_MAX` e `INT_MIN` sono in `limits.h`; per i reali `INFINITY` è in `math.h`
+- con a = [4, −2, 7]: min(7, `INT_MAX`) = 7, min(−2, 7) = −2, min(4, −2) = −2
+```c
+int minArrayR(size_t aLen, const int a[], size_t i) {
+    if (i == aLen)
+        return INT_MAX;                     // elemento neutro
+    int tailMin = minArrayR(aLen, a, i + 1);
+    return (a[i] < tailMin) ? a[i] : tailMin;
+}
+```
+! Trabocchetto: su un array vuoto `minArray` restituisce `INT_MAX`, che non è un elemento: chi chiama deve controllare `aLen > 0`.
+> Vedi anche: Massimo di un array, Ricorsione crescente su array
+
+## Test universale ed esistenziale ricorsivi {58}
+= allR([]) = true e allR([x|xs]) = Cond(x) ∧ allR(xs); anyR([]) = false e anyR([x|xs]) = Cond(x) ∨ anyR(xs).
+- allR cerca un **controesempio**: sul dominio vuoto è vera per vacuità
+- anyR cerca un **testimone**: sul dominio vuoto è falsa, perché non ci sono testimoni
+- `&&` e `||` cortocircuitati fermano la ricorsione al primo controesempio o al primo testimone
+- `Cond` è un segnaposto: per compilare serve una funzione dichiarata prima, per esempio `bool Cond(int x) { return x >= 0; }`
+```c
+// passo induttivo delle due funzioni, dopo il caso base i == aLen
+return Cond(a[i]) && allR(aLen, a, i + 1);    // tutti
+return Cond(a[i]) || anyR(aLen, a, i + 1);    // almeno uno
+```
+! Trabocchetto: i valori del caso base sono opposti, `true` per allR e `false` per anyR: scambiarli dà la risposta sbagliata proprio sull'array vuoto.
+> Vedi anche: Quantificazione universale, Quantificazione esistenziale, Dominio vuoto
+
+## Ricerca ricorsiva del primo indice {58}
+= findFirstR restituisce il primo i con Cond(a[i]) vera, oppure il **valore sentinella** aLen se non c'è.
+- findFirst(a) = min{ i ∈ [0, aLen) | Cond(a[i]) }, con la convenzione min ∅ = aLen
+- trovato: k ∈ [0, aLen), Cond(a[k]) vera e falsa per ogni i < k; non trovato: k = aLen
+- è anyR che restituisce l'indice al posto di `true` e aLen al posto di `false`
+- con Cond «pari»: [3, 5, 8, 7] dà 2; [3, 5, 7] dà 3 = aLen
+```c
+size_t findFirstR(size_t aLen, const int a[], size_t i) {
+    if (i == aLen) return aLen;     // sentinella
+    if (Cond(a[i])) return i;       // trovato
+    return findFirstR(aLen, a, i + 1);
+}
+```
+> Vedi anche: Ricerca lineare, Test universale ed esistenziale ricorsivi
+
+## strlen ricorsiva {59}
+= Una stringa si accorcia da sola: la testa è `*s`, la coda è `s + 1`, e il caso base è il terminatore `'\0'`.
+- non servono lunghezza e indice: è la sentinella a dire dove finisce la stringa
+- strlenR("Ciao") = 1 + strlenR("iao") = … = 1 + 1 + 1 + 1 + 0 = 4
+- l'ultima chiamata riceve un puntatore al `'\0'`, cioè la stringa vuota
+```c
+size_t strlenR(const char* s) {
+    if (*s == '\0')
+        return 0;               // stringa vuota
+    return 1 + strlenR(s + 1);  // 1 + lunghezza del suffisso
+}
+```
+> Vedi anche: Stringa e terminatore, Le funzioni di string.h
+
+## Ricorsione su intervalli semiaperti {59}
+= Nella ricorsione su intervalli generali ogni chiamata lavora su [left, right) e lo **restringe**: il caso base è l'intervallo vuoto, left ≥ right.
+- crescente: si usa `a[left]` e si ricorre su [left + 1, right); decrescente: si usa `a[right-1]` e si ricorre su [left, right − 1)
+- mista: si può ricorrere su [left + 1, right), [left, right − 1) o [left + 1, right − 1)
+- la lunghezza right − left scende di 1 o di 2 a ogni passo; l'involucro parte da left = 0 e right = len
+- nella ricorsione mista si può arrivare a left = right + 1, che è comunque il caso base
+- ragionare per intervalli rende omogenei gli algoritmi e prepara la ricerca binaria, che taglia a metà
+! Trabocchetto: right è il primo indice escluso: l'ultimo elemento è `a[right-1]`, non `a[right]`.
+> Vedi anche: Intervallo semiaperto di indici, Ricorsione crescente su array, Palindroma con salti
+
+## Palindroma con salti {59}
+= palSkipR controlla se i soli caratteri alfanumerici di s[left, right) formano una palindroma, senza distinguere maiuscole e minuscole.
+- caso base: left ≥ right, `true`
+- se `s[left]` non è alfanumerico si salta a left + 1; se non lo è `s[right-1]` si salta a right − 1
+- se entrambi lo sono si confrontano con `tolower`: diversi → `false`, uguali → [left + 1, right − 1)
+- `isalnum` e `tolower` sono in `ctype.h`; «Ai lati d'Italia» risulta palindroma
+```c
+if (left >= right) return true;                       // vuoto
+if (!isalnum(s[left])) return palSkipR(s, left + 1, right);
+if (!isalnum(s[right - 1])) return palSkipR(s, left, right - 1);
+if (tolower(s[left]) != tolower(s[right - 1])) return false;
+return palSkipR(s, left + 1, right - 1);
+```
+! Trabocchetto: il caso base va controllato per primo: con right = 0, `right - 1` su un `size_t` darebbe un numero enorme.
+> Vedi anche: Ricorsione su intervalli semiaperti, Caratteri come numeri e ctype.h, size_t e wrap-around
