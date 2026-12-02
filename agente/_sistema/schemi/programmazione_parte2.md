@@ -391,7 +391,7 @@ for (ptrdiff_t i = N - 1; i >= 0; i--) {
 - due indici: `i` scorre la sorgente b, `aLen` è la prima posizione libera di a
 - gli elementi cambiano indice: con b = {18, 9, 30} e Cond «≥ 18», il 30 sta in b[2] e finisce in a[1]
 - alla fine `aLen` è il numero di elementi copiati
-- se la capacità non basta si segnala un **overflow logico**, per esempio ritornando `false` (come in selectInRange, cap. 38)
+- se la capacità non basta si segnala un **overflow logico**, per esempio ritornando `false` (come in selectInRange, cap. 16)
 ```c
 size_t aLen = 0;
 for (size_t i = 0; i < bLen && aLen < aCap; i++) {
@@ -510,7 +510,7 @@ a = NULL;
 int* leggiArray(size_t* out_n) {
     size_t n;
     scanf("%zu", &n);
-    int* a = malloc(n * sizeof(int));  // semplificato: qui andrebbe controllato a != NULL (cap. 43)
+    int* a = malloc(n * sizeof(int));  // semplificato: qui andrebbe controllato a != NULL (cap. 19)
     for (size_t i = 0; i < n; i++) scanf("%d", &a[i]);
     *out_n = n;
     return a;     // ok: il blocco vive nello heap
@@ -1101,7 +1101,7 @@ void stampaC(int n) {
     }
 }
 ```
-! Trabocchetto: qui prologo ed epilogo sono le parti del codice prima e dopo la chiamata a se stessa, non la preparazione e la chiusura dello stack frame del cap. 31.
+! Trabocchetto: qui prologo ed epilogo sono le parti del codice prima e dopo la chiamata a se stessa, non la preparazione e la chiusura dello stack frame del cap. 13.
 > Vedi anche: Chiamata e ritorno: prologo ed epilogo, Espansione e contrazione, Ricorsione crescente su array
 
 ## Test di primalità ricorsivo {55}
@@ -1181,7 +1181,7 @@ void stampaArrayD_rec(const size_t aLen, const int a[], size_t i) {
     printf("%d ", a[i]);        // epilogo: ordine decrescente
 }
 ```
-! Trabocchetto: con i numeri del cap. 55 il prologo dava l'ordine decrescente perché n scendeva; qui i sale e succede il contrario.
+! Trabocchetto: con i numeri del cap. 28 il prologo dava l'ordine decrescente perché n scendeva; qui i sale e succede il contrario.
 > Vedi anche: Prologo ed epilogo ricorsivi, Array come struttura ricorsiva
 
 ## Conteggio e minimo ricorsivi {58}

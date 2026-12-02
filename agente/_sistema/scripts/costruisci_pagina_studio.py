@@ -136,7 +136,7 @@ def capitoli_per_tema():
 
 # Schede generate dai riassunti: una per ogni Definizione/Teorema/Proposizione dei capitoli che non hanno già schede scritte a mano
 # (le schede in _sistema/flashcard arrivano fino a questi capitoli esclusi). L'id è quello del blocco: i progressi restano stabili.
-SCHEDE_AUTO_DA = {"Algebra lineare": 4, "Matematica discreta": 10, "Fondamenti Info": 6, "Programmazione": 9}
+SCHEDE_AUTO_DA = {"Algebra lineare": 4, "Matematica discreta": 10, "Fondamenti Info": 6, "Programmazione": 4}
 # etichetta vera («Definizione.», «Teorema (Binet):», «Definizione Formale:»), non la voce di un elenco («Definizione (function definition)…»)
 _ETICHETTA = re.compile(r"^\s*<strong>\s*(Definizione|Teorema|Proposizione|Lemma|Corollario)\b(?:\s+formale)?(?:\s*\([^)<]{1,40}\))?\s*(?:[.:]\s*</strong>|</strong>\s*[.:])\s*", re.I)
 _SUP = str.maketrans("0123456789+-−n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻ⁿ")
