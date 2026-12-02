@@ -58,9 +58,9 @@ TAG_TEMA = {
 PRIORITA = ["Permutazioni", "Gruppi e omomorfismi", "Aritmetica modulare e ℤ_N", "Combinatoria", "Funzioni", "Partizioni e relazioni", "Binario", "Insiemi", "Altro"]
 # Capitoli del Word di Mate discreta per tema (None = non ancora nel Word)
 TEMI = {t: {"capitoli": None} for t in PRIORITA}
-TEMI["Insiemi"]["capitoli"] = "cap. 1-3"
-TEMI["Partizioni e relazioni"]["capitoli"] = "cap. 6-9"
-TEMI["Funzioni"]["capitoli"] = "cap. 10-19"
+TEMI["Insiemi"]["capitoli"] = "cap. 1-2"
+TEMI["Partizioni e relazioni"]["capitoli"] = "cap. 4-5"
+TEMI["Funzioni"]["capitoli"] = "cap. 6-9"
 # Peso d'esame del tema (0..1), dalla tabella FREQ
 PESO_TEMA = {"Permutazioni": 0.0, "Aritmetica modulare e ℤ_N": 0.0, "Gruppi e omomorfismi": 0.0, "Combinatoria": 0.0, "Funzioni": 0.0, "Insiemi": 0.0, "Partizioni e relazioni": 0.0, "Binario": 0.0, "Altro": 0.0}
 PESO_FREQ = {"Permutazioni": [0, 6], "Aritmetica modulare e ℤ_N": [1, 2, 7], "Gruppi e omomorfismi": [3, 5], "Combinatoria": [4], "Funzioni": [8], "Insiemi": [9, 10], "Partizioni e relazioni": [11]}
@@ -136,7 +136,7 @@ def capitoli_per_tema():
 
 # Schede generate dai riassunti: una per ogni Definizione/Teorema/Proposizione dei capitoli che non hanno già schede scritte a mano
 # (le schede in _sistema/flashcard arrivano fino a questi capitoli esclusi). L'id è quello del blocco: i progressi restano stabili.
-SCHEDE_AUTO_DA = {"Algebra lineare": 10, "Matematica discreta": 21, "Fondamenti Info": 12, "Programmazione": 9}
+SCHEDE_AUTO_DA = {"Algebra lineare": 10, "Matematica discreta": 10, "Fondamenti Info": 12, "Programmazione": 9}
 # etichetta vera («Definizione.», «Teorema (Binet):», «Definizione Formale:»), non la voce di un elenco («Definizione (function definition)…»)
 _ETICHETTA = re.compile(r"^\s*<strong>\s*(Definizione|Teorema|Proposizione|Lemma|Corollario)\b(?:\s+formale)?(?:\s*\([^)<]{1,40}\))?\s*(?:[.:]\s*</strong>|</strong>\s*[.:])\s*", re.I)
 _SUP = str.maketrans("0123456789+-−n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻ⁿ")

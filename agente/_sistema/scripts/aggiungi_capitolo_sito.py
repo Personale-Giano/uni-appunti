@@ -80,6 +80,15 @@ CONT = "contenuti"  # cartella dei contenuti nel repo; con --spazio diventa spaz
 
 
 def figura(percorso, larg_cm, repo, prova=False):
+    if percorso.startswith("riuso:"):  # figura già sul sito (contenuti/img), riusata così com'è
+        nome = percorso[6:]
+        img = repo / CONT / "img" / nome
+        if not img.exists():
+            sys.exit(f"Figura da riusare non trovata: {img}")
+        from PIL import Image
+        with Image.open(img) as im:
+            w, h = im.size
+        return {"t": "fig", "src": nome, "w": int(round(float(larg_cm or 11) * 96 / 2.54)), "cx": w, "cy": h}
     img = Path(percorso)
     if not img.is_absolute():
         img = BASE / img

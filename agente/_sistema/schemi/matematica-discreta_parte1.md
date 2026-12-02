@@ -13,7 +13,7 @@
 ## Insieme vuoto e cardinalità {2}
 = L'**insieme vuoto** ∅ (o {}) è l'unico insieme senza elementi; la **cardinalità** |A| è il numero dei suoi elementi distinti.
 - ne esiste uno solo: due scatole vuote non hanno nulla che le distingua
-- |∅| = 0, |{a, b, c}| = 3; per gli insiemi infiniti, come ℕ, si scrive per ora |A| = ∞ (il cap. 25 li distingue)
+- |∅| = 0, |{a, b, c}| = 3; per gli insiemi infiniti, come ℕ, si scrive per ora |A| = ∞ (il cap. 12 li distingue)
 - ∅ è sottoinsieme di qualunque insieme: non ha elementi che possano violare l'inclusione
 - {∅} non è vuoto: è una scatola che contiene una scatola vuota, e ha un elemento
 ! Trabocchetto: |{∅}| = 1, non 0: ∅ ∈ {∅} come elemento.
@@ -521,10 +521,10 @@ MATEMATICA  10!/(2! · 2! · 3!) = 151 200   (M, T due volte; A tre)
 = Due domande decidono la formula: l'ordine conta? Le scelte si possono ripetere?
 - leggere il problema è la parte difficile; le formule sono semplici
 - ordine che conta: podio, colorare oggetti distinti, codici; ordine che non conta: coni gelato, sestine
-- le combinazioni con ripetizione (pasticcini in una vaschetta) si fanno a parte, dal capitolo 28
+- le combinazioni con ripetizione (pasticcini in una vaschetta) si fanno a parte, dal capitolo 14
 ```
                    ordine conta            ordine non conta
-con ripetizione    D^r n,k = n^k           capitolo 28
+con ripetizione    D^r n,k = n^k           capitolo 14
 senza ripetizione  D n,k = n!/(n−k)!       C n,k = n!/(k!(n−k)!)
 tutti, k = n       n!  (ordinamenti)       1
 ```

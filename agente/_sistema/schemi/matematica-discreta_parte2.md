@@ -467,7 +467,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 > Vedi anche: Numeri coprimi, Irriducibile implica primo
 
 ## Irriducibile implica primo {52}
-= Se n è irriducibile, allora è primo; con il cap. 47 si ha **n primo ⟺ n irriducibile**.
+= Se n è irriducibile, allora è primo; con il cap. 23 si ha **n primo ⟺ n irriducibile**.
 - prova: se n | a · b e n ∤ a, d = MCD(n, a) è 1 oppure |n|; |n| è escluso, quindi d = 1 e per il lemma n | b
 - in ℤ primi e irriducibili sono gli stessi: ±2, ±3, ±5, ±7, ±11, …
 - per riconoscere un primo si guardano i divisori; nelle prove si usa la proprietà sui prodotti
@@ -537,7 +537,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 - prova: a' = a + kN, b' = b + k'N danno a' + b' e a' · b' che differiscono da a + b e a · b per multipli di N
 - [2] = [8] e [5] = [11] in ℤ_{6}: 7 e 19 stanno in [1], 10 e 88 in [4]
 - con le congruenze: se a ≡ b e c ≡ d, allora a + c ≡ b + d e ac ≡ bd; 17 · 9 ≡ 5 · (−3) = −15 ≡ 9 (mod 12)
-! Trabocchetto: la buona definizione va dimostrata, non data per scontata: nel cap. 12 una regola simile non definiva una funzione.
+! Trabocchetto: la buona definizione va dimostrata, non data per scontata: nel cap. 6 una regola simile non definiva una funzione.
 > Vedi anche: Proprietà e tabelle di ℤ_N, ℤ_N e rappresentanti
 
 ## Proprietà e tabelle di ℤ_N {57}
