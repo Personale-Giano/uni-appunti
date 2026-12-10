@@ -1,109 +1,74 @@
-# 40. L'Invariante della Potenza
-## Un secondo ciclo, lo stesso schema
-La lezione 20 riprende gli invarianti di ciclo con un secondo esempio: il ciclo che calcola la potenza aⁿ con n moltiplicazioni. Il codice e la prova qui sotto sono quelli del quiz «Lezione 20: prove per induzione. Calcolo di a^n» su Moodle, proposto come prova da completare. Lo schema è identico a quello del fattoriale (cap. 39): si trova un invariante, lo si prova per induzione sul numero di esecuzioni del corpo, e alla fine lo si usa insieme alla condizione falsa del `while`. In fondo al capitolo lo stesso schema è applicato a un terzo ciclo, quello che calcola il quadrato di un numero, ripreso dagli appunti del docente.
+# 40. Multiplexer e demultiplexer
 
-## Il codice e l'invariante
-Sia a una variabile che contiene un numero reale qualunque e n una variabile che contiene un intero n ≥ 0 (indicati con le stesse lettere).
+## Il multiplexer a due ingressi
 
-```
-i = 0
-ris = 1
-while (i < n) {
-   i = i + 1
-   ris = ris * a
-}
-```
+Il decoder accende un filo ma non lascia passare dati. Si vuole invece **copiare in uscita il contenuto** di un filo scelto, come l'assegnazione y := x_{s}. Il caso più piccolo: due ingressi x₀ e x₁ (due bit, per esempio A e B) e un solo bit di controllo S.
 
-L'idea è semplice: `ris` parte da 1 e viene moltiplicato per a una volta a ogni giro, mentre i conta i giri fatti. Dopo i giri, in `ris` c'è a moltiplicato per sé stesso i volte.
+**Definizione.** Un **multiplexer** (o ~selettore~) con n bit di controllo ha 2^{n} ingressi di dati x₀, …, x_{2^{n}−1}, un'uscita y e n ingressi di controllo, che si leggono come un numero binario s. L'uscita è y = x_{s}: il dato scelto passa, gli altri vengono bloccati.
 
-**L'invariante** è: **i ≤ n e ris = aⁱ**.
+(In parole povere: è lo scambio ferroviario in cui arrivano più binari e ne esce uno solo. I controlli scelgono quale treno passa e gli altri restano fermi con il segnale rosso. Ciò che esce dipende dal treno: è proprio il suo contenuto, 0 o 1.)
 
-(In parole povere: in ogni momento `ris` contiene la potenza di a con esponente uguale al numero di moltiplicazioni già fatte, e il contatore non ha superato n. Con a = 3 e n = 4, dopo due giri i = 2 e ris = 9 = 3².)
+Con il solo controllo S: se S = 0 esce A, se S = 1 esce B. Il circuito è
 
-Il quiz divide la prova in due esercizi, uno per ciascuna parte della congiunzione: conviene fare lo stesso, perché le due parti si provano con argomenti diversi.
+y = (A ∧ ¬S) ∨ (B ∧ S)
 
-## Prima parte: ris = aⁱ
-Si procede per induzione sul numero di esecuzioni del corpo del `while`, scegliendo a ogni passo un valore i₀ per il contatore.
+- Se S = 0: ¬S = 1, quindi A ∧ 1 = A (1 è neutro per ∧); B ∧ 0 = 0, quindi y = A ∨ 0 = A.
+- Se S = 1: A ∧ 0 = 0 e B ∧ 1 = B, quindi y = 0 ∨ B = B.
 
-**Caso base.** Non si è mai eseguito il corpo: i valori sono i = 0 e ris = 1. Per la definizione di potenza a⁰ = 1, quindi con i₀ = 0 vale i = i₀ e ris = a^{i₀}.
+Il ¬S blocca A quando S = 1 e S blocca B quando S = 0: ogni ingresso viene «spento» con una congiunzione con 0. Tutti gli ingressi arrivano all'OR finale, ma tutti tranne uno valgono 0 e non contribuiscono. Al docente questa soluzione piace poco, perché sembra un trucco e non si generalizza in modo evidente: la costruzione generale è nella sezione seguente.
 
-**Caso induttivo.** Si suppone che dopo un certo numero di esecuzioni sia i = i₀ e ris = a^{i₀}, e che il corpo venga eseguito un'altra volta. Si eseguono nell'ordine i = i + 1 e ris = ris · a: si ottiene i = i₀ + 1 e ris = a^{i₀} · a. Per la definizione di potenza a^{i₀+1} = a^{i₀} · a, quindi, scegliendo come nuovo valore di i₀ il vecchio i₀ + 1, i nuovi valori soddisfano di nuovo i = i₀ e ris = a^{i₀}.
-
-Qui, a differenza del fattoriale, l'ordine delle due istruzioni del corpo non conta: `ris = ris * a` non usa i.
-
-**L'overflow.** Il quiz scrive «se questo calcolo non produce overflow». In matematica a^{i₀} · a è sempre a^{i₀+1}; in una variabile della macchina il prodotto può uscire dall'intervallo rappresentabile (cap. 8), e allora l'uguaglianza non vale più. La prova è corretta per i numeri, il programma lo è finché i valori ci stanno.
-
-**Il caso a = 0.** Per a = 0 e n = 0 il ciclo restituisce 1. È coerente con la convenzione 0⁰ = 1, che è quella usata dalla definizione a⁰ = 1 nel caso base.
-
-## Seconda parte: i ≤ n
-**Caso base.** Prima del ciclo i = 0, e poiché per ipotesi n ≥ 0, vale i ≤ n.
-
-**Caso induttivo.** Si suppone i ≤ n e che il corpo venga eseguito: allora il test i < n è vero. L'unica istruzione che tocca i è i = i + 1; da i < n, trattandosi di interi, segue i + 1 ≤ n, quindi per il nuovo valore di i vale ancora i ≤ n.
-
-È lo stesso argomento del cap. 39: l'invariante da solo direbbe solo i ≤ n, che non basta; è il test del `while`, vero perché il corpo viene eseguito, a garantire che l'incremento non porti oltre n.
-
-## Dalla prova alla correttezza
-Quando il ciclo termina, il test i < n è falso, quindi i ≥ n. Con i ≤ n si ottiene i = n, e la prima parte dell'invariante diventa ris = aⁿ: il ciclo ha calcolato la potenza.
-
-Per esempio, con a = 2 e n = 5, dopo 0, 1, 2, 3, 4, 5 esecuzioni del corpo le coppie (i, ris) sono (0, 1), (1, 2), (2, 4), (3, 8), (4, 16), (5, 32): a ogni passo ris = 2ⁱ. Alla fine il test 5 < 5 è falso e ris = 32 = 2⁵. Il ciclo termina sempre: i parte da 0, cresce di 1 a ogni giro e dopo n giri vale n. Nei termini del cap. 39, la funzione di terminazione è n − i: è un numero naturale per la parte i ≤ n dell'invariante e diminuisce di 1 a ogni giro.
-
-**L'ipotesi n ≥ 0.** Serve al caso base della seconda parte. Con n negativo il ciclo non parte e restituisce 1, che non è aⁿ (per esempio 2^{−1} = 1/2): come nel cap. 39, senza l'ipotesi sui valori in ingresso l'invariante non vale e il risultato è sbagliato.
-
-## La versione del libro
-Tra gli esercizi della sezione 2.4 il libro propone lo stesso calcolo con il contatore che parte da 1 (Esercizio 45). Il codice qui sotto è ricostruito dalla soluzione che il libro ne dà, perché il testo dell'esercizio non è tra le pagine disponibili:
+La tavola di verità completa avrebbe 2^{3} = 8 righe per tre ingressi, e già con due bit di controllo e quattro dati 2^{6} = 64 righe. Per questo si scrive una **tavola abbreviata**, che dice a parole quale ingresso va in uscita:
 
 ```
-i = 1
-pow = 1
-while (i <= n) {
-   pow = pow * a
-   i = i + 1
-}
+ s1 s0 | y
+  0  0 | x0
+  0  1 | x1
+  1  0 | x2
+  1  1 | x3
 ```
 
-Qui l'invariante è **i ≤ n + 1 e pow = a^{i−1}**, con n ≥ 0: il contatore è sempre «uno avanti» rispetto al numero di moltiplicazioni fatte. (Il libro scrive solo pow = a^{i−1}; la parte i ≤ n + 1 serve per concludere, come i ≤ n nel ciclo del quiz.) All'inizio i = 1 ≤ n + 1 perché n ≥ 0, e pow = 1 = a⁰ = a^{1−1}; se l'invariante vale e i ≤ n, il corpo dà pow = a^{i−1} · a = aⁱ e poi aumenta i di 1, quindi vale di nuovo pow = a^{i−1} e i ≤ n + 1. All'uscita il test i ≤ n è falso, cioè i > n, e con i ≤ n + 1 si ottiene i = n + 1: allora pow = aⁿ. Come per la variante del fattoriale nel cap. 39, cambiare il punto di partenza del contatore cambia la formula dell'invariante, non l'idea.
+(Non è una vera tavola di verità: «x0» vuol dire «il valore che c'è sul filo x0», che può essere 0 o 1. I lucidi scrivono s = s₀s₁ con s₀ cifra più significativa; qui s₁ è la più significativa.)
 
-## Un terzo ciclo: il quadrato
-Gli appunti del docente, dopo la divisione intera (cap. 39), usano la stessa tecnica su un ciclo che calcola il quadrato di un numero naturale N senza fare nemmeno una moltiplicazione tra variabili: solo somme e un raddoppio. Questa volta, dice il docente, l'invariante non serve a controllare un programma già scritto ma a **costruirlo**: prima si decide che cosa deve restare vero, poi si scrive il corpo in modo che lo conservi.
+## Il multiplexer costruito da un decoder
 
-La condizione di ingresso è N ≥ 0. Si usano due variabili: X, un contatore che sale da 0 a N, e Y, che conterrà il risultato. La condizione di uscita è Y = X · X e X = N, cioè Y = N · N. L'invariante scelto è la prima metà della condizione di uscita:
+**Proposizione.** Un multiplexer a n bit di controllo si ottiene da un decoder con n ingressi, congiungendo ogni uscita D_{i} con il dato x_{i} corrispondente e raccogliendo tutti i risultati con un OR:
 
-**Y = X · X**
+y = (D₀ ∧ x₀) ∨ (D₁ ∧ x₁) ∨ … ∨ (D_{2^{n}−1} ∧ x_{2^{n}−1})
 
-L'idea è far salire X di 1 alla volta tenendo sempre in Y il quadrato del valore corrente di X. Quando X passa a X + 1, il quadrato passa da X · X a (X + 1) · (X + 1) = X · X + 2 · X + 1: per rimettere a posto Y basta quindi aggiungergli 2 · X + 1. Da qui il codice:
+(In parole povere: il decoder accende il filo giusto, e l'AND con il dato lascia passare soltanto il dato di quel filo.)
+
+Con il decoder acceso su i, tutti i D_{j} con j ≠ i valgono 0 e le loro congiunzioni valgono 0; D_{i} vale 1 e la sua congiunzione vale x_{i}. L'OR di tanti 0 e di x_{i} dà x_{i}, quindi y = x_{i}.
+
+**Esempio (8 ingressi, controlli A, B, C).** Con ABC = 101 solo D₅ vale 1 e la congiunzione D₅ ∧ x₅ lascia passare il dato x₅. Le altre sette congiunzioni valgono 0 e l'OR finale invia x₅ in uscita: se x₅ = 1 esce 1, se x₅ = 0 esce 0 . Vale anche con 4 ingressi e 2 controlli. (I lucidi chiamano D₀, …, D₇ i dati del multiplexer e F l'uscita; qui i dati sono x_{i} e l'uscita è y, per non confonderli con le uscite D_{i} del decoder.)
+
+(Osservazione nostra: se i dati x_{i} sono costanti 0 o 1, il multiplexer realizza una qualunque tavola di verità a n variabili; è la forma normale disgiuntiva del capitolo 37.)
+
+Il costo è alto: si aggiunge a ogni AND del decoder un ingresso (il dato x_{i}) e si raccolgono le 2^{n} uscite con un OR grande. Il docente fa notare che le formule sono pesanti per un umano ma «hanno perfettamente senso per una macchina».
+
+## Multiplexer su parole
+
+Questi circuiti trattano un solo bit. Un dato vero ha 32 o 64 bit, quindi si usano 32 o 64 multiplexer in parallelo, con gli **stessi** controlli: i controlli scelgono quale parola passa e ogni multiplexer copia un bit. Un multiplexer «da 64 linee» ha, per esempio, due ingressi da 64 linee, un'uscita da 64 linee e un solo controllo, che sceglie quale delle due parole inviare in uscita.
+
+Nell'ALU il multiplexer fa due lavori:
+- **sceglie quale operazione** mandare in uscita: tutte le operazioni vengono calcolate (AND, OR, somma…) e il controllo lascia passare solo il risultato di quella richiesta;
+- **sceglie quali dati** usare come ingressi, per esempio quali registri o aree di memoria contengono A e B.
+
+## Il demultiplexer
+
+**Definizione.** Un **demultiplexer** è il circuito duale: ha un solo dato in ingresso x, n bit di controllo che formano un numero s e 2^{n} uscite y₀, …, y_{2^{n}−1}. Il dato va sull'uscita scelta, mentre tutte le altre valgono 0: y_{s} = x e y_{j} = 0 per j ≠ s.
+
+(In parole povere: è lo scambio visto dall'altra parte. Arriva un solo treno e il controllo decide su quale binario di uscita farlo andare.)
+
+Per esempio con s = 2 e due bit di controllo, x passa in y₂ e le altre tre uscite sono 0. Serve nell'ALU per **scegliere dove scrivere il risultato** (per C = A − B, nell'area di memoria che rappresenta C). Il docente non ne approfondisce il circuito. (Osservazione nostra: si ottiene da un decoder con y_{i} = D_{i} ∧ x.)
+
+## Riepilogo
 
 ```
-X = 0
-Y = 0
-while (X < N) {
-   Y = Y + 2 * X + 1
-   X = X + 1
-}
+decoder        n controlli          ->  2^n uscite, una sola a 1 (costante)
+multiplexer    n controlli, 2^n dati ->  1 uscita = il dato scelto
+demultiplexer  n controlli, 1 dato   ->  2^n uscite, il dato va solo in quella scelta
 ```
 
-Come nei cicli precedenti conviene aggiungere all'invariante la parte **X ≤ N**: gli appunti la usano nella conclusione («sempre X ≤ N») senza metterla nella formula.
+Con decoder, multiplexer e demultiplexer si traducono in logica proposizionale le tre scelte di un'istruzione: quale dato, quale operazione, dove scrivere. L'ALU mette insieme tutto questo con i circuiti numerici del capitolo 38.
 
-**Vale all'inizio.** Prima del ciclo X = 0 e Y = 0, quindi Y = 0 = 0 · 0 = X · X. Inoltre X = 0 ≤ N per la condizione di ingresso.
-
-**Si conserva.** Si suppone Y = X · X e che il corpo venga eseguito un'altra volta. Indicando con Y' e X' i valori nuovi, Y' = Y + 2 · X + 1 = X · X + 2 · X + 1 [ipotesi induttiva] = (X + 1) · (X + 1) = X' · X', perché X' = X + 1. Per la seconda parte: se il corpo viene eseguito il test X < N è vero, quindi X' = X + 1 ≤ N.
-
-Qui l'ordine delle due istruzioni conta: Y va aggiornato **prima** di X, perché la formula 2 · X + 1 usa il valore vecchio del contatore. Se si incrementasse prima X, l'aggiunta giusta sarebbe 2 · X − 1 con il valore nuovo (osservazione aggiunta: è la stessa attenzione al valore vecchio e nuovo vista per il fattoriale nel cap. 39).
-
-**All'uscita dà la postcondizione.** Quando il ciclo si ferma il test X < N è falso, cioè X ≥ N; con X ≤ N si ottiene X = N, e l'invariante diventa Y = N · N.
-
-**La terminazione.** Negli appunti la quantità che scende è N − X, che decresce strettamente a ogni iterazione: è la funzione di terminazione del cap. 39. È un numero naturale per la parte X ≤ N, diminuisce di 1 a ogni giro, e quindi dopo N giri il ciclo si ferma. Il programma è totalmente corretto.
-
-Per esempio, con N = 4 le coppie (X, Y) sono (0, 0), (1, 1), (2, 4), (3, 9), (4, 16): a ogni passo Y = X · X, e N − X vale 4, 3, 2, 1, 0. Le quantità aggiunte a Y sono 1, 3, 5, 7: il ciclo calcola il quadrato di N sommando i primi N numeri dispari.
-
-## La stessa induzione su una definizione ricorsiva
-Un quiz di ripasso delle lezioni 19-22 propone la stessa idea senza ciclo. La funzione f è definita da due equazioni: f(x, 0) = 1 e f(x, n) = x · f(x, n − 1) per n > 0. Si dimostra per induzione su n ∈ ℕ che f(x, n) = xⁿ per ogni x.
-
-- **Caso base.** f(x, 0) = 1 per la prima equazione, e 1 = x⁰ per le proprietà delle potenze.
-- **Passo induttivo.** Per un qualsiasi n > 0 si assume l'ipotesi induttiva «per ogni x, f(x, n − 1) = x^{n−1}» e si prova «per ogni x, f(x, n) = xⁿ»: f(x, n) = x · f(x, n − 1) [seconda equazione] = x · x^{n−1} [ipotesi induttiva] = xⁿ [proprietà delle potenze].
-
-Il passo induttivo ha la forma ∀n > 0 (P(n − 1) → P(n)) vista nel cap. 37. Il ciclo e la definizione ricorsiva fanno le stesse moltiplicazioni: l'invariante del ciclo e la prova sulla definizione sono due modi di scrivere lo stesso ragionamento.
-
-Gli appunti del docente fanno lo stesso passaggio per il quadrato. La funzione q è definita dalle clausole q(0) = 0 e q(n + 1) = q(n) + 2 · n + 1, e si dimostra per induzione che q(n) = n · n per ogni n: nel caso base q(0) = 0 = 0 · 0; nel passo induttivo q(n + 1) = q(n) + 2 · n + 1 [definizione] = n · n + 2 · n + 1 [ipotesi induttiva] = (n + 1) · (n + 1) [proprietà algebriche]. È lo stesso conto del passo «si conserva» del ciclo del quadrato. Le clausole servono anche a calcolare: q(3) = q(2) + 5 = q(1) + 3 + 5 = q(0) + 1 + 3 + 5 = 9.
-
-## Si può fare con meno moltiplicazioni?
-Il ciclo fa esattamente n moltiplicazioni. Nella registrazione 2025 il docente anticipa che, quando i fattori sono tutti uguali, si può fare molto meglio riutilizzando i risultati già calcolati: per a⁸ basta calcolare a² = a · a, poi a⁴ = a² · a², poi a⁸ = a⁴ · a⁴, cioè 3 moltiplicazioni invece di 7. Un esempio aggiunto: a¹⁰ = a² · a⁸ ne richiede 4 invece di 9. È l'idea della **potenza veloce**, su cui si basa la crittografia a chiave pubblica, che calcola continuamente potenze con esponenti enormi. Nella registrazione 2025 il docente la presenta con il suo invariante nella lezione successiva. Il cap. 41 mostra invece che, con fattori diversi, nessun modo di mettere le parentesi fa risparmiare moltiplicazioni.
+Da ricordare: in un multiplexer gli ingressi non scelti devono essere bloccati, non basta lasciar passare quello giusto. È il motivo per cui ogni dato viene congiunto con il suo D_{i}.

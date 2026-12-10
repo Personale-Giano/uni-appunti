@@ -1,84 +1,103 @@
-# 38. Altri Esempi di Induzione: Somma Geometrica, Divisibilità, Sottoinsiemi e Triomini
-## Lo schema è sempre lo stesso
-Il cap. 37 ha dato il principio di induzione e i primi esempi su somme e disuguaglianze. La sezione 2.4 del libro prosegue con quattro esempi molto diversi tra loro: una somma con un punto di partenza diverso da 1, una divisibilità, un conteggio di sottoinsiemi e un problema di tassellazione. Lo schema non cambia mai: passo base sul valore più piccolo, poi passo induttivo che collega il caso n al caso n + 1. Del gruppo, nella registrazione 2025 il docente svolge a lezione solo la tassellazione; gli altri tre sono del libro.
+# 38. Mezzo addizionatore e addizionatore completo
 
-## La somma geometrica
-**Definizione.** Una **somma geometrica** è una somma della forma a + ar + ar² + … + arⁿ.
+## La somma di due bit
 
-(In parole povere: ogni termine si ottiene dal precedente moltiplicando per lo stesso numero r. Se a ≠ 0 e r ≠ 0 il rapporto tra due termini vicini, ar^{i+1}/arⁱ, vale sempre r. Esempio: 3 + 6 + 12 + 24 ha a = 3 e r = 2.)
+Lo XOR è la somma modulo 2: 0 ⊕ 0 = 0, 0 ⊕ 1 = 1, 1 ⊕ 0 = 1 e 1 ⊕ 1 = 0 (perché 1 + 1 = 2 ≡ 0). Quindi basta uno XOR per ottenere la cifra di una somma binaria. Ma nel caso 1 + 1 si perde un'informazione: il risultato è 10, scrivo 0 e **riporto** 1. Servono allora due uscite: la cifra somma e il riporto (~carry~).
 
-**Proposizione.** Se r ≠ 1, per ogni n ≥ 0 vale a + ar + ar² + … + arⁿ = a(r^{n+1} − 1)/(r − 1).
+Un circuito con più uscite si descrive con una formula per ogni uscita. Si risolve il problema un'uscita alla volta e gli ingressi si condividono con i fan out (capitolo 34).
 
-(In parole povere: non serve sommare i termini uno per uno, c'è una formula chiusa. Per 3 + 6 + 12 + 24 (n = 3) dà 3 · (2⁴ − 1)/(2 − 1) = 3 · 15 = 45, e infatti 3 + 6 + 12 + 24 = 45.)
+## Mezzo addizionatore
 
-**Dimostrazione.** Qui il dominio è {n | n ≥ 0}, quindi il passo base è n = 0 (cap. 37, base diversa da 1).
+**Definizione.** Un **mezzo addizionatore** (~half adder~) riceve due bit x, y e produce due bit: la somma s e il riporto c, in modo che x + y sia il numero binario di due cifre cs.
 
-1. **Passo base (n = 0).** A sinistra c'è il solo termine a; a destra a(r¹ − 1)/(r − 1) = a. Uguali.
-2. **Passo induttivo.** Si suppone la formula vera per n e si aggiunge il termine successivo ar^{n+1}, scritto con lo stesso denominatore:
-   a + … + arⁿ + ar^{n+1} = a(r^{n+1} − 1)/(r − 1) + ar^{n+1}(r − 1)/(r − 1) = (ar^{n+1} − a + ar^{n+2} − ar^{n+1})/(r − 1) = a(r^{n+2} − 1)/(r − 1),
-   che è la formula con n + 1 al posto di n.
+(In parole povere: è l'addizione di due cifre in colonna, quando sotto non arriva nessun riporto da destra.)
 
-**Il caso a = 1, r = 2.** Con a = 1 e r = 2 si ottiene 1 + 2 + 2² + … + 2ⁿ = (2^{n+1} − 1)/(2 − 1) = 2^{n+1} − 1. Per esempio 1 + 2 + 4 + 8 = 15 = 2⁴ − 1. In binario (cap. 7) è un fatto familiare: il numero formato da n + 1 cifre tutte uguali a 1 vale 2^{n+1} − 1, cioè uno in meno di 1 seguito da n + 1 zeri.
+```
+ x  y | c  s
+ 1  1 | 1  0
+ 1  0 | 0  1
+ 0  1 | 0  1
+ 0  0 | 0  0
+```
 
-## Una divisibilità: 5ⁿ − 1 è multiplo di 4
-**Proposizione.** Per ogni n ≥ 1, 5ⁿ − 1 è divisibile per 4.
+Dalla tavola si legge subito: **s = x ⊕ y** e **c = x ∧ y** (c'è riporto solo se entrambi i bit sono 1). Per lo XOR si usa la versione a quattro porte del capitolo 37, (x ∨ y) ∧ ¬(x ∧ y). L'AND x ∧ y compare due volte (come riporto e dentro lo XOR): il filo si biforca con un fan out prima della negazione e l'AND si realizza una volta sola. In tutto: OR, AND, NOT e un secondo AND, cioè 4 porte.
 
-(In parole povere: togliendo 1 a una potenza di 5 si ottiene sempre un multiplo di 4. Per esempio 5 − 1 = 4, 25 − 1 = 24 = 4 · 6, 125 − 1 = 124 = 4 · 31.)
+Il mezzo addizionatore ha due difetti:
+- somma solo due bit, mentre i numeri dei calcolatori ne hanno 32 o 64: servono tanti circuiti;
+- non ha un ingresso per il riporto: va bene solo per la prima colonna, ma ogni colonna successiva deve tenere conto del riporto della precedente.
 
-Si usa un fatto che il libro lascia per esercizio: se p e q sono divisibili per k, anche p + q lo è (se p = k · a e q = k · b, allora p + q = k(a + b)).
+## Addizionatore completo
 
-**Dimostrazione.**
+**Definizione.** Un **addizionatore completo** (~full adder~) riceve tre bit x, y, z (z è il riporto che arriva dalla colonna precedente) e produce la somma s e il riporto c, in modo che x + y + z sia il numero binario cs.
 
-1. **Passo base (n = 1).** 5¹ − 1 = 4, divisibile per 4.
-2. **Passo induttivo.** Si suppone 5ⁿ − 1 divisibile per 4. Il libro mostra come si trova la strada: si scrive 5^{n+1} − 1 come (5ⁿ − 1) più un pezzo «da determinare»; se anche quel pezzo è multiplo di 4, la somma lo è. Poiché 5^{n+1} − 1 = 5 · 5ⁿ − 1 = 4 · 5ⁿ + 5ⁿ − 1, il pezzo cercato è 4 · 5ⁿ. Quindi 5^{n+1} − 1 = (5ⁿ − 1) + 4 · 5ⁿ è somma di due multipli di 4: il primo per ipotesi induttiva, il secondo perché contiene il fattore 4.
+(In parole povere: è una colonna dell'addizione a mano, con i due bit da sommare più il riporto di prima.)
 
-Anche qui il passo induttivo consiste nel ritrovare il caso n dentro il caso n + 1: è lo stesso trucco di Sₙ₊₁ = Sₙ + (n + 1) nel cap. 37.
+```
+ x  y  z | c  s
+ 1  1  1 | 1  1
+ 1  1  0 | 1  0
+ 1  0  1 | 1  0
+ 1  0  0 | 0  1
+ 0  1  1 | 1  0
+ 0  1  0 | 0  1
+ 0  0  1 | 0  1
+ 0  0  0 | 0  0
+```
 
-## Quanti sono i sottoinsiemi di un insieme
-**Definizione.** L'**insieme potenza** P(X) di un insieme X è l'insieme di tutti i sottoinsiemi di X.
+**Somma.** s = x ⊕ y ⊕ z, senza parentesi perché la somma modulo 2 è associativa: si possono fare due XOR in cascata (la tavola si controlla sulle otto righe).
 
-(In parole povere: è l'elenco di tutti i modi di scegliere alcuni elementi di X, compresi «nessuno» e «tutti». Per X = {a, b} è P(X) = {∅, {a}, {b}, {a, b}}.)
+**Riporto.** Si ragiona riga per riga, contando gli ingressi uguali a 1: con tre 1 la somma è 11, con due 1 è 10, con un solo 1 o nessuno il riporto non c'è. Quindi c = 1 se e solo se **almeno due ingressi su tre valgono 1**:
 
-**Teorema.** Se X ha n elementi, P(X) ha 2ⁿ elementi, per ogni n ≥ 0.
+c = (x ∧ y) ∨ (x ∧ z) ∨ (y ∧ z)
 
-(In parole povere: un insieme di n elementi ha 2ⁿ sottoinsiemi. Per X = {a, b} sono quattro: ∅, {a}, {b}, {a, b}, e 2² = 4.)
+Le coppie possibili sono solo tre (l'ordine non conta e (x ∧ y) ∨ (y ∧ x) è la stessa cosa per commutatività e idempotenza).
 
-**Dimostrazione.** Per induzione su n.
+**Dalla forma normale disgiuntiva.** Il riporto vale 1 nelle righe 111, 110, 101, 011, quindi c = xyz ∨ xy¬z ∨ x¬yz ∨ ¬xyz. Si usa la regola (E ∧ a) ∨ (E ∧ ¬a) = E (infatti E ∧ (a ∨ ¬a) = E ∧ 1 = E), dopo aver scritto xyz tre volte per idempotenza:
 
-1. **Passo base (n = 0).** X è vuoto, e il suo unico sottoinsieme è ∅. Quindi |P(X)| = 1 = 2⁰.
-2. **Passo induttivo.** Si suppone che ogni insieme con n elementi abbia 2ⁿ sottoinsiemi, e si prende X con n + 1 elementi. Si sceglie un elemento x ∈ X. I sottoinsiemi di X si dividono in due gruppi della stessa grandezza: quelli che contengono x e quelli che non lo contengono. Infatti ogni sottoinsieme S che contiene x si accoppia con un solo sottoinsieme che non lo contiene, S senza x, e viceversa. Sia Y l'insieme X senza x: ha n elementi, quindi per ipotesi induttiva |P(Y)| = 2ⁿ. Ma i sottoinsiemi di Y sono esattamente i sottoinsiemi di X che non contengono x, cioè metà di tutti. Quindi |P(X)| = 2 · |P(Y)| = 2 · 2ⁿ = 2^{n+1}.
+- xyz ∨ xy¬z = xy (con E = xy, a = z);
+- xyz ∨ x¬yz = xz (con E = xz, a = y);
+- xyz ∨ ¬xyz = yz (con E = yz, a = x).
 
-Con X = {a, b, c} e x = a, il libro mostra l'accoppiamento: {a} con ∅, {a, b} con {b}, {a, c} con {c}, {a, b, c} con {b, c}. Sono 4 + 4 = 8 = 2³ sottoinsiemi.
+Resta c = xy ∨ xz ∨ yz. Raccogliendo z si ha anche c = xy ∨ z(x ∨ y), la forma disegnata dal libro.
 
-## Il problema dei triomini
-**Definizione.** Un **triomino** (destro) è una figura formata da tre quadrati uniti per i lati a forma di L. Più in generale, un **polimino di ordine s** è formato da s quadrati uniti per i lati. **Tassellare** una figura con i triomini vuol dire coprirla esattamente, senza sovrapposizioni e senza sporgere. Una **scacchiera deficiente** è una scacchiera quadrata a cui manca un quadrato.
+**La forma del vecchio corso di Architettura.** I lucidi del vecchio corso di Architettura, che il docente cita, preferivano una terza formula (le prime due sono quella «a coppie» e quella del libro):
 
-(In parole povere: il triomino è il pezzo a L del Tetris, ma fatto di tre quadratini invece che di quattro. Tassellare è come piastrellare un pavimento senza tagliare né sovrapporre le piastrelle; la scacchiera deficiente è un pavimento con un quadratino già occupato, per esempio da una colonna.)
+c = (x ∧ y) ∨ ((x ⊕ y) ∧ z)
 
-I polimini sono stati introdotti da Solomon Golomb nel 1954 e sono diventati un classico della matematica ricreativa; gli unici polimini di ordine 3 sono il triomino e tre quadrati in fila. Il libro cita Golomb proprio per i polimini e presenta il risultato seguente come la sua prova induttiva; il nome «teorema di Golomb» è usato qui per comodità.
+che riusa lo XOR x ⊕ y già calcolato per la somma: un circuito con due XOR, due AND e un OR. È equivalente alla precedente, per casi.
+- Se x ∧ y = 1, il primo termine vale 1 e quindi anche tutto il riporto, in entrambe le formule.
+- Se x ∧ y = 0, il primo termine sparisce (0 è neutro per ∨) e resta da confrontare (x ⊕ y) ∧ z con z ∧ (x ∨ y). Ma con x ∧ y = 0 lo XOR coincide con l'OR (differiscono solo per x = y = 1), quindi sono uguali.
 
-**Perché ci vuole il buco (registrazione 2025).** Il docente parte dalla domanda più naturale: si può tassellare una scacchiera 2 × 2, 4 × 4, 8 × 8 con i triomini? No, e per un motivo di area: ogni triomino copre 3 quadrati, mentre 4, 16, 64 non sono divisibili per 3. Il meglio che si può sperare è coprire tutto lasciando un solo quadrato libero. Per esempio una 4 × 4 deficiente si copre con 5 triomini, perché 5 · 3 = 15 = 16 − 1. A lezione mostra che il buco si può spostare negli angoli ruotando e ribaltando i triomini, e si chiede se si possa mettere **ovunque**: per rispondere in generale serve un ragionamento.
+Le formule sono tutte corrette. Quale circuito conviene realizzare (meno porte, meno transistor) è un problema da ingegneri; al computer scientist spetta **certificare** che il circuito calcoli quello che deve, per esempio controllando le otto righe.
 
-**Teorema (Golomb).** Per ogni k ≥ 1, ogni scacchiera deficiente 2ᵏ × 2ᵏ si può tassellare con triomini, qualunque sia il quadrato mancante.
+**Il mezzo addizionatore è un caso particolare.** Se in un addizionatore completo si pone z = 0, si ottiene s = x ⊕ y e c = (x ∧ y) ∨ ((x ⊕ y) ∧ 0) = x ∧ y: il mezzo addizionatore. Per questo si può usare lo stesso circuito per tutte le colonne, mettendo riporto 0 nella prima. Il libro preferisce un circuito speciale per la prima colonna.
 
-(In parole povere: su una scacchiera di lato 2, 4, 8, 16, … si può scegliere a piacere la casella da lasciare vuota, e il resto si riempie sempre con pezzi a L.)
+## Somma di numeri a n bit
 
-**Dimostrazione.** Per induzione su k.
+Per sommare due numeri di n bit si dispongono n circuiti, uno per colonna: il riporto uscente della colonna i diventa il riporto entrante della colonna i + 1 (è l'algoritmo della scuola elementare, da destra a sinistra).
 
-1. **Passo base (k = 1).** Una 2 × 2 deficiente è essa stessa un triomino: basta ruotarlo per lasciare libero il quadrato voluto.
-2. **Passo induttivo.** Si suppone di saper tassellare ogni 2ᵏ × 2ᵏ deficiente, comunque sia messo il buco, e si prende una 2^{k+1} × 2^{k+1} deficiente.
-   - La si divide in quattro quadranti 2ᵏ × 2ᵏ. Il quadrato mancante sta in uno di essi, che quindi è una 2ᵏ × 2ᵏ deficiente e si tassella per ipotesi induttiva.
-   - Gli altri tre quadranti sono completi. Si mette un triomino T al centro della scacchiera, girato in modo da coprire un quadrato di ciascuno di questi tre quadranti, proprio nei loro angoli che si toccano al centro.
-   - Considerando «mancanti» i quadrati coperti da T, ognuno dei tre quadranti diventa una 2ᵏ × 2ᵏ deficiente, che si tassella per ipotesi induttiva.
+```
+     x3 y3              x2 y2              x1 y1
+      |  |               |  |               |  |
+   +--v--v--+         +--v--v--+         +--v--v--+
+z4 <| FULL   |<-riporto-| FULL   |<-riporto-| HALF   |
+   +----+---+         +----+---+         +----+---+
+        |                  |                  |
+        z3                 z2                 z1
+```
 
-   Le quattro tassellazioni più T coprono tutta la scacchiera tranne il buco scelto.
+**Esempio (Esempio 11.5.15 del libro).** Somma 011 + 101 con un mezzo addizionatore e due addizionatori completi.
 
-![A sinistra una 4 × 4 deficiente tassellata con 5 triomini; a destra una 8 × 8 deficiente divisa in quattro quadranti, con il triomino centrale in arancione.](figure/fond/induzione_golomb.png|14)
+- Colonna 1 (mezzo addizionatore): x₁ = 1, y₁ = 1, 1 + 1 = 10: z₁ = 0, riporto 1.
+- Colonna 2: x₂ = 1, y₂ = 0, riporto 1, 1 + 0 + 1 = 10: z₂ = 0, riporto 1.
+- Colonna 3: x₃ = 0, y₃ = 1, riporto 1, 0 + 1 + 1 = 10: z₃ = 0, riporto 1.
+- Il riporto finale è z₄ = 1. Risultato: z₄z₃z₂z₁ = 1000, cioè 3 + 5 = 8.
 
-**Come lo racconta il docente (registrazione 2025).** Riempiendo i quattro quadranti per ipotesi induttiva restano **quattro** buchi, uno per quadrante; il problema è farne sparire tre, perché tre quadrati sono esattamente un triomino. Ma stanno in scacchiere diverse: la soluzione è scegliere i tre buchi dei quadranti completi tutti attaccati alla croce centrale, così un solo triomino li copre. Nota anche che il libro chiama k l'esponente mentre lui a lezione usa n: sono variabili locali, il nome non conta.
+**Il riporto finale.** L'ultimo riporto, uscente dalla colonna più significativa, non ha un posto dove andare. Si può:
+- scartarlo: la somma è allora fatta modulo 2^{n} e non è una vera somma;
+- usarlo come **segnalatore di overflow** (per numeri senza segno): se vale 1 il risultato non sta in n bit; per i numeri con segno in complemento a due vale la regola dei segni del capitolo 4;
+- passarlo come riporto entrante a un'altra somma: due somme a 32 bit si combinano in una a 64 bit, e così per numeri di migliaia di cifre binarie (il docente cita 2048). È ciò che fa un calcolatore con numeri molto lunghi.
 
-**Una prova che è anche un metodo.** Per il docente il punto più interessante è che questa prova è **costruttiva**: non dice solo che la tassellazione esiste, dice come trovarla. Descritta così, diventa direttamente un programma ricorsivo (si tassella la scacchiera grande tassellando le quattro piccole), e il programma è garantito dalla prova. Problemi di questo tipo non sono solo giochi: il libro cita il **problema del layout VLSI** (very large scale integration), cioè disporre i componenti di un chip nel rettangolo di area minima, con componenti modellati come rettangoli e figure a L, più vincoli come la vicinanza dei componenti collegati tra loro.
+Trappola d'esame: il mezzo addizionatore ha due ingressi e non può ricevere un riporto; l'addizionatore completo ha tre ingressi (x, y, riporto entrante) e due uscite (somma, riporto uscente). Per verificare un addizionatore completo si controllano entrambe le uscite su tutte le otto righe.
 
-**Per curiosità (dal libro).** Se una scacchiera n × n deficiente si tassella, 3 deve dividere n² − 1. Chu ha dimostrato che il viceversa vale per ogni n ≠ 5: per n ≠ 5, una n × n deficiente si tassella con triomini se e solo se 3 divide n² − 1. Alcune 5 × 5 deficienti si tassellano e altre no, a seconda di dove sta il buco.
-
-Nel cap. 42 si torna ai triomini con l'esercizio 39 del libro, che tassella una figura a L e dà una seconda prova del teorema di Golomb. Prima, però, l'uso dell'induzione che interessa di più a un informatico: gli invarianti di ciclo.
+Il circuito di questo capitolo è combinatorio: non ha cicli e non ricorda niente, ogni colonna ha bisogno del proprio circuito. Il capitolo 43 mostra come, con un po' di memoria, ne basti uno solo.

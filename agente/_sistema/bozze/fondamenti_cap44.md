@@ -1,124 +1,127 @@
-# 44. Invarianti su un Vettore: la Somma degli Elementi e la Ricerca di uno Zero
-## Due cicli che si sanno già scrivere
-La lezione 22 è dedicata a due esercizi sugli invarianti, più semplici della potenza veloce del cap. 43. Il docente lo spiega così: dimostrare con un invariante la correttezza di un ciclo difficile vorrebbe dire anticipare il corso di algoritmi; a Fondamenti interessa solo capire il metodo. Il prezzo è che i cicli sono pezzi di codice che si sa già essere corretti: non sono interessanti in sé, servono come esempi (registrazione 2025).
+# 44. Diagrammi di transizione, flip-flop SR ed esercizi
 
-La lezione 22 di quest'anno non è registrata: su Moodle il docente la sostituisce con quella del 2025, che ha lo stesso argomento. Gli esercizi sono svolti in aula come quiz Moodle; codice e formule qui sono ricostruiti dalla spiegazione orale e possono differire in qualche dettaglio.
+(Libro §12.1. Le parti segnate «registrazione 2025» vengono dalla registrazione della stessa parte dell'anno scorso, quella del 2026 non c'è ancora.)
 
-In tutti e due gli esercizi v è un vettore di n elementi con indici da 0 a n − 1, come in C e in Java. L'unica ipotesi sui valori in ingresso è **n ≥ 1**: se il vettore non avesse elementi, la sua dichiarazione verrebbe rifiutata e il codice non partirebbe nemmeno.
+## Il diagramma di transizione
 
-## La somma degli elementi di un vettore
-Il ciclo deve mettere nella variabile sum la somma di tutti gli elementi di v, ciascuno preso esattamente una volta.
+**Definizione.** Il **diagramma di transizione** di una macchina a stati finiti M = (I, O, S, f, g, σ) è un grafo orientato i cui vertici sono gli stati. Una freccia che arriva dal nulla indica lo stato iniziale. C'è un arco da σ a σ′ se esiste un simbolo i con f(σ, i) = σ′, e se g(σ, i) = o l'arco si etichetta **i/o**.
 
-```
-sum = v[0]
-i = 1
-while (i < n) {
-   sum = sum + v[i]
-   i = i + 1
-}
-```
+(In parole povere: è la tabella disegnata. Un cerchio per ogni stato; una freccia con la scritta «leggo i / emetto o» da uno stato a quello in cui si finisce. Le frecce sono la funzione f, le etichette dopo la barra sono la funzione g.)
 
-sum è un accumulatore. i conta quanti elementi sono già stati sommati: all'inizio uno, v[0]; quando i arriva a n sono stati sommati tutti. i serve solo durante il calcolo e alla fine non interessa più.
-
-i ha due significati diversi. Finché vale tra 1 e n − 1 è un indice del vettore. Quando vale n non è un indice, ma un segnale che il lavoro è finito: usarlo per leggere v[n] vorrebbe dire leggere un elemento che non esiste. A seconda del linguaggio, il programma va avanti con un valore sbagliato senza accorgersene (il caso peggiore) oppure si ferma con un errore di indice fuori intervallo (registrazione 2025).
-
-## Quale invariante scegliere
-L'invariante deve descrivere che cosa c'è in sum dopo un numero qualunque di esecuzioni del corpo: zero, alcune o tutte. Si prova con un caso. Con n = 10, all'inizio i = 1 e sum = v[0]. Dopo un'esecuzione del corpo i = 2 e sum = v[0] + v[1]. Se i vale 7, sono stati sommati 7 elementi, quelli di indice da 0 a 6, e restano da sommare quelli da 7 a 9. In sum ci sono quindi gli elementi di indice da 0 a i − 1, non da 0 a i. L'invariante è:
-
-**sum = v[0] + v[1] + … + v[i − 1] e 1 ≤ i ≤ n.**
-
-La seconda parte dice in quale intervallo si muove i: parte da 1 e arriva al massimo a n. Il docente avverte che senza questa parte alcuni passi della prova non si riescono a fare.
-
-Le verifiche da fare sono tre, come nei cap. 39 e 40:
-- l'invariante è vero prima della prima esecuzione del corpo (caso base);
-- se è vero prima di un'esecuzione del corpo, è vero anche dopo (caso induttivo);
-- quando il ciclo finisce, l'invariante insieme al test falso dice che il ciclo ha fatto il suo compito.
-
-## La prova per la somma
-**Caso base.** Dopo le due assegnazioni iniziali sum = v[0] e i = 1. Sostituendo i = 1 nell'invariante, la somma va da v[0] a v[1 − 1] = v[0], quindi diventa sum = v[0], che è vero per come si è assegnato sum. La seconda parte diventa 1 ≤ 1 ≤ n: 1 ≤ 1 è vero, e 1 ≤ n è l'ipotesi sui valori in ingresso.
-
-**Caso induttivo.** Si suppone vero l'invariante e si esegue il corpo un'altra volta; per un while questo succede solo se il test è vero, quindi i < n. Allora v[i] è un elemento che esiste, perché i è tra 1 e n − 1, e la prima assegnazione si può fare. Qui i indica il valore all'inizio del giro; alla fine del giro varrà i + 1. Dopo la prima assegnazione:
-
-sum = v[0] + … + v[i − 1] + v[i].
-
-Il docente riscrive l'ultimo addendo come v[(i + 1) − 1]. Non cambia niente, perché (i + 1) − 1 e i sono lo stesso numero, ma così la formula somiglia di più a quella che si vuole ottenere. Dopo la seconda assegnazione i diventa i + 1. Per l'intervallo: da 1 ≤ i segue 1 < i + 1, quindi anche 1 ≤ i + 1; da i < n, poiché tra due interi diversi la distanza è almeno 1, segue i + 1 ≤ n. Quindi vale:
-
-sum = v[0] + … + v[(i + 1) − 1] e 1 ≤ i + 1 ≤ n,
-
-che è l'invariante con i + 1 al posto di i, cioè l'invariante scritto con i nuovi valori delle variabili. Durante l'esecuzione del corpo, tra la prima e la seconda istruzione, l'invariante non vale: non è un problema, perché si controlla solo a giro completo (cap. 43).
-
-**Uscita dal ciclo.** Quando il ciclo finisce, il test i < n è falso, quindi i ≥ n. L'invariante dice anche i ≤ n: l'unica possibilità rimasta è i = n. Sostituendo i = n nell'invariante si ottiene sum = v[0] + … + v[n − 1], cioè la somma di tutti gli elementi, e 1 ≤ n ≤ n, una parte che non serve più e si può lasciare cadere. La prima parte è esattamente ciò che si voleva.
-
-## Due passaggi che sembrano strani
-Nella prova ci sono due passaggi che a un essere umano sembrano curiosi, ma che sono corretti. Il docente li chiama «paradossi della logica»: la logica prende spunto dal linguaggio comune, ma non coincide con esso (registrazione 2025).
-
-**Indebolire un'affermazione.** Da 1 < i + 1 si è passati a 1 ≤ i + 1. Si perde informazione, perché prima si sapeva che i + 1 è strettamente maggiore di 1 e dopo non più, ma la verità si conserva: dire «minore o uguale» non esclude il «minore». Una macchina che controlla la prova vede solo che, se la prima formula è vera, anche la seconda lo è. Si butta via un'informazione quando in quel momento non serve.
-
-**Sostituire uguali con uguali.** Se un'affermazione è vera e al posto di un'espressione se ne scrive un'altra con lo stesso valore, l'affermazione resta vera. Così v[i] è diventato v[(i + 1) − 1], come un'affermazione su n · n resta vera scrivendo n² al posto di n · n. Il motivo per cui conviene farlo si vede solo dopo: è un tentativo di avvicinarsi alla formula da dimostrare. Secondo il docente anche molti programmi che cercano dimostrazioni fanno così: provano piccole modifiche e tengono quelle che fanno somigliare la formula a un pezzo dell'obiettivo (registrazione 2025).
-
-Il docente insiste che in queste prove molte scelte, come l'invariante o la riscrittura di v[i], vengono dall'intuito e non si sanno spiegare fino in fondo. Per questo sono difficili da affidare a una macchina, che deve provare tanti tentativi. In un programma ci sono migliaia di cicli, quasi tutti varianti di cicli noti. Le prove su esempi, anche milioni di esempi casuali, sono il controllo più usato, ma per i cicli cruciali la certezza si ottiene solo con un ragionamento.
-
-## La ricerca del primo zero
-Il secondo ciclo controlla se nel vettore v c'è uno zero. Se c'è, risponde sì e dà l'indice del primo zero; se non c'è, risponde no, e in quel caso il valore dell'indice non conta.
+**Esempio (Esempio 12.1.6).** Per la macchina del capitolo 43 (tabella dell'Esempio 12.1.5): in σ₀, leggendo a si emette 0 e si resta in σ₀ (un cappio a/0); leggendo b si emette 1 e si va in σ₁ (arco b/1). In σ₁ si resta sempre: a/1 e b/0 sono due cappi.
 
 ```
-i = 0
-found = false
-while (i < n && found == false) {
-   if (v[i] == 0) {
-      found = true
-   } else {
-      i = i + 1
-   }
-}
+                 b/1
+ --> (s0) ------------> (s1)
+      ^ |                ^ |
+      +-+                +-+
+      a/0            a/1 , b/0
 ```
 
-i conta gli elementi già controllati: all'inizio nessuno. found dice se uno zero è già stato trovato: all'inizio no. Il ciclo va avanti finché i non è arrivato a n e finché non si è trovato uno zero. A ogni giro guarda il primo elemento non ancora controllato, v[i]: se è zero cambia found e lascia i com'è, così i resta l'indice dello zero; altrimenti cambia i e lascia found com'è.
+I cappi sono gli archi che tornano sullo stesso stato; sopra σ₁ i due cappi si scrivono a/1 e b/0.
 
-Il test contiene found == false, cioè il contrario di ciò che interessa, perché trovare uno zero deve far finire il ciclo: si va avanti finché found è falso.
+Dal diagramma si ricostruisce la tabella e viceversa: sono due modi di scrivere la stessa cosa (corrispondenza uno a uno).
 
-## L'invariante e la correttezza
-Insieme all'invariante serve scrivere che cosa vuol dire che il ciclo è corretto, cioè la condizione di uscita (la postcondizione del cap. 39), e non è così immediato. Le risposte possibili sono due:
-- se alla fine found è false, nessun elemento del vettore è zero: v[0], v[1], …, v[n − 1] sono tutti diversi da 0. Il valore di i non fa parte della risposta e qui non conta;
-- se alla fine found è true, i è un indice vero del vettore, cioè 0 ≤ i < n, v[i] = 0, e v[0], …, v[i − 1] sono tutti diversi da 0, così lo zero trovato è il primo.
+## L'uscita per una stringa di ingresso
 
-La condizione di uscita è la congiunzione delle due implicazioni «se found è false allora …» e «se found è true allora …».
+**Definizione.** Sia M una macchina a stati finiti. Alla stringa di ingresso α = x₁x₂…x_{n} corrisponde la stringa di uscita y₁y₂…y_{n} se esistono stati σ₀, …, σ_{n} con σ₀ = σ (lo stato iniziale), σ_{i} = f(σ_{i−1}, x_{i}) e y_{i} = g(σ_{i−1}, x_{i}) per i = 1, …, n.
 
-L'invariante ha tre parti:
-- **0 ≤ i ≤ n**;
-- **v[0], …, v[i − 1] sono tutti diversi da 0**: gli elementi già controllati non sono zeri, perché altrimenti il ciclo si sarebbe già fermato;
-- **se found è true, allora i < n e v[i] = 0.**
+(In parole povere: si parte dallo stato iniziale e si legge un simbolo alla volta. A ogni passo si guarda la tabella nella riga dello stato in cui si è e nella colonna del simbolo letto: si scrive l'uscita e si cambia stato.)
 
-La terza parte è la più difficile da trovare. Esprime il fatto che found diventa true solo in un punto del codice, il primo ramo dell'if, quando si è appena scoperto che v[i] è zero, e che da lì in poi i non cambia più. Il docente ammette che è un'idea che lo ha guidato, non un criterio che saprebbe applicare in modo meccanico.
+**Esempio (Esempio 12.1.9).** Macchina dell'Esempio 12.1.5 con ingresso aababba.
 
-## La prova per la ricerca
-**Caso base.** Dopo le assegnazioni iniziali i = 0 e found = false.
-- 0 ≤ 0 ≤ n è vero, perché n ≥ 1.
-- La seconda parte dice che gli elementi di indice da 0 a −1 non sono zeri. Ma non esistono indici tra 0 e −1: è un'affermazione universale sull'insieme vuoto, e per le regole dei quantificatori è vera (cap. 30). Per smentirla bisognerebbe trovare un elemento dell'insieme vuoto che non ha la proprietà, e non ce ne sono. Nel linguaggio comune un'affermazione del genere non ha molto senso, ma in logica le affermazioni universali sull'insieme vuoto sono tutte vere e quelle esistenziali tutte false.
-- La terza parte è un'implicazione con la premessa found = true falsa, perché found vale false: un'implicazione con la premessa falsa è vera, qualunque sia la conclusione (cap. 16).
+```
+stato  letto  esce  nuovo stato
+ s0      a     0      s0
+ s0      a     0      s0
+ s0      b     1      s1
+ s1      a     1      s1
+ s1      b     0      s1
+ s1      b     0      s1
+ s1      a     1      s1
+```
 
-Due delle tre parti sono vere per motivi che il docente chiama paradossali, ma che seguono dalle definizioni: queste definizioni sono state scelte perché rendono le prove più semplici.
+L'uscita è 0011001. Si cambia fase alla prima b: prima il comportamento è «a = 0, b = 1», dopo è scambiato. Il docente la usa solo per far vedere la macchina in funzione.
 
-**Caso induttivo.** Si suppone vero l'invariante e si esegue il corpo. Il test è una congiunzione, quindi se il corpo viene eseguito sono vere entrambe le sue parti: i < n e found = false. Il corpo è un solo if, e si ragiona per casi (cap. 36).
+**Curiosità (Esercizio 27 del libro).** La macchina non è casuale: calcola il **complemento a due**. Se si dà in ingresso un numero con le cifre dalla meno significativa, scrivendo a per 0 e b per 1, copia le cifre fino alla prima b compresa e poi le inverte; l'uscita (letta nello stesso ordine) è il numero cambiato di segno in complemento a due.
 
-In entrambi i casi v[i] esiste, perché 0 ≤ i < n.
+## L'addizionatore seriale come macchina
 
-1. Caso v[i] = 0. Si esegue found = true, e i non cambia. Le prime due parti dell'invariante non contengono found e i non è cambiato: erano vere e restano vere. La terza è un'implicazione: ora la premessa found = true è vera, quindi deve essere vera la conclusione. Lo è: i < n valeva per il test del while e i non è cambiato, e v[i] = 0 è appena stato controllato dall'if. Il docente osserva che in pratica questo caso è raro: se si cerca uno zero, magari bisogna guardare centomila elementi prima di trovarlo.
-2. Caso v[i] ≠ 0. Si esegue i = i + 1, e found non cambia. Prima parte: da 0 ≤ i < n segue 0 ≤ i + 1 ≤ n. Seconda parte: v[0], …, v[i − 1] erano diversi da 0 e ora si sa che anche v[i] lo è, quindi sono diversi da 0 tutti gli elementi da v[0] a v[i], cioè fino al nuovo valore di i meno 1. Terza parte: found era false per il test del while e non è cambiato, quindi la premessa dell'implicazione è falsa e l'implicazione è vera.
+**Esempio (Esempio 12.1.10).** Si progetta la macchina dell'addizione seriale (capitolo 43): ingressi {00, 01, 10, 11}, uscite {0, 1}, stati NC (iniziale) e C. Si segue la somma in colonna: la cifra è la somma modulo 2 di x, y e dell'eventuale riporto, e il nuovo stato dice se c'è riporto.
 
-**Uscita dal ciclo.** Quando il ciclo finisce, il test i < n && found == false è falso. Per le leggi di De Morgan (cap. 15) la negazione di una congiunzione è la disgiunzione delle negazioni: vale i ≥ n oppure found = true. In generale potrebbero valere entrambe, come nota il docente; qui l'invariante lo esclude, perché con found = true dà i < n. Sono i due modi in cui il ciclo può finire: l'indice è arrivato in fondo, oppure si è trovato uno zero prima. Restano da dimostrare le due implicazioni della condizione di uscita.
+```
+da NC:  00/0 -> NC    01/1 -> NC    10/1 -> NC    11/0 -> C
+da C :  00/1 -> NC    01/0 -> C     10/0 -> C     11/1 -> C
+```
 
-- Se found è false, allora found = true è falsa, quindi deve valere i ≥ n. Con la prima parte dell'invariante, i ≤ n, si ottiene i = n. Sostituendo i = n nella seconda parte: v[0], …, v[n − 1] sono tutti diversi da 0, cioè nel vettore non ci sono zeri.
-- Se found è true, la terza parte dell'invariante dà i < n e v[i] = 0. La prima parte dà 0 ≤ i, quindi i è un indice vero del vettore. La seconda parte dice che v[0], …, v[i − 1] non sono zeri, quindi v[i] è il primo zero.
+Gli unici passaggi di stato sono 11 da NC (1 + 1 = 10: scrivo 0, riporto 1 e passo a C) e 00 da C (0 + 0 + 1 = 1 senza riporto: torno a NC). Negli altri casi si conserva lo stato.
 
-Nella registrazione l'ultimo passaggio, i < n nel caso found = true, è quello su cui ci si ferma di più. L'intuizione è chiara: si è usciti perché found è diventato true, e in quel giro i non è stato incrementato. Per una prova che si possa controllare in modo meccanico, però, l'argomento deve venire dalle formule, e qui viene dalla terza parte dell'invariante. Il docente chiude con questa osservazione: anche quando non si hanno veri dubbi su un ciclo, comunicarlo a una macchina passo per passo non è così facile.
+**Esempio.** 6 + 7, cioè x = 110 e y = 111: le coppie, dalle cifre meno significative, sono 01, 11, 11, 00 (l'ultima è la coppia di zeri finale). Uscite: 1, 0, 1, 1, cioè la somma 1101 = 13. Gli stati attraversati sono NC, NC, C, C, NC.
 
-**Una precisazione aggiunta sulla terminazione.** L'invariante dà la correttezza parziale (cap. 43). Il ciclo termina, al massimo dopo n giri: a ogni giro o i cresce di 1, e i non può superare n, oppure found diventa true, e allora il test successivo è falso. Lo stesso vale per il ciclo della somma, dove i cresce di 1 a ogni giro da 1 fino a n.
+L'addizionatore non è legato a un numero di bit: la stessa macchina somma numeri lunghi quanto si vuole.
 
-## Riepilogo
-- Somma degli elementi: con sum = v[0] e i = 1, l'invariante è sum = v[0] + … + v[i − 1] e 1 ≤ i ≤ n; all'uscita i ≥ n e i ≤ n danno i = n, quindi sum contiene la somma di tutti gli elementi.
-- Ricerca del primo zero: l'invariante ha tre parti, 0 ≤ i ≤ n, gli elementi da v[0] a v[i − 1] non sono zeri, e se found è true allora i < n e v[i] = 0.
-- La condizione di uscita della ricerca è una congiunzione di due implicazioni: se found è false non ci sono zeri; se è true, i è l'indice del primo zero.
-- Nella prova servono regole che sembrano strane ma seguono dalle definizioni: un universale sull'insieme vuoto è vero, un'implicazione con la premessa falsa è vera, indebolire un'affermazione ne conserva la verità, sostituire un'espressione con una uguale non cambia il valore di verità.
-- All'uscita dal while vale la negazione del test: con un test composto da una congiunzione, per De Morgan si ottiene una disgiunzione, e si ragiona sui due casi.
-- La parte difficile resta scegliere l'invariante, in particolare l'intervallo dell'indice e, nella ricerca, la terza parte sull'implicazione.
+## Il flip-flop SR come macchina a stati finiti
+
+**Definizione.** Il **flip-flop SR** (~set-reset~) è una cella di memoria da **un bit**, con due ingressi S (set) e R (reset) e un'uscita Q:
+
+```
+ S R | Q
+ 1 1 | non ammesso
+ 1 0 | 1
+ 0 1 | 0
+ 0 0 | 1 se S è stato l'ultimo a valere 1
+       0 se R è stato l'ultimo a valere 1
+```
+
+(In parole povere: S scrive 1, R scrive 0 e con 0 0 la cella ricorda l'ultimo valore scritto. Non ricorda tutto il passato, solo quale dei due, S o R, ha valso 1 per ultimo.)
+
+Come macchina a stati finiti: due stati, «S è stato l'ultimo a valere 1» (Q = 1) e «R è stato l'ultimo a valere 1» (Q = 0). L'ingresso è la coppia sr (per esempio 10 vuol dire S = 1, R = 0) e l'uscita è Q. Per fissare uno stato iniziale si sceglie arbitrariamente quello con S.
+
+```
+stato                      sr    esce Q   nuovo stato
+S è stato l'ultimo (Q=1)   00      1      S
+                           10      1      S
+                           01      0      R
+R è stato l'ultimo (Q=0)   00      0      R
+                           01      0      R
+                           10      1      S
+```
+
+- Con 00 («cosa ricordi?») la macchina risponde e resta dov'è.
+- Riscrivere lo stesso valore (10 in S, 01 in R) non cambia niente.
+- Scrivere il valore opposto cambia stato: da S con 01 si va in R, da R con 10 si va in S. La macchina rimbalza tra due stati.
+
+**Esempio.** Ingresso 00, 10, 00, 01, 00, 00, 10, 00: uscita 1, 1, 1, 0, 0, 0, 1, 1. All'inizio si risponde 1 per convenzione, anche se nulla è stato scritto: serve per evitare una memoria indefinita (registrazione 2025). Nell'hardware reale una memoria non inizializzata può dare un valore casuale, ed è per questo che alcuni linguaggi di programmazione impediscono di leggere variabili non inizializzate (registrazione 2025; in C no: il valore è indeterminato).
+
+**L'ingresso 11 non è ammesso.** Chiede di scrivere insieme 1 e 0, una richiesta contraddittoria. Cosa fa un circuito reale in questo caso dipende da come è costruito: alcuni oscillano tra due valori, altri danno un valore sbagliato senza segnalare errore, il che è peggio di un messaggio di errore (registrazione 2025).
+
+**Astrazione.** Questa macchina descrive **qualunque** memoria da un bit, senza dire come è fatta. Il circuito reale ha dei cicli (Figura 12.1.8 del libro) e per essere realizzato ci sono più modi. La memoria è «circolante»: finché c'è corrente l'informazione circola, allo spegnimento si perde (registrazione 2025).
+
+## Cosa le macchine a stati finiti non descrivono
+
+Gli stati sono un insieme **finito**: quando la macchina è realizzata, sono le stringhe di bit di una memoria di dimensione fissa. Un calcolatore reale ha una memoria che si può ampliare: se un calcolo non ci sta, si aggiunge memoria e lo si riprende. Alcuni compiti, anche semplici, richiedono una memoria che nel caso peggiore cresce con l'ingresso, e una macchina a stati finiti non può farli (registrazione 2025). Il libro lo propone come esercizio da dimostrare: non esiste una macchina a stati finiti che riceva una stringa di bit ed emetta 1 quando il numero di 1 ricevuti è uguale al numero di 0 (Esercizio 28), né una che faccia la moltiplicazione seriale (Esercizio 29).
+
+## Esercizi
+
+**Esercizio 1 (Esercizio 11 del libro).** Macchina dell'Esercizio 1 del libro (I = {a, b}, O = {0, 1}, S = {σ₀, σ₁}: da σ₀ si va in σ₁ sia con a sia con b, emettendo 1; da σ₁, con a si va in σ₀ emettendo 0 e con b si resta in σ₁ emettendo 1). Ingresso abba.
+- σ₀, a: esce 1, nuovo stato σ₁.
+- σ₁, b: esce 1, resta σ₁.
+- σ₁, b: esce 1, resta σ₁.
+- σ₁, a: esce 0, nuovo stato σ₀.
+
+Uscita 1110 (coincide con la soluzione del libro).
+
+**Esercizio 2 (Esercizio 14 del libro).** Macchina dell'Esercizio 4 del libro (I = {a, b, c}, S = {σ₀, σ₁, σ₂}; f e g: da σ₀: a→σ₀/0, b→σ₁/1, c→σ₂/0; da σ₁: a→σ₁/1, b→σ₁/1, c→σ₀/1; da σ₂: a→σ₂/1, b→σ₁/0, c→σ₀/0). Ingresso aabbcc: uscita 001110 (coincide con la soluzione).
+
+**Esercizio 3 (Esercizio 21 del libro).** Progettare una macchina con ingresso un bit che emette 1 se finora ha ricevuto un numero **pari** di 1 e altrimenti 0. Bastano due stati: E (numero pari, iniziale) e O (numero dispari). Ogni 1 scambia lo stato, ogni 0 lo lascia com'è. L'uscita è 1 se si arriva in E e 0 se si arriva in O.
+
+```
+E: 0/1 -> E    1/0 -> O
+O: 0/0 -> O    1/1 -> E
+```
+
+Con ingresso 1101 l'uscita è 0, 1, 1, 0.
+
+**Metodo.** Per progettare una macchina: (1) chiedersi che cosa serve ricordare del passato (gli stati); (2) scegliere lo stato iniziale, cioè la situazione prima di leggere qualunque simbolo; (3) per ogni stato e ogni simbolo decidere uscita e nuovo stato; (4) controllare con una stringa di prova.
+
+Trappola d'esame: l'uscita si scrive nell'**arco**, cioè dipende dallo stato in cui si è **e** dal simbolo letto: in un diagramma da ogni stato esce un'etichetta i/o per ciascun simbolo di I (se due simboli portano nello stesso stato possono stare sulla stessa freccia, come a/1, b/0 su σ₁).
