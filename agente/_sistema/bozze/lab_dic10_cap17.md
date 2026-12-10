@@ -251,37 +251,68 @@ Con a3 = 61, 39, 10, 70, 3, 88, 35, 49, 71, 89, 90, 6, 73 e [10, 71]: tengo 61, 
 
 ## Es 7: sottoinsiemi di array (Moodle: Lab09-Es2)
 
-Su Moodle l'esercizio «Sottoinsieme ricorsivo» ha specifica e codice da completare (il titolo è l'unica informazione disponibile oltre al nome). Ipotesi: verificare se tutti gli elementi di un array a compaiono in un array b, cioè a ⊆ b (da verificare sulla specifica, anche per la molteplicità: qui i duplicati contano una volta sola).
+Il testo dell'esercizio su Moodle chiede quattro funzioni ricorsive su array, ognuna con la sua **funzione involucro**, senza cicli `for` o `while`:
 
-È una **quantificazione universale** (∀ x in a) il cui test interno è una **quantificazione esistenziale** (∃ y in b : y == x): due ricorsioni, una dentro l'altra.
+- `leggi_arrayR`: legge n valori con `scanf` e li mette in `a[]`;
+- `somma_arrayR`: somma i valori di `a[]`;
+- `esiste_val_in_arrayR`: dice se `val` compare in `a[]`;
+- `sottoinsiemeR`: dice se ogni elemento di `a[]` compare in `b[]`.
+
+Il programma legge due array, ognuno come lunghezza seguita dai valori. Stampa su una riga le due somme e sulla riga dopo due valori booleani (0 o 1): se A è sottoinsieme di B e se B è sottoinsieme di A. Esempio: con input `2` / `1 3` / `3` / `1 2 3` si stampa `4 6` e poi `1 0`.
+
+Nel codice di Moodle sono già dati il `main` e l'involucro `leggi_array`; `leggi_arrayR` e le altre funzioni si completano così.
 
 ```
-// vero se x compare in b[j..bLen)
-bool contieneR(const size_t bLen, const int b[], const int x, const size_t j) {
-    if (j == bLen) {
-        return false;
-    }
-    return b[j] == x || contieneR(bLen, b, x, j + 1);
-}
-
-// vero se ogni a[i], con indice da i in poi, compare in b
-bool sottoinsiemeR(const size_t aLen, const int a[],
-                   const size_t bLen, const int b[], const size_t i) {
+void leggi_arrayR(const size_t aLen, int a[], size_t i) {
     if (i == aLen) {
-        return true;                          // vacuamente vero
+        return;                          // caso base: letti tutti
     }
-    return contieneR(bLen, b, a[i], 0) && sottoinsiemeR(aLen, a, bLen, b, i + 1);
+    scanf("%d", &a[i]);                  // prologo: leggo a[i]...
+    leggi_arrayR(aLen, a, i + 1);        // ...poi il resto
 }
-```
+void leggi_array(const size_t aLen, int a[]) {
+    leggi_arrayR(aLen, a, 0);
+}
 
-```
+int somma_arrayR(const size_t aLen, int a[], size_t i) {
+    if (i == aLen) {
+        return 0;                        // somma dell'array vuoto
+    }
+    return a[i] + somma_arrayR(aLen, a, i + 1);
+}
+int somma_array(const size_t aLen, int a[]) {
+    return somma_arrayR(aLen, a, 0);
+}
+
+bool esiste_val_in_arrayR(const size_t aLen, const int a[], int val, size_t i) {
+    if (i == aLen) {
+        return false;                    // nessuno trovato
+    }
+    return a[i] == val || esiste_val_in_arrayR(aLen, a, val, i + 1);
+}
+bool esiste_val_in_array(const size_t aLen, const int a[], int val) {
+    return esiste_val_in_arrayR(aLen, a, val, 0);
+}
+
+bool sottoinsiemeR(const size_t aLen, const int a[],
+                   const size_t bLen, const int b[], size_t i) {
+    if (i == aLen) {
+        return true;                     // vacuamente vero
+    }
+    return esiste_val_in_array(bLen, b, a[i])
+        && sottoinsiemeR(aLen, a, bLen, b, i + 1);
+}
 bool sottoinsieme(const size_t aLen, const int a[],
-                  const size_t bLen, const int b[]) {   // involucro
+                  const size_t bLen, const int b[]) {
     return sottoinsiemeR(aLen, a, bLen, b, 0);
 }
 ```
 
-Con a = 2, 4 e b = 1, 2, 3, 4 il risultato è true; con a = 2, 5 è false (il 5 non c'è in b); con a vuoto è true per qualunque b, anche vuoto (l'insieme vuoto è sottoinsieme di tutto); con b vuoto e a non vuoto è false. Con a = 2, 2 e b = 2 è true.
+Il sottoinsieme è una **quantificazione universale** (per ogni x in a) che dentro contiene una **quantificazione esistenziale** (esiste y in b con y == x): due ricorsioni, una dentro l'altra. L'universale si chiude con `&&` e caso base `true`, l'esistenziale con `||` e caso base `false`.
+
+Nell'esempio: a = {1, 3}, b = {1, 2, 3}. Le somme sono 4 e 6. A ⊆ B è vero (1 e 3 sono in b), B ⊆ A è falso (il 2 non è in a): si stampa `1 0`. Altri casi: con a vuoto il risultato è vero per qualunque b, perché l'insieme vuoto è sottoinsieme di tutto; con b vuoto e a non vuoto è falso; i doppioni contano una volta sola (a = {2, 2}, b = {2} dà vero).
+
+Attenzione nel `main` di Moodle: le funzioni involucro (senza `R`) sono dichiarate con i prototipi in cima; le funzioni `R` vanno scritte **prima** dei loro involucri, che le chiamano.
 
 ## Riepilogo
 
@@ -290,4 +321,4 @@ Con a = 2, 4 e b = 1, 2, 3, 4 il risultato è true; con a = 2, 5 è false (il 5 
 - Confronto di array: finiti insieme → true, finito uno solo → false, mai leggere oltre; universale con `&&`, esistenziale con `||`.
 - Funzioni in-place con due indici (`i` legge, `j ≤ i` scrive) e il valore finale di `j` come nuova lunghezza; capovolgimento con intervallo [left, right).
 - Trappole con `size_t`: `aLen - 1` con aLen == 0, confronti di un `int` con un `size_t`, `% 2 == 1` sui negativi.
-- Il sottoinsieme è un universale con un esistenziale dentro (il testo dell'esercizio sta su Moodle).
+- Il sottoinsieme è un universale (`&&`, base `true`) con dentro un esistenziale (`||`, base `false`): `sottoinsiemeR` chiama `esiste_val_in_array`.

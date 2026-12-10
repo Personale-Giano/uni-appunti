@@ -108,28 +108,36 @@ Esempio: a = 3, b = 5, c = 4, d = 14. Euclide esteso dà g = 1 e (x_{base}, y_{b
 
 ## Es 8: slalom sciistico (Moodle: Lab09-Es3)
 
-Un esercizio su Moodle (specifica e codice da completare non sono nelle slide). Il testo: uno sciatore affronta una discesa di lunghezza c. Per ogni unità di c può scendere a destra, spostandosi orizzontalmente di a metri, o a sinistra, spostandosi di b metri. Partendo dalla posizione orizzontale 0, si devono determinare le combinazioni di x discese a destra e y a sinistra per raggiungere una posizione finale d compresa tra d1 e d2, che sono i limiti delle porte del traguardo.
+Il testo dell'esercizio su Moodle: uno sciatore percorre una discesa lunga c. Per ogni unità di c può scendere a destra, spostandosi orizzontalmente di a metri, oppure a sinistra, spostandosi di b metri. Parte dalla posizione orizzontale 0 e deve arrivare in una posizione d compresa nell'intervallo **[d1, d2)**, le porte del traguardo. Può cambiare direzione a ogni unità.
 
-La formulazione con Euclide esteso è:
+Con x discese a destra e y a sinistra il sistema è:
 
-- A. a·x + b·y = d;
+- A. a·x + b·y = d, con d ∈ [d1, d2);
 - B. x + y = c;
-- C. x ≥ 0, y ≥ 0, d ∈ [d1, d2).
+- C. x ≥ 0, y ≥ 0.
 
-La (A) si riconduce all'identità di Bézout, con l'algoritmo esteso di questo capitolo. La (B) dice che le unità della discesa sono tutte usate o a destra o a sinistra. Per ogni d nell'intervallo [d1, d2) c'è al più una coppia (x, y), quella del problema precedente.
+**a e b hanno il segno**: nell'esempio del testo b = −7, cioè andare a sinistra sposta indietro di 7 metri.
 
-Ipotesi (da verificare sulla specifica): `a` e `b` sono i due spostamenti orizzontali con segno; se `b` è dato come lunghezza positiva e a sinistra si va indietro, nell'equazione si usa −b al posto di b. Funzione possibile (non nelle slide), che fa i passaggi sopra e controlla il vincolo C sulle quantità:
+Si leggono i 5 interi a, b, c, d1, d2 e si stampano tutte le posizioni d valide con i loro x e y, **in ordine crescente di d**, una per riga nel formato `"d=%d x=%d y=%d\n"`. Il programma deve essere ricorsivo. Esempio dal testo: con input `9 -7 12 58 83` l'output è
+
+```
+d=60 x=9 y=3
+d=76 x=10 y=2
+```
+
+Infatti con x + y = 12 vale d = 9x − 7(12 − x) = 16x − 84. Per stare in [58, 83) serve 142 ≤ 16x < 167, cioè x = 9 (d = 60) oppure x = 10 (d = 76).
+
+La (A) si risolve con Euclide esteso e la (B) fissa l'unica coppia, come nel problema del paragrafo precedente: si usa la funzione `slalom_soluzione` qui sotto. Nel codice di Moodle la funzione di Euclide esteso si chiama `mcd_euclide_extR`: è la `mcd_euclideExtR` di questo capitolo con il nome di Moodle, e qui sotto si usa quel nome.
 
 ```
 // true se a != b ed esistono x, y interi >= 0 con a*x + b*y == d e
 // x + y == c; in tal caso li scrive in *pX e *pY.
-// Il caso a == b non è gestito (ritorna false). Servono <stdbool.h> e <stdio.h>.
 bool slalom_soluzione(int a, int b, int c, int d, int* pX, int* pY) {
     if (a == b) {
         return false;            // caso degenerato (denominatore 0): a parte
     }
     int xb, yb;
-    int g = mcd_euclideExtR(a, b, &xb, &yb);
+    int g = mcd_euclide_extR(a, b, &xb, &yb);
     if (d % g != 0) {
         return false;            // g non divide d: (A) senza soluzioni intere
     }
@@ -154,18 +162,32 @@ bool slalom_soluzione(int a, int b, int c, int d, int* pX, int* pY) {
 }
 ```
 
-Per le porte del traguardo si prova ogni d da d1 a d2 − 1 e si stampano le coppie trovate (se la specifica vieta i cicli si può scrivere la scansione di d in modo ricorsivo, con lo schema del capitolo 17, adattato):
+Le formule restano giuste anche con b negativo e con un MCD negativo (con operandi negativi il codice C può restituirlo così): vale sempre a·x_{base} + b·y_{base} = g, e la soluzione generale x = x_{0} + k·(b/g), y = y_{0} − k·(a/g) non dipende dal segno di g.
+
+Niente cicli: la scansione di d da d1 a d2 − 1 si fa con una ricorsione crescente, con lo schema del capitolo 17. Così le righe escono già in ordine crescente di d.
 
 ```
-for (int d = d1; d < d2; d++) {
+void stampa_porteR(int a, int b, int c, int d, int d2) {
+    if (d >= d2) {
+        return;                          // caso base: intervallo finito
+    }
     int x, y;
     if (slalom_soluzione(a, b, c, d, &x, &y)) {
-        printf("d=%d: %d destra, %d sinistra\n", d, x, y);
+        printf("d=%d x=%d y=%d\n", d, x, y);   // prologo: prima d...
     }
+    stampa_porteR(a, b, c, d + 1, d2);   // ...poi le posizioni dopo
+}
+
+int main(void) {
+    int a, b, c, d1, d2;
+    scanf("%d%d%d%d%d", &a, &b, &c, &d1, &d2);
+    stampa_porteR(a, b, c, d1, d2);
 }
 ```
 
-Esempio con a = 3, b = 5, c = 4 e porte [12, 21): le posizioni raggiungibili sono d = 12 (x = 4, y = 0), 14 (3, 1), 16 (2, 2), 18 (1, 3) e 20 (0, 4); le altre non hanno soluzione, perché con x + y = 4 vale d = 3x + 5(4 − x) = 20 − 2x, sempre pari.
+Un altro esempio, con a = 3, b = 5, c = 4 e porte [12, 21): escono d = 12 (x = 4, y = 0), 14 (3, 1), 16 (2, 2), 18 (1, 3) e 20 (0, 4). Le altre posizioni non hanno soluzione, perché con x + y = 4 vale d = 3x + 5(4 − x) = 20 − 2x, che è sempre pari.
+
+Il caso a == b non è gestito dalla funzione: tutte le discese spostano allo stesso modo, quindi c'è una sola posizione d = a·c e vanno bene tutte le coppie con x + y = c. Il testo non dice come stamparle, quindi è un caso da trattare a parte se serve. Nota anche che la ricorsione su d è profonda d2 − d1 chiamate: va bene per porte di qualche centinaio di metri, non per intervalli enormi.
 
 ## Riepilogo
 
@@ -173,4 +195,4 @@ Esempio con a = 3, b = 5, c = 4 e porte [12, 21): le posizioni raggiungibili son
 - Se g divide d, a·x + b·y = d ha come soluzioni x = x_{0} + k·δx, y = y_{0} − k·δy, con x_{0} = d·x_{base}/g, y_{0} = d·y_{base}/g, δx = b/g, δy = a/g; se g non divide d non ne ha.
 - Con il vincolo x + y = c: k = (c − x_{0} − y_{0}) / (δx − δy), intero oppure niente soluzione; la coppia è unica, poi si controllano x, y ≥ 0.
 - Casi degenerati: a == b (denominatore 0), a = b = 0 (g = 0), overflow di d·x_{base}.
-- Slalom: per ogni d in [d1, d2) si applica la funzione; il testo preciso dell'esercizio sta su Moodle.
+- Slalom: a e b con segno; per ogni d in [d1, d2), scandito con una ricorsione crescente, si applica `slalom_soluzione` e si stampa `d=… x=… y=…` in ordine crescente di d.

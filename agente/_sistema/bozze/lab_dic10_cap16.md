@@ -273,56 +273,68 @@ La domanda nel file, «perché devo memorizzare `ch`?»: perché si legge e si s
 
 ## Es 4: delezione di basi (Moodle: Lab09-Es1)
 
-In genetica una **delezione** è la perdita di una o più basi azotate (A, T, C, G) in una sequenza di DNA. Nell'esempio, da `ATTACGGTCATAGGCGATGGAC` si perde `GTCAT` e resta `ATTACG` seguito da `AGGCGATGGAC`. L'esercizio sta su Moodle (specifica e codice da completare, non nelle slide): richiede di completare il programma con funzioni **tutte ricorsive**, senza cicli `for` o `while`.
+In genetica una **delezione** è una mutazione: si perdono uno o più nucleotidi (A, T, C, G) di una sequenza di DNA.
 
-Ipotesi su cosa si chieda (da verificare sulla specifica): costruire la sequenza dopo la perdita della prima occorrenza di una sottosequenza. Servono due funzioni: un test «inizia con» e una copia che salta la sottosequenza.
+Il testo dell'esercizio su Moodle: si leggono due stringhe di al massimo 100 caratteri, `seq` e `del_seq`. Il programma stampa `seq` **togliendo tutte le occorrenze** di `del_seq` e scrivendo al loro posto un trattino `'-'`. Si possono usare solo funzioni ricorsive, **niente `for` né `while`**. Esempio: con `seq = "TACGCACGAT"` e `del_seq = "ACG"` si stampa `T-C-AT` (T, poi ACG → -, poi C, poi ACG → -, poi A e T).
+
+Il suggerimento del testo è di scrivere due funzioni:
+
+- `prefixR`, che dice se una stringa è prefisso di un'altra;
+- `stampa_filtro_substrR`, che a ogni passo usa `prefixR` per capire se dal carattere corrente comincia la sottosequenza da togliere.
 
 ```
-// true se pStr inizia con pPre (prefisso)
-bool inizia_conR(const char* pStr, const char* pPre) {
+#include <stdio.h>
+#include <stdbool.h>
+
+// true se pPre è un prefisso di pStr
+bool prefixR(const char* pStr, const char* pPre) {
     if (*pPre == '\0') {
-        return true;                   // prefisso esaurito: tutto coincide
+        return true;                 // prefisso finito: tutto coincide
     }
     if (*pStr != *pPre) {
-        return false;                  // include il caso pStr finita
+        return false;                // comprende il caso pStr finita
     }
-    return inizia_conR(pStr + 1, pPre + 1);
+    return prefixR(pStr + 1, pPre + 1);
 }
 
-// copia pSrc in pDest, terminatore compreso
-void copiaR(const char* pSrc, char* pDest) {
-    *pDest = *pSrc;
-    if (*pSrc != '\0') {
-        copiaR(pSrc + 1, pDest + 1);
+// lunghezza di una stringa, in modo ricorsivo (niente cicli)
+size_t lunghezzaR(const char* pStr) {
+    if (*pStr == '\0') {
+        return 0;
     }
+    return 1 + lunghezzaR(pStr + 1);
 }
 
-// scrive in pDest la stringa pSrc senza la prima occorrenza di pDel
-// (delLen = lunghezza di pDel, ricavata con strlen)
-void elimina_primaR(const char* pSrc, char* pDest,
-                    const char* pDel, size_t delLen) {
-    if (*pSrc == '\0') {
-        *pDest = '\0';
-        return;
+// stampa pSeq mettendo '-' al posto di ogni occorrenza di pDel
+void stampa_filtro_substrR(const char* pSeq, const char* pDel, size_t delLen) {
+    if (*pSeq == '\0') {
+        return;                                  // caso base: sequenza finita
     }
-    if (inizia_conR(pSrc, pDel)) {
-        copiaR(pSrc + delLen, pDest);  // salta delLen caratteri, copia il resto
+    if (delLen > 0 && prefixR(pSeq, pDel)) {
+        printf("-");                             // occorrenza trovata
+        stampa_filtro_substrR(pSeq + delLen, pDel, delLen);  // la salto tutta
     } else {
-        *pDest = *pSrc;
-        elimina_primaR(pSrc + 1, pDest + 1, pDel, delLen);
+        printf("%c", *pSeq);                     // carattere normale
+        stampa_filtro_substrR(pSeq + 1, pDel, delLen);
     }
 }
-```
 
-Su `"ATTACGGTCATAGGCGATGGAC"` con `"GTCAT"` si ottiene `"ATTACGAGGCGATGGAC"`; se `"GTCAT"` non compare la stringa resta uguale, e se è l'intera stringa il risultato è la stringa vuota. Altri casi: `"AAAG"` meno `"AAG"` dà `"A"`; con una sottosequenza vuota non cambia nulla. `delLen` si calcola una volta sola nell'involucro con `strlen` (da `string.h`: funzione di libreria, non un ciclo scritto da noi; se le funzioni di libreria fossero vietate, si può usare la `strlenR` ricorsiva del capitolo 31 di Programmazione):
-
-```
-void elimina_prima(const char* pSrc, char* pDest, const char* pDel) {
-    elimina_primaR(pSrc, pDest, pDel, strlen(pDel));
+int main(void) {
+    char seq[101], del_seq[101];         // 100 caratteri + '\0'
+    scanf("%100s", seq);
+    scanf("%100s", del_seq);
+    stampa_filtro_substrR(seq, del_seq, lunghezzaR(del_seq));
+    printf("\n");
 }
 ```
 
-(precisazione: nel file `stringheR.c` si include `<strings.h>`, ma `strcmp`, usata dal `main`, è dichiarata in `<string.h>`: se il compilatore non la trova, si includa `<string.h>`.)
+Tre cose da notare:
+
+- dopo un'occorrenza si salta di `delLen` caratteri, non di uno: così `"AAAA"` con `"AA"` dà `--` e non `---`;
+- la guardia `delLen > 0` serve perché la stringa vuota è prefisso di tutto: senza guardia la funzione si richiamerebbe sempre sullo stesso puntatore, all'infinito;
+- la lunghezza si calcola una volta sola, prima della ricorsione, con una funzione ricorsiva come la `strlenR` del capitolo 31 di Programmazione. `strlen` di `string.h` è una funzione di libreria: il testo chiede «solo funzioni ricorsive», quindi è più prudente non usarla.
+
+Altri casi: `"ACGT"` con `"TTT"` resta `ACGT`; `"ACG"` con `"ACG"` dà `-`.
 
 ## Riepilogo
 
@@ -330,4 +342,4 @@ void elimina_prima(const char* pSrc, char* pDest, const char* pDel) {
 - Stringhe: caso base `*pStr == '\0'`, passo su `pStr + 1`; stampa normale = prologo, rovesciata = epilogo; confronto: caratteri diversi → false, entrambi `'\0'` → true.
 - In-place: `filtra_carattere` con due puntatori (lettura e scrittura) e `'\0'` finale scritto a mano; `capovolgi_str` memorizza `ch` prima di scendere.
 - `isupper`/`islower` in `ctype.h`, con cast a `unsigned char`.
-- Delezione di basi: l'esercizio completo è su Moodle; la funzione proposta è un'ipotesi.
+- Delezione di basi: `prefixR` + stampa che, se dal carattere corrente comincia `del_seq`, stampa `-` e salta `delLen` caratteri; guardia `delLen > 0`.
