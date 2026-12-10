@@ -13,9 +13,13 @@ Dimostrazione (criterio dei sottogruppi, capitolo 40).
 
 In generale l'unione di due sottogruppi **non** è un sottogruppo. Controesempio in (ℤ, +): 2ℤ e 3ℤ sono sottogruppi, e 2, 3 ∈ 2ℤ ∪ 3ℤ, ma 2 + 3 = 5 ∉ 2ℤ ∪ 3ℤ (5 non è multiplo né di 2 né di 3). L'unione non è stabile rispetto alla somma.
 
+Succede lo stesso con i sottospazi vettoriali in algebra lineare: l'intersezione di due sottospazi è un sottospazio (due piani per l'origine si tagliano in una retta, due rette in un punto), mentre l'unione di due rette non è un sottospazio. Il motivo è lo stesso: l'intersezione conserva la chiusura rispetto alla somma, l'unione no.
+
 ## I sottogruppi Nℤ
 
 Per N ∈ ℕ, Nℤ = { multipli di N } = { Nk : k ∈ ℤ }. Per il criterio, Nℤ ≤ ℤ: Nℤ ≠ ∅ perché 0 = N · 0 ∈ Nℤ; se m_{1} = Nk_{1} e m_{2} = Nk_{2}, allora m_{1} − m_{2} = N(k_{1} − k_{2}) ∈ Nℤ (in notazione additiva «x \* y^{−1}» diventa x − y). Si ha 0ℤ = {0} e 1ℤ = ℤ.
+
+Si può prendere N ∈ ℕ senza perdere nulla: i multipli di −N sono gli stessi di N ((−N)ℤ = Nℤ, per esempio (−6)ℤ = 6ℤ).
 
 Intersezioni di sottogruppi di questa forma:
 
@@ -42,6 +46,8 @@ Dimostrazione.
 5. Da 3 e 4, H = Nℤ. ∎
 
 Passaggio chiave (punto 4): r potrebbe essere 0 oppure no, ma r ∈ H e r < N; se fosse positivo sarebbe in S più piccolo del minimo, quindi r = 0. È la stessa idea della divisione euclidea (capitolo 23).
+
+Dettaglio del punto 3: da N ∈ H, per chiusura N + N = 2N ∈ H, 2N + N = 3N ∈ H e così via; per gli opposti −N, −2N, … ∈ H; e 0 ∈ H perché è il neutro. Quindi ogni multiplo di N sta in H.
 
 ## Esempio aggiunto: aℤ + bℤ
 

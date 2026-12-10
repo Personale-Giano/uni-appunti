@@ -22,6 +22,8 @@ Dimostrazione.
 
 Esempio di (3) (non dagli appunti del docente). In S_{3} (composizione da destra a sinistra) siano σ = (1 2) e τ = (1 2 3). Allora σ ∘ τ = (2 3), il cui inverso è (2 3). D'altra parte τ^{−1} = (1 3 2), σ^{−1} = (1 2), e τ^{−1} ∘ σ^{−1} = (1 3 2) ∘ (1 2) = (2 3): coincide. Invece σ^{−1} ∘ τ^{−1} = (1 2) ∘ (1 3 2) = (1 3), diverso: l'ordine va invertito.
 
+La regola (3) è la stessa delle funzioni composte: l'inversa di f ∘ g è g^{−1} ∘ f^{−1} (capitolo 9). Anche la cancellazione (4) ha un significato semplice: «semplificare» x vuol dire moltiplicare per x^{−1} dallo stesso lato, e la dimostrazione usa proprio l'associatività per spostare le parentesi.
+
 Altre due conseguenze utili (non dagli appunti del docente). L'inverso dell'inverso è l'elemento stesso: (x^{−1})^{−1} = x, perché x è un inverso di x^{−1} e l'inverso è unico. L'equazione a \* x = b ha l'unica soluzione x = a^{−1} \* b (si moltiplica a sinistra per a^{−1}; unicità per la cancellazione).
 
 Trappola d'esame (non dagli appunti del docente): la legge di cancellazione vale nei gruppi, non in tutti i monoidi. In (ℤ_{6}, ·), che è un monoide ma non un gruppo, [2][1] = [2][4] = [2] ma [1] ≠ [4]: non si può «semplificare» [2] perché non è invertibile. In ℤ_{6}^{×} = {[1], [5]} invece la semplificazione funziona.

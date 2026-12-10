@@ -8,6 +8,8 @@ Dati due gruppi si può costruirne uno nuovo mettendo le loro operazioni «in pa
 
 (In parole povere: una coppia si compone con un'altra coppia facendo lavorare la prima coordinata con la prima e la seconda con la seconda, ciascuna con la propria operazione. Se i due gruppi sono (ℤ, +) la somma di coppie è (a, b) + (c, d) = (a + c, b + d), come per i vettori del piano.)
 
+Convenzione: quando si scrive «il gruppo G_{1} × G_{2}» senza indicare l'operazione, si intende sempre il gruppo prodotto, cioè l'operazione componente per componente; e su ogni componente vale la convenzione del capitolo 36 (in ℤ_{2} × ℤ_{3} entrambe le componenti si sommano).
+
 **Proposizione.** (G_{1} × G_{2}, \*) è un gruppo. Il neutro è (e_{1}, e_{2}) e l'inverso di (a, b) è (a^{−1}, b^{−1}). Inoltre |G_{1} × G_{2}| = |G_{1}| · |G_{2}| se i gruppi sono finiti.
 
 (In parole povere: se si mettono insieme due gruppi in questo modo, si ottiene ancora un gruppo; il neutro e l'inverso si prendono coordinata per coordinata.)
@@ -40,6 +42,8 @@ Con ℤ_{2} = {[0], [1]} e ℤ_{3} = {[0], [1], [2]} (le classi mod 2 e mod 3, s
 
 Per esempio (1, 1) + (1, 1) = (0, 2) e (0, 2) + (0, 1) = (0, 0), quindi (0, 2) è l'opposto di (0, 1). Il gruppo è abeliano, perché ℤ_{2} e ℤ_{3} lo sono.
 
+Per scrivere a mano senza confondere i moduli si può usare ā per [a]_{2} e a con doppia barra per [a]_{3}. Poiché il gruppo è abeliano la tavola è simmetrica rispetto alla diagonale: basta riempirne metà e poi ribaltarla.
+
 Osservazione (non dagli appunti del docente: i multipli di (1,1) sono un calcolo aggiunto, il legame con ℤ_{6} è dal libro, cap. 7, prop. 7.16). Sommando (1, 1) a sé stesso si ottengono in ordine (1, 1), (0, 2), (1, 0), (0, 1), (1, 2), (0, 0): tutti i sei elementi. La funzione ℤ_{6} → ℤ_{2} × ℤ_{3}, [n]_{6} ↦ ([n]_{2}, [n]_{3}) del capitolo 35 è una biezione che rispetta la somma: quando MCD(a, b) = 1, ℤ_{ab} e ℤ_{a} × ℤ_{b} si comportano allo stesso modo.
 
 ## Esempio: S_{3} × ℤ_{2}
@@ -48,6 +52,7 @@ Gli elementi sono le coppie (σ, [a]) con σ ∈ S_{3} e [a] ∈ ℤ_{2}: in tut
 
 - ((1 2), [1]) \* ((1 2 3), [1]) = ((1 2) ∘ (1 2 3), [1] + [1]) = ((2 3), [0]).
 - Inverso: ((1 2 3), [1])^{−1} = ((1 2 3)^{−1}, −[1]) = ((1 3 2), [1]), perché in ℤ_{2} l'opposto di [1] è [1] stesso.
+- L'inverso di un ciclo si ottiene leggendolo al contrario: (1 2 3)^{−1} = (3 2 1) = (1 3 2).
 - Non è abeliano, perché S_{3} non lo è: ((1 2), [0]) \* ((1 3), [0]) = ((1 3 2), [0]) ≠ ((1 2 3), [0]) = ((1 3), [0]) \* ((1 2), [0]).
 
 ## Tre o più gruppi, e potenze di un gruppo

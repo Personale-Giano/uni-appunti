@@ -22,6 +22,8 @@ Per ∼_{2} la dimostrazione è analoga (non scritta negli appunti): x^{−1}x =
 
 **Definizione.** Le classi di equivalenza rispetto a ∼_{1} si dicono **laterali destri** di H in G; quelle rispetto a ∼_{2} **laterali sinistri** di H in G.
 
+Il nome viene dal lato su cui sta x: in Hx l'elemento x moltiplica da destra (laterale destro), in xH da sinistra (laterale sinistro).
+
 ## Descrizione dei laterali
 
 (Dal libro, cap. 6, def. 6.13 e prop. 6.14; non è negli appunti, ma coincide con le definizioni precedenti.) Per g ∈ G si pone

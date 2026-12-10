@@ -42,6 +42,8 @@ Per riconoscere la struttura si controllano in ordine: chiusura, associatività,
 
 Convenzione di lettura: se si scrive «il gruppo ℤ, ℚ, ℝ, ℂ, ℤ_{N}» l'operazione sottintesa è +; se si scrive «il gruppo ℚ^{×}, ℝ^{×}, ℂ^{×}, ℤ_{N}^{×}» è il prodotto.
 
+La ragione della convenzione: ℤ, ℤ_{N}, ℚ, ℝ, ℂ sono gruppi **solo** con la somma (con il prodotto lo 0 non è invertibile); le versioni ℚ^{×}, ℝ^{×}, ℂ^{×} («senza lo zero») e ℤ_{N}^{×} (i soli elementi invertibili) sono gruppi **solo** con il prodotto (con la somma non sono nemmeno chiuse: 1 + (−1) = 0). Quindi l'operazione si capisce dal simbolo: senza il × in apice è +, con il × in apice è ·. I primi si chiamano **gruppi additivi**, i secondi **gruppi moltiplicativi**.
+
 ## Il gruppo (ℤ_{N}^{×}, ·)
 
 **Proposizione.** (ℤ_{N}^{×}, ·) è un gruppo abeliano.

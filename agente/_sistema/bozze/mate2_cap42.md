@@ -27,6 +27,8 @@ Se anche una sola condizione fallisce, non è un gruppo, e basta indicare quale 
 - Elemento neutro: sì, (1, 0). Si cerca (x, y) con (a, b) \* (x, y) = (a, b) per ogni (a, b), cioè (ax + 7by, ay + bx) = (a, b), cioè a(x − 1) + 7by = 0 e b(x − 1) + ay = 0 per ogni a, b. Si trova x = 1 e y = 0. Controllo: (a, b) \* (1, 0) = (a · 1 + 7b · 0, a · 0 + b · 1) = (a, b).
 - Inversi: no. Per (a, b) = (0, 0) il sistema (a, b) \* (x, y) = (1, 0) diventa 0 = 1 (prima equazione): non ha soluzione, quindi (0, 0) non ha inverso. Dunque (ℚ × ℚ, \*) **non è un gruppo**.
 
+Attenzione alla differenza tra neutro e inverso: il neutro deve andare bene **per ogni** (a, b), mentre per l'inverso (a, b) è fissato e si cerca (x, y) che dipende da (a, b). Inoltre, avendo verificato subito che \* è commutativa, neutro e inversi si controllano in un solo ordine.
+
 **2) Su X = (ℚ × ℚ) ∖ {(0, 0)}.** Ora (0, 0) è tolto, ma bisogna verificare che X sia chiuso.
 
 - Chiusura. Siano (a, b), (c, d) ∈ X. Si deve mostrare (ac + 7bd, ad + bc) ≠ (0, 0). Si supponga per assurdo ac + 7bd = 0 e ad + bc = 0. Allora (c, d) è una soluzione non nulla del sistema lineare omogeneo ax + 7by = 0, bx + ay = 0 nelle incognite x, y, la cui matrice dei coefficienti ha determinante a² − 7b². Un sistema omogeneo con una soluzione non nulla ha determinante 0, quindi a² − 7b² = 0 con a, b ∈ ℚ. Se b = 0 allora a = 0 e (a, b) = (0, 0), assurdo. Se b ≠ 0, (a/b)² = 7, cioè a/b = ±√7 ∈ ℚ, assurdo (√7 è irrazionale: se a/b = p/q in forma ridotta con p² = 7q², allora 7 | p, quindi 49 | p², quindi 7 | q², quindi 7 | q: contraddice la riduzione). Quindi X è chiuso.
@@ -38,6 +40,16 @@ Dunque (X, \*) è un **gruppo abeliano**.
 Osservazione (aggiunta, non dagli appunti del docente): identificando (a, b) con il numero a + b√7, il prodotto (a + b√7)(c + d√7) = (ac + 7bd) + (ad + bc)√7 è proprio \*. Il gruppo X è quindi l'insieme dei numeri non nulli della forma a + b√7 con il prodotto; la condizione a² − 7b² ≠ 0 è la ragione per cui l'inverso esiste: 1/(a + b√7) = (a − b√7)/(a² − 7b²).
 
 Trappola d'esame: togliere (0, 0) non basta a «rendere gruppo»: bisogna verificare la chiusura, perché togliendo un elemento un prodotto potrebbe finire proprio sull'elemento tolto. Qui non succede perché √7 ∉ ℚ; sostituendo 7 con un quadrato, per esempio 4, il risultato cambierebbe: con (a, b) = (2, 1) e (c, d) = (2, −1) si avrebbe (4 − 4, −2 + 2) = (0, 0).
+
+## Variante: (a, b) \* (c, d) = (ac + 2bd, ad + bc)
+
+Lo stesso esercizio si dà anche con 2 al posto di 7 (è la versione svolta in aula nel 2026), e si risolve allo stesso modo.
+
+- Su ℚ × ℚ: \* è associativa e commutativa, il neutro è (1, 0), ma (0, 0) non ha inverso (il sistema ax + 2by = 1, bx + ay = 0 con a = b = 0 dà 0 = 1): non è un gruppo.
+- Su X = (ℚ × ℚ) ∖ {(0, 0)}: la matrice dei coefficienti del sistema è (a 2b ; b a), con determinante a² − 2b². Se fosse a² − 2b² = 0 con (a, b) ≠ (0, 0), sarebbe b ≠ 0 e (a/b)² = 2, cioè √2 ∈ ℚ, assurdo. Quindi X è chiuso, ogni elemento ha inverso e (X, \*) è un **gruppo abeliano**. L'inverso è (a, b)^{−1} = (a/(a² − 2b²), −b/(a² − 2b²)); per esempio (1, 1)^{−1} = (−1, 1), e infatti (1, 1) \* (−1, 1) = (−1 + 2, 1 − 1) = (1, 0).
+- Su ℝ × ℝ senza (0, 0) la chiusura fallisce: (√2, 1) \* (√2, −1) = (2 − 2, −√2 + √2) = (0, 0). Tutto dipende dal fatto che √2 non è razionale.
+
+All'esame: un esercizio di questo tipo (chiusura dimostrata con il determinante e l'irrazionalità di una radice) è più difficile di quanto viene richiesto di solito; serve come allenamento.
 
 ## Tipo esame: il gruppo ℤ_{5}^{×} × ℤ_{5} con prodotto non diretto
 
