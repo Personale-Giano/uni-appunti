@@ -31,10 +31,10 @@ WORD = {
     "Fondamenti Info": ["Riassunto Fondamenti Informatica.docx", "Fondamenti Info/Fondamenti Informatica.docx"],
     "Programmazione": ["Riassunto Programmazione.docx", "Programmazione/Riassunto Programmazione.docx"],
 }
-# Date d'esame scelte (AAAA-MM-GG): quelle di tutor/stato/piano_sessione.md (11 dic 2026, «piano B» definitivo: Mate 19 gen, Algebra 5 feb, Fondamenti 2 apr, Programmazione a giugno). Emanuele le può cambiare nella pagina.
-ESAMI = {"Matematica discreta": "2027-01-19", "Algebra lineare": "2027-02-05", "Fondamenti Info": "2027-04-02"}
+# Date d'esame scelte (AAAA-MM-GG): quelle di tutor/stato/piano_sessione.md (11 dic 2026, «piano A» definitivo: Mate 19 gen, Fondamenti 29 gen, Programmazione 11 feb, Algebra a giugno; riserve Prog 31 mar e Fond 2 apr). Emanuele le può cambiare nella pagina.
+ESAMI = {"Matematica discreta": "2027-01-19", "Fondamenti Info": "2027-01-29", "Programmazione": "2027-02-11"}
 # Materie rimandate: nota al posto della data nella scheda Esami
-ESAMI_NOTA = {"Programmazione": "rimandato a giugno: data non ancora uscita"}
+ESAMI_NOTA = {"Algebra lineare": "rimandato a giugno: data non ancora uscita"}
 # Tutti gli appelli della sessione invernale (bacheca Esse3 = MyUniTo, controllata il 10 dic 2026; copia in tutor/stato/scadenze.md).
 # m = materia come in MATERIE, d = data, h = ora, i = iscrizioni (da, a), dove, nota
 APPELLI = [
