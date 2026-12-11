@@ -346,10 +346,36 @@ function renderExams() {
     const left = daysTo(d);
     const cls = left < 0 ? '' : (left <= 14 ? 'soon' : (left <= 30 ? 'mid' : ''));
     const body = left >= 0 ? `<span class="cd"><b data-count="${left}">0</b><span>${left === 1 ? 'giorno' : 'giorni'}</span></span>` : '<span class="cd"><span class="pill bad">data passata</span></span>';
-    return `<button class="exam ${cls}" data-m="${esc(m)}" style="--c:var(--s${i % 4})" aria-label="${esc(m)}: esame il ${itDate(d)}${left >= 0 ? ', tra ' + left + ' giorni' : ', data passata'}. Cambia data"><span class="nm">${esc(m)}</span>${body}<span class="dt">${itDate(d)}</span></button>`;
+    const ap = (DATA.appelli || []).find(a => a.m === m && a.d === d);
+    const isc = ap ? iscrizione(ap) : null;
+    const iscTxt = isc && isc.st !== 'chiusa' ? `<span class="isc ${isc.st}">${isc.txt}</span>` : '';
+    return `<button class="exam ${cls}" data-m="${esc(m)}" style="--c:var(--s${i % 4})" aria-label="${esc(m)}: esame il ${itDate(d)}${left >= 0 ? ', tra ' + left + ' giorni' : ', data passata'}${iscTxt ? ', ' + isc.txt : ''}. Cambia data"><span class="nm">${esc(m)}</span>${body}<span class="dt">${itDate(d)}${ap ? ' · ' + esc(ap.h) : ''}</span>${iscTxt}</button>`;
   }).join('');
   $$('#exams .exam').forEach(b => b.addEventListener('click', () => openDate(b.dataset.m)));
   countAll($('#exams'));
+  renderAppelli();
+}
+const GG = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'], MM = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+const brevD = s => { const x = parseD(s); return `${GG[x.getDay()]} ${x.getDate()} ${MM[x.getMonth()]}`; };
+function iscrizione(a) { // stato delle iscrizioni su MyUniTo rispetto a oggi
+  const da = daysTo(a.i[0]), fine = daysTo(a.i[1]);
+  if (fine < 0) return { st: 'chiusa', txt: 'iscrizioni chiuse' };
+  if (da > 0) return { st: 'presto', txt: `iscrizioni dal ${brevD(a.i[0])} al ${brevD(a.i[1])}` };
+  return { st: fine <= 3 ? 'urgente' : 'aperta', txt: fine === 0 ? 'iscriviti oggi: ultimo giorno' : `iscriviti entro ${brevD(a.i[1])}` };
+}
+function renderAppelli() {
+  const box = $('#appelli'); const ap = DATA.appelli || [];
+  if (!box) return;
+  if (!ap.length) { $('#appelli-card').hidden = true; return; }
+  $('#appelli-card').hidden = false;
+  const mats = Object.keys(DATA.materie);
+  box.innerHTML = ap.map(a => {
+    const scelto = examOf(a.m) === a.d, left = daysTo(a.d), isc = iscrizione(a), i = mats.indexOf(a.m);
+    return `<li class="ap${scelto ? ' scelto' : ''}${left < 0 ? ' passato' : ''}" style="--c:var(--s${(i < 0 ? 0 : i) % 4})">
+      <span class="ap-d">${brevD(a.d)}<small>${esc(a.h)}</small></span>
+      <span class="ap-m"><span><b>${esc(a.m)}</b>${scelto ? ' <span class="pill">il tuo appello</span>' : ''}</span><small>${esc(a.nota)} · ${esc(a.dove)}</small></span>
+      <span class="ap-i isc ${isc.st}">${left < 0 ? 'passato' : isc.txt}</span></li>`;
+  }).join('');
 }
 let dateFor = null;
 function openDate(m) {

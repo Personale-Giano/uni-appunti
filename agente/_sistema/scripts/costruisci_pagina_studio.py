@@ -31,8 +31,22 @@ WORD = {
     "Fondamenti Info": ["Riassunto Fondamenti Informatica.docx", "Fondamenti Info/Fondamenti Informatica.docx"],
     "Programmazione": ["Riassunto Programmazione.docx", "Programmazione/Riassunto Programmazione.docx"],
 }
-# Date d'esame (AAAA-MM-GG), da compilare quando Moodle le pubblica; si possono anche inserire nella pagina.
-ESAMI = {}
+# Date d'esame scelte (AAAA-MM-GG): quelle di tutor/stato/piano_sessione.md (11 dic 2026). Emanuele le può cambiare nella pagina.
+ESAMI = {"Matematica discreta": "2027-01-19", "Fondamenti Info": "2027-01-29", "Algebra lineare": "2027-02-05", "Programmazione": "2027-02-11"}
+# Tutti gli appelli della sessione invernale (bacheca Esse3 = MyUniTo, controllata il 10 dic 2026; copia in tutor/stato/scadenze.md).
+# m = materia come in MATERIE, d = data, h = ora, i = iscrizioni (da, a), dove, nota
+APPELLI = [
+    {"m": "Matematica discreta", "d": "2027-01-19", "h": "14:00", "i": ["2026-12-30", "2027-01-12"], "dove": "aule A, B, C, D, F", "nota": "MDAG, parte di Matematica discreta"},
+    {"m": "Algebra lineare", "d": "2027-01-22", "h": "14:00", "i": ["2027-01-02", "2027-01-15"], "dove": "aule A, B, C, D, F", "nota": "MDAG, parte di Geometria"},
+    {"m": "Programmazione", "d": "2027-01-25", "h": "9:00", "i": ["2027-01-05", "2027-01-18"], "dove": "laboratori Turing, Dijkstra, Von Neumann", "nota": "al computer"},
+    {"m": "Fondamenti Info", "d": "2027-01-29", "h": "9:00", "i": ["2027-01-09", "2027-01-22"], "dove": "laboratori Turing, Dijkstra, Von Neumann", "nota": "su Moodle, al computer"},
+    {"m": "Matematica discreta", "d": "2027-02-03", "h": "14:00", "i": ["2027-01-14", "2027-01-27"], "dove": "aule A, B, C, D, F", "nota": "MDAG, parte di Matematica discreta"},
+    {"m": "Algebra lineare", "d": "2027-02-05", "h": "14:00", "i": ["2027-01-16", "2027-01-29"], "dove": "aule A, B, C, D, F", "nota": "MDAG, parte di Geometria"},
+    {"m": "Programmazione", "d": "2027-02-11", "h": "9:00", "i": ["2027-01-22", "2027-02-04"], "dove": "laboratori", "nota": "al computer"},
+    {"m": "Fondamenti Info", "d": "2027-02-18", "h": "9:00", "i": ["2027-01-29", "2027-02-11"], "dove": "laboratori", "nota": "su Moodle, al computer"},
+    {"m": "Programmazione", "d": "2027-03-31", "h": "9:00", "i": ["2027-03-11", "2027-03-24"], "dove": "laboratori", "nota": "appello in più, sperimentale"},
+    {"m": "Fondamenti Info", "d": "2027-04-02", "h": "9:00", "i": ["2027-03-13", "2027-03-26"], "dove": "laboratori", "nota": "appello in più, sperimentale"},
+]
 
 # Pesi d'esame di Matematica discreta: (tema, quiz su 150, problemi su 30, parole chiave per «nel Word»)
 FREQ = [
@@ -462,7 +476,7 @@ def main():
     mx = max(pesi.values()) or 1
     pesi = {k: round(v / mx, 3) for k, v in pesi.items()}
     data = dict(oggi=str(date.today()), quiz=quiz, problemi=probs, cards=cards, materie=avanz, freq=freq,
-                tagTema=TAG_TEMA, priorita=PRIORITA, temi=TEMI, temiCap=capitoli_per_tema(), pesi=pesi, piano=piano(), esami=ESAMI, nascoste=nascoste, coperti=coperti)
+                tagTema=TAG_TEMA, priorita=PRIORITA, temi=TEMI, temiCap=capitoli_per_tema(), pesi=pesi, piano=piano(), esami=ESAMI, appelli=APPELLI, nascoste=nascoste, coperti=coperti)
     (PAG / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     head = (PAG / "template.html").read_text(encoding="utf-8").split('<div class="app">')[0]

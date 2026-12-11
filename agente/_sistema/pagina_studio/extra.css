@@ -244,6 +244,16 @@ details[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
 .exam .cd span { color: var(--muted); font-weight: 600; font-size: .9rem; }
 .exam .dt { font: 500 .76rem var(--font-mono); color: var(--muted); }
 .exam.soon .cd b { color: var(--red); } .exam.mid .cd b { color: var(--orange); }
+.exam .isc { font-size: .74rem; font-weight: 700; margin-top: 4px; }
+.isc.aperta { color: var(--green); } .isc.urgente { color: var(--red); } .isc.presto, .isc.chiusa { color: var(--muted); }
+.appelli { margin-top: 12px; } .appelli > p { margin: 10px 0 6px; font-size: .88rem; }
+.ap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ap { display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; align-items: center; padding: 8px 12px; border-left: 4px solid var(--c); border-radius: 10px; background: var(--surface); }
+.ap.scelto { box-shadow: inset 0 0 0 2px var(--accent-soft); } .ap.passato { opacity: .5; }
+.ap-d { font-weight: 700; font-size: .9rem; display: grid; } .ap-d small, .ap-m small { font-weight: 500; color: var(--muted); font-size: .76rem; }
+.ap-m { display: grid; gap: 1px; } .ap-m .pill { font-size: .7rem; padding: 1px 8px; margin-left: 4px; vertical-align: 1px; }
+.ap-i { font-size: .78rem; font-weight: 700; text-align: right; }
+@media (max-width: 560px) { .ap { grid-template-columns: 78px 1fr; } .ap-i { grid-column: 2; text-align: left; } }
 .exam.empty-d { border-style: dashed; border-top-style: solid; background: transparent; box-shadow: none; }
 .exam.empty-d .cd { color: var(--accent); font-weight: 700; align-items: center; gap: 8px; }
 .exam.empty-d svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
