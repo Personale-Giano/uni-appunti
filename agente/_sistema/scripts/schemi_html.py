@@ -395,7 +395,8 @@ def main(argv):
         corpo = (f'<body style="--mcl:{cl};--mcd:{cd}">{top}<div class="wrap"><nav class="side" aria-label="Argomenti"><h4>Argomenti</h4>{side}</nav>'
                  f'<main><div class="hero"><h1>Ripasso lampo</h1><p>{nsch} concetti in {len(gruppi)} argomenti: definizione in breve, punti chiave, esempio ed errore tipico. '
                  'Cerca una parola, oppure usa il pulsante accanto alla ricerca per vedere solo le definizioni. I numeri sulle schede riaprono il capitolo del riassunto.</p>'
-                 + ('<p><a href="../formulario/matematica-discreta.html"><b>Apri il formulario interattivo</b></a>: formule, metodi passo passo e calcolatrici con i passaggi.</p>' if slug == "matematica-discreta" else "")
+                 + ('<p><a href="../formulario/matematica-discreta.html"><b>Apri il formulario interattivo</b></a>: formule, metodi passo passo e calcolatrici con i passaggi.</p>' if slug == "matematica-discreta" else
+                    '<p><a href="../formulario/algebra.html"><b>Apri il formulario interattivo</b></a>: formule, metodi passo passo e calcolatrici di matrici con i passaggi.</p>' if slug == "algebra" else "")
                  + '</div>'
                  f'{sez}<p class="vuoto" id="vuoto" hidden>Nessuna scheda trovata. Prova con un\'altra parola.</p></main></div>'
                  f'<div id="lb" role="dialog" aria-label="Figura ingrandita"><img alt=""></div><script>{JS}{JS_TEMA_BTN}</script></body>')
@@ -415,7 +416,8 @@ def main(argv):
            f'<div class="mgrid">{cards}</div>'
            '<h2 style="margin:2rem 0 .4rem;font-family:var(--font-display)">Formulari interattivi</h2>'
            '<p>Formule, metodi passo passo, trappole d\'esame e strumenti di calcolo che mostrano i passaggi.</p>'
-           '<div class="mgrid"><a class="mcard" href="../formulario/matematica-discreta.html" style="--mcl:#b8302c;--mcd:#ff9188"><b>Matematica discreta</b><span>formulario · calcolatrici · «quale formula uso?»</span></a></div>'
+           '<div class="mgrid"><a class="mcard" href="../formulario/matematica-discreta.html" style="--mcl:#b8302c;--mcd:#ff9188"><b>Matematica discreta</b><span>formulario · calcolatrici · «quale formula uso?»</span></a>'
+           '<a class="mcard" href="../formulario/algebra.html" style="--mcl:#2744a8;--mcd:#8fadff"><b>Algebra lineare e Geometria</b><span>formulario · calcolatrici di matrici · «che metodo uso?»</span></a></div>'
            f'<p style="margin-top:1.6rem;font-size:.85rem">Aggiornato il {datetime.now().strftime("%d/%m/%Y")}.</p></div>'
            f'<script>{JS_TEMA_BTN}</script></body>')
     (base / "index.html").write_text(pagina("Schemi", idx), encoding="utf-8")

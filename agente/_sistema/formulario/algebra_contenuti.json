@@ -1,0 +1,4525 @@
+{
+ "sezioni": [
+  {
+   "id": "complessi",
+   "titolo": "Numeri complessi",
+   "icona": "ℂ",
+   "capitoli": [
+    1,
+    2,
+    3,
+    29
+   ],
+   "voci": [
+    {
+     "id": "cx-forma-algebrica",
+     "tipo": "definizione",
+     "titolo": "Forma algebrica",
+     "testo": "z = a + bi con a, b ∈ ℝ e i<sup>2</sup> = −1. <b>Re(z) = a</b>, <b>Im(z) = b</b>. Si calcola come con i polinomi e si sostituisce ogni i<sup>2</sup> con −1. Se b = 0, z è reale (ℝ ⊂ ℂ); se a = 0 e b ≠ 0, z è un immaginario puro.",
+     "formula": "(a + bi) + (c + di) = (a + c) + (b + d)i<br>(a + bi)(c + di) = (ac − bd) + (ad + bc)i",
+     "esempio": "(1 + 2i)(3 − i) = 3 − i + 6i − 2i<sup>2</sup> = 3 + 5i + 2 = 5 + 5i.",
+     "cap": [
+      1
+     ],
+     "esame": 3,
+     "tag": [
+      "forma algebrica"
+     ]
+    },
+    {
+     "id": "cx-trap-im",
+     "tipo": "trappola",
+     "titolo": "Im(z) è b, non bi; ℂ non è ordinato",
+     "testo": "Per z = 2 + 3i la parte immaginaria è <b>3</b> (un numero reale), non 3i. In ℂ non esiste un ordine compatibile con le operazioni (sarebbe −1 = i<sup>2</sup> &gt; 0): «3i &gt; 2 + i» o «z &gt; 0» sono scritture senza senso. Si confrontano solo grandezze reali: |2 + 3i| = √13 è minore di |4 − i| = √17.",
+     "cap": [
+      1,
+      2
+     ],
+     "esame": 2,
+     "tag": [
+      "quiz"
+     ]
+    },
+    {
+     "id": "cx-coniugato-modulo",
+     "tipo": "formula",
+     "titolo": "Coniugato e modulo",
+     "testo": "z̄ = a − bi (riflessione rispetto all'asse reale), |z| = √(a<sup>2</sup> + b<sup>2</sup>) (distanza dall'origine). z = z̄ ⟺ z ∈ ℝ. Il coniugato rispetta somme e prodotti; il modulo è moltiplicativo.",
+     "formula": "z · z̄ = |z|<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup>  ·  |z<sub>1</sub>z<sub>2</sub>| = |z<sub>1</sub>| · |z<sub>2</sub>|",
+     "esempio": "|(3 + 4i)(5 − 12i)| = 5 · 13 = 65; controllo: (3 + 4i)(5 − 12i) = 63 − 16i e √(63<sup>2</sup> + 16<sup>2</sup>) = 65.",
+     "cap": [
+      2
+     ],
+     "esame": 2,
+     "tag": [
+      "modulo",
+      "coniugato"
+     ]
+    },
+    {
+     "id": "cx-inverso",
+     "tipo": "formula",
+     "titolo": "Inverso e quoziente",
+     "testo": "Per z ≠ 0 l'inverso è z̄ diviso |z|<sup>2</sup>. Per un quoziente si moltiplicano numeratore e denominatore per il <b>coniugato del denominatore</b>: sotto resta un numero reale.",
+     "formula": "z<sup>−1</sup> = z̄ / |z|<sup>2</sup> = (a − bi)/(a<sup>2</sup> + b<sup>2</sup>)",
+     "esempio": "(1 + 3i)/(2 − i) = (1 + 3i)(2 + i)/5 = (−1 + 7i)/5. 5/(2 − i) = 5(2 + i)/5 = 2 + i. (3 − 4i)<sup>−1</sup> = (3 + 4i)/25.",
+     "cap": [
+      2
+     ],
+     "esame": 3,
+     "tag": [
+      "inverso"
+     ]
+    },
+    {
+     "id": "cx-trap-segni",
+     "tipo": "trappola",
+     "titolo": "i² = −1 e il denominatore |z|²",
+     "testo": "Due errori frequentissimi: nel prodotto il termine bd·i<sup>2</sup> diventa <b>−bd</b> (z · z̄ = a<sup>2</sup> + b<sup>2</sup>, non a<sup>2</sup> − b<sup>2</sup>); nell'inverso si divide per |z|<sup>2</sup>, <b>non</b> per |z|: (3 − 4i)<sup>−1</sup> = (3 + 4i)/25, non (3 + 4i)/5.",
+     "cap": [
+      1,
+      2
+     ],
+     "esame": 3,
+     "tag": [
+      "quiz"
+     ]
+    },
+    {
+     "id": "cx-polare",
+     "tipo": "definizione",
+     "titolo": "Forma polare (esponenziale)",
+     "testo": "Ogni z ≠ 0 si scrive z = r(cos θ + i sen θ) = r e<sup>iθ</sup>, con <b>r = |z| &gt; 0</b> e θ = Arg(z), definito a meno di 2kπ (si dichiara la convenzione: [0, 2π) oppure (−π, π]). Per z = 0 l'argomento non è definito. r<sub>1</sub>e<sup>iθ<sub>1</sub></sup> = r<sub>2</sub>e<sup>iθ<sub>2</sub></sup> ⟺ r<sub>1</sub> = r<sub>2</sub> e θ<sub>2</sub> = θ<sub>1</sub> + 2kπ.",
+     "formula": "a = r cos θ, b = r sen θ  ·  r = √(a<sup>2</sup> + b<sup>2</sup>)  ·  e<sup>iπ</sup> = −1, e<sup>2πi</sup> = 1",
+     "esempio": "−3 + 3i = 3√2 e<sup>i3π/4</sup>; 4e<sup>i2π/3</sup> = 4(−1/2 + i√3/2) = −2 + 2√3 i; 2e<sup>iπ/4</sup> = √2 + i√2.",
+     "cap": [
+      3
+     ],
+     "esame": 3,
+     "tag": [
+      "forma polare"
+     ]
+    },
+    {
+     "id": "cx-argomento",
+     "tipo": "tabella",
+     "titolo": "Argomento dal quadrante (θ ∈ [0, 2π))",
+     "testo": "<table><tr><th>Caso</th><th>θ</th></tr><tr><td>a &gt; 0, b ≥ 0</td><td>arctan(b/a)</td></tr><tr><td>a &gt; 0, b &lt; 0</td><td>arctan(b/a) + 2π</td></tr><tr><td>a &lt; 0</td><td>arctan(b/a) + π</td></tr><tr><td>a = 0, b &gt; 0</td><td>π/2</td></tr><tr><td>a = 0, b &lt; 0</td><td>3π/2</td></tr></table>Nel dubbio si disegna il punto e si controlla il quadrante.",
+     "esempio": "−1 − i: arctan 1 = π/4, a &lt; 0, θ = 5π/4. 1 − √3 i: arctan(−√3) = −π/3, + 2π: θ = 5π/3. √3 + i: θ = π/6. −i: θ = 3π/2.",
+     "cap": [
+      3
+     ],
+     "esame": 3,
+     "tag": [
+      "forma polare"
+     ]
+    },
+    {
+     "id": "cx-trap-arctan",
+     "tipo": "trappola",
+     "titolo": "arctan(b/a) da solo sbaglia quadrante",
+     "testo": "arctan dà solo angoli in (−π/2, π/2). Per z = ½(−√3 + i) (secondo quadrante) arctan(b/a) = arctan(−1/√3) = −π/6, che è nel quarto: poiché a &lt; 0 si aggiunge π e <b>θ = 5π/6</b>. Errore di una tutor (2025/26): «arctan(−√3) = 5π/6». Partendo da −π/6 si calcolano potenze e radici di un altro numero (√3/2 − i/2).",
+     "cap": [
+      3,
+      29
+     ],
+     "esame": 3,
+     "tag": [
+      "forma polare",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "cx-prodotto-polare",
+     "tipo": "teorema",
+     "titolo": "Prodotto, quoziente, coniugato in forma polare",
+     "testo": "Moltiplicare = <b>moltiplicare i moduli e sommare gli argomenti</b> (rotazione più dilatazione); dividere = dividere i moduli e sottrarre gli argomenti. Coniugato e inverso cambiano segno all'argomento.",
+     "formula": "r<sub>1</sub>e<sup>iθ<sub>1</sub></sup> · r<sub>2</sub>e<sup>iθ<sub>2</sub></sup> = r<sub>1</sub>r<sub>2</sub> e<sup>i(θ<sub>1</sub> + θ<sub>2</sub>)</sup>  ·  z̄ = r e<sup>−iθ</sup>  ·  z<sup>−1</sup> = (1/r) e<sup>−iθ</sup>",
+     "esempio": "1 + i = √2 e<sup>iπ/4</sup>, quindi (1 + i)<sup>2</sup> = 2e<sup>iπ/2</sup> = 2i. Con z = 2e<sup>iπ/4</sup>: −3i · z = 3e<sup>i3π/2</sup> · 2e<sup>iπ/4</sup> = 6e<sup>i7π/4</sup> (appello di gennaio 2025).",
+     "cap": [
+      3
+     ],
+     "esame": 3,
+     "tag": [
+      "forma polare"
+     ]
+    },
+    {
+     "id": "cx-trap-r-negativo",
+     "tipo": "trappola",
+     "titolo": "In forma polare il modulo è positivo",
+     "testo": "−6e<sup>i3π/4</sup> è lo stesso numero di 6e<sup>i7π/4</sup>, ma <b>non</b> è una forma polare: r deve essere &gt; 0. Il segno meno si assorbe aggiungendo π all'argomento (−1 = e<sup>iπ</sup>). Nell'appello di gennaio 2025 entrambe le scritture erano tra le opzioni.",
+     "cap": [
+      3
+     ],
+     "esame": 2,
+     "tag": [
+      "quiz",
+      "forma polare"
+     ]
+    },
+    {
+     "id": "cx-de-moivre",
+     "tipo": "teorema",
+     "titolo": "Potenze: De Moivre",
+     "testo": "Il modulo si eleva alla n, l'argomento si moltiplica per n; poi si tolgono i giri interi (multipli di 2π).",
+     "formula": "(r e<sup>iθ</sup>)<sup>n</sup> = r<sup>n</sup> e<sup>inθ</sup> = r<sup>n</sup>(cos nθ + i sen nθ)",
+     "esempio": "1 − i√3 = 2e<sup>−iπ/3</sup>: (1 − i√3)<sup>18</sup> = 2<sup>18</sup>e<sup>−6πi</sup> = 2<sup>18</sup>. (√3 + i)<sup>6</sup> = 2<sup>6</sup>e<sup>iπ</sup> = −64. (1 − i)<sup>10</sup> = 32e<sup>−i5π/2</sup> = −32i. (3/2 − 3i/2)<sup>4</sup> = −81/4.",
+     "cap": [
+      3
+     ],
+     "esame": 3,
+     "tag": [
+      "potenze"
+     ]
+    },
+    {
+     "id": "cx-potenze-i",
+     "tipo": "formula",
+     "titolo": "Potenze di i",
+     "testo": "Le potenze di i si ripetono con periodo 4: 1, i, −1, −i. Si divide l'esponente per 4 e si guarda il resto.",
+     "formula": "i<sup>n</sup> = i<sup>n mod 4</sup>",
+     "esempio": "i<sup>2025</sup> = i<sup>4·506 + 1</sup> = i.",
+     "cap": [
+      1,
+      3
+     ],
+     "esame": 1,
+     "tag": [
+      "potenze"
+     ]
+    },
+    {
+     "id": "cx-radici",
+     "tipo": "teorema",
+     "titolo": "Radici n-esime",
+     "testo": "Se z<sub>0</sub> = r<sub>0</sub>e<sup>iθ<sub>0</sub></sup> ≠ 0, l'equazione w<sup>n</sup> = z<sub>0</sub> ha <b>esattamente n</b> soluzioni distinte, con lo stesso modulo e argomenti distanti 2π/n: sono i vertici di un poligono regolare di n lati. Per z<sub>0</sub> = 0 c'è solo w = 0.",
+     "formula": "w<sub>k</sub> = ⁿ√r<sub>0</sub> · e<sup>i(θ<sub>0</sub>/n + 2kπ/n)</sup>,  k = 0, 1, …, n − 1",
+     "esempio": "z<sup>3</sup> = 8i, con 8i = 8e<sup>iπ/2</sup>: modulo 2, angoli π/6, 5π/6, 3π/2, cioè √3 + i, −√3 + i, −2i.",
+     "cap": [
+      3,
+      29
+     ],
+     "esame": 3,
+     "tag": [
+      "radici"
+     ]
+    },
+    {
+     "id": "cx-trap-radici",
+     "tipo": "trappola",
+     "titolo": "Nelle radici l'argomento si divide per n e si aggiunge 2kπ/n",
+     "testo": "Errori tipici: aggiungere 2kπ (si ottiene sempre la stessa radice) o kπ/n invece di 2kπ/n; non dividere il modulo (si prende ⁿ√r<sub>0</sub>); dare una radice sola. Appello di settembre 2025: le radici terze di 8e<sup>i3π/5</sup> sono 2e<sup>i(π/5 + 2kπ/3)</sup>; le opzioni sbagliate avevano modulo 8 o 4, oppure π/5 + π/3.",
+     "cap": [
+      3
+     ],
+     "esame": 3,
+     "tag": [
+      "radici",
+      "quiz"
+     ]
+    },
+    {
+     "id": "cx-trap-componenti",
+     "tipo": "trappola",
+     "titolo": "Radici: mai «per componenti», controllare elevando",
+     "testo": "ⁿ√(a + bi) ≠ ⁿ√a + i ⁿ√b: si passa sempre dalla forma polare. Per verificare un candidato si eleva alla n con De Moivre. Appello di febbraio 2026: e<sup>iπ/1013</sup> <b>non</b> risolve z<sup>2026</sup> = −1, perché dà e<sup>2πi</sup> = 1; lo risolve e<sup>iπ/2026</sup>.",
+     "cap": [
+      3
+     ],
+     "esame": 2,
+     "tag": [
+      "radici",
+      "quiz"
+     ]
+    },
+    {
+     "id": "cx-radici-unita",
+     "tipo": "esempio",
+     "titolo": "Radici dell'unità e radici quadrate",
+     "testo": "z<sup>n</sup> = 1 ha le soluzioni e<sup>2kπi/n</sup>, k = 0, …, n − 1: poligono regolare inscritto nel cerchio unitario con un vertice in 1. Le radici quadrate di un numero sono sempre due, opposte.",
+     "esempio": "z<sup>2</sup> = −4 = 4e<sup>iπ</sup>: ±2i. z<sup>2</sup> = i = e<sup>iπ/2</sup>: ±(√2/2)(1 + i). z<sup>3</sup> = −8: 1 + i√3, −2, 1 − i√3.",
+     "cap": [
+      3
+     ],
+     "esame": 2,
+     "tag": [
+      "radici"
+     ]
+    },
+    {
+     "id": "cx-equazioni",
+     "tipo": "metodo",
+     "titolo": "Equazioni lineari in z",
+     "testo": "Si isola z e si divide moltiplicando per il coniugato del denominatore; prodotti come (1 + i)(1 − i) = 2 conviene farli prima.",
+     "esempio": "(1 + i)z = 2i ⟹ z = 2i/(1 + i) = 2i(1 − i)/2 = 1 + i, quindi 1/(z + i) = 1/(1 + 2i) = (1 − 2i)/5 (appello di giugno 2026). (1 + i)·z·(1 − i) = 6 + 4i ⟹ 2z = 6 + 4i ⟹ z = 3 + 2i.",
+     "cap": [
+      2,
+      29
+     ],
+     "esame": 3,
+     "tag": [
+      "equazioni"
+     ]
+    },
+    {
+     "id": "cx-campi",
+     "tipo": "definizione",
+     "titolo": "Campi",
+     "testo": "Un campo 𝕂 ha somma e prodotto con 9 proprietà: 4 per la somma (commutativa, associativa, neutro 0, opposto), 4 per il prodotto (commutativa, associativa, neutro 1, inverso di ogni a ≠ 0) e la distributiva. ℚ, ℝ, ℂ sono campi; <b>ℕ no</b> (mancano opposti e inversi), <b>ℤ no</b> (mancano gli inversi: 1/2 ∉ ℤ). ℂ è un campo ma non è ordinato.",
+     "cap": [
+      1,
+      2
+     ],
+     "esame": 1,
+     "tag": [
+      "campi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polinomi",
+   "titolo": "Polinomi",
+   "icona": "x²",
+   "capitoli": [
+    4,
+    5
+   ],
+   "voci": [
+    {
+     "id": "pol-divisione",
+     "tipo": "teorema",
+     "titolo": "Divisione con resto",
+     "testo": "Dati p e d ≠ 0 esistono e sono unici q (quoziente) e r (resto) con grado r &lt; grado d (il resto può essere il polinomio nullo). Si procede come in colonna: si divide il monomio di grado massimo del resto corrente per quello di d, si moltiplica e si sottrae.",
+     "formula": "p(x) = d(x) · q(x) + r(x),  grado r &lt; grado d",
+     "esempio": "x<sup>4</sup> − 2x<sup>3</sup> + 2x<sup>2</sup> + x − 1 = (x<sup>2</sup> − 1)(x<sup>2</sup> − 2x + 3) + (−x + 2).",
+     "cap": [
+      4
+     ],
+     "esame": 1,
+     "tag": [
+      "divisione"
+     ]
+    },
+    {
+     "id": "pol-ruffini",
+     "tipo": "teorema",
+     "titolo": "Radice = fattore (x − a)",
+     "testo": "a è radice di p (p(a) = 0) se e solo se (x − a) divide p. Il resto della divisione di p per (x − a) è il numero p(a).",
+     "formula": "p(a) = 0 ⟺ p(x) = (x − a) q(x)",
+     "esempio": "x<sup>2</sup> − 1 = (x − 2)(x + 2) + 3: resto 3 = p(2), quindi 2 non è radice; 1 lo è: x<sup>2</sup> − 1 = (x − 1)(x + 1).",
+     "cap": [
+      5
+     ],
+     "esame": 2,
+     "tag": [
+      "radici"
+     ]
+    },
+    {
+     "id": "pol-trap-fattore",
+     "tipo": "trappola",
+     "titolo": "Radice a ⟷ fattore (x − a), con il meno",
+     "testo": "Se −2 è radice il fattore è (x + 2), non (x − 2). Ruffini si fa con a = −2. x<sup>3</sup> + 8 si annulla in −2 e x<sup>3</sup> + 8 = (x + 2)(x<sup>2</sup> − 2x + 4); dividendo per x − 2 resta 16 = p(2).",
+     "cap": [
+      5
+     ],
+     "esame": 1,
+     "tag": [
+      "radici"
+     ]
+    },
+    {
+     "id": "pol-molteplicita",
+     "tipo": "definizione",
+     "titolo": "Molteplicità di una radice",
+     "testo": "È il massimo k con (x − a)<sup>k</sup> | p. Si divide per (x − a) e si controlla se a è ancora radice del quoziente, finché non lo è più. «Contate con molteplicità» una radice doppia vale due.",
+     "esempio": "x<sup>3</sup> − 2x<sup>2</sup> + x = x(x − 1)<sup>2</sup>: 1 ha molteplicità 2, 0 molteplicità 1; 3 radici contate con molteplicità, 2 distinte.",
+     "cap": [
+      5
+     ],
+     "esame": 2,
+     "tag": [
+      "radici"
+     ]
+    },
+    {
+     "id": "pol-fondamentale",
+     "tipo": "teorema",
+     "titolo": "Al più n radici; teorema fondamentale dell'algebra",
+     "testo": "Un polinomio di grado n ≥ 1 ha al più n radici contate con molteplicità (induzione). In ℂ ne ha <b>esattamente n</b> (teorema fondamentale, senza dimostrazione): per trovarle tutte servono i complessi. Il polinomio nullo ha infinite radici, una costante non nulla nessuna.",
+     "esempio": "x<sup>2</sup> + 1 non ha radici reali; in ℂ ha i e −i.",
+     "cap": [
+      5
+     ],
+     "esame": 2,
+     "tag": [
+      "radici"
+     ]
+    },
+    {
+     "id": "pol-secondo-grado",
+     "tipo": "formula",
+     "titolo": "Secondo grado, anche con Δ complesso",
+     "testo": "Con a ≠ 0 e Δ = b<sup>2</sup> − 4ac: Δ &gt; 0 due radici reali, Δ = 0 una doppia, Δ &lt; 0 due complesse coniugate. Con coefficienti complessi la formula vale ancora, con ±√Δ le due radici quadrate complesse di Δ.",
+     "formula": "x = (−b ± √Δ) / (2a)",
+     "esempio": "x<sup>2</sup> + (1 − i)x − i: Δ = (1 − i)<sup>2</sup> + 4i = 2i, radici quadrate ±(1 + i), quindi x = i oppure x = −1.",
+     "cap": [
+      5
+     ],
+     "esame": 1,
+     "tag": [
+      "radici"
+     ]
+    },
+    {
+     "id": "pol-coniugate",
+     "tipo": "teorema",
+     "titolo": "Radici coniugate",
+     "testo": "Se p ha coefficienti <b>reali</b> e z è radice, anche z̄ è radice: le radici non reali vanno a coppie. Quindi un polinomio reale di grado dispari ha sempre almeno una radice reale.",
+     "cap": [
+      5
+     ],
+     "esame": 1,
+     "tag": [
+      "radici"
+     ]
+    },
+    {
+     "id": "pol-trap-coniugate",
+     "tipo": "trappola",
+     "titolo": "Senza coefficienti reali niente coppie coniugate",
+     "testo": "x − i ha la radice i ma non −i. Esempio del tutorato 2024/25: p = x<sup>3</sup> − 3(1 + i)x<sup>2</sup> − 3(1 − 2i)x + 3 + i ha i come radice <b>doppia</b> e p = (x − i)<sup>2</sup>(x − 3 − i); −i non è radice. Il tutor scrive l'ultimo fattore x − (3 + 2i): sbagliato (basta ricontrollare il termine noto).",
+     "cap": [
+      5
+     ],
+     "esame": 1,
+     "tag": [
+      "tutorato"
+     ]
+    },
+    {
+     "id": "pol-biquadratiche",
+     "tipo": "metodo",
+     "titolo": "Biquadratiche e raccoglimenti",
+     "testo": "Se compaiono solo potenze pari si pone t = z<sup>2</sup>, si risolve di secondo grado e poi si fanno le radici quadrate (sono due per ogni t). Con quattro termini si prova il raccoglimento parziale. Esce nelle crocette sotto forma di «quale numero è radice».",
+     "esempio": "z<sup>4</sup> + 7z<sup>2</sup> + 12 = (z<sup>2</sup> + 3)(z<sup>2</sup> + 4): z = ±i√3, ±2i. z<sup>3</sup> + 2z<sup>2</sup> + z + 2 = (z + 2)(z<sup>2</sup> + 1): −2, ±i. z<sup>4</sup> + 2z<sup>2</sup> + 4: t = −1 ± i√3 = 2e<sup>±i2π/3</sup>, z = (√2/2)(±1 ± i√3), tutte e quattro.",
+     "cap": [
+      3,
+      5
+     ],
+     "esame": 2,
+     "tag": [
+      "radici",
+      "quiz"
+     ]
+    },
+    {
+     "id": "pol-spazi",
+     "tipo": "definizione",
+     "titolo": "ℝₖ[x]: grado al più k",
+     "testo": "ℝ[x] sono tutti i polinomi reali; <b>ℝ<sub>k</sub>[x]</b> quelli di grado ≤ k (si usa «≤» perché nella somma il grado può scendere). Base canonica 1, x, …, x<sup>k</sup>: <b>dim ℝ<sub>k</sub>[x] = k + 1</b>. ℝ[x] ha dimensione infinita.",
+     "esempio": "ℝ<sub>2</sub>[x] ha base {1, x, x<sup>2</sup>} e dimensione 3; le coordinate di 3x<sup>2</sup> + 2x + 1 nella base canonica sono (1, 2, 3), in ordine di grado crescente.",
+     "cap": [
+      4,
+      10
+     ],
+     "esame": 3,
+     "tag": [
+      "dimensione",
+      "polinomi"
+     ]
+    },
+    {
+     "id": "pol-trap-grado-esatto",
+     "tipo": "trappola",
+     "titolo": "Grado esattamente k: niente spazio vettoriale",
+     "testo": "I polinomi di grado <b>esattamente</b> k non formano un sottospazio: x<sup>2</sup> + (−x<sup>2</sup> + x) = x ha grado 1, e il polinomio nullo non ha grado k. Attenzione anche a «ℝ<sub>3</sub>[x]» letto come «grado 3»: è grado ≤ 3, dimensione 4.",
+     "cap": [
+      4,
+      7
+     ],
+     "esame": 2,
+     "tag": [
+      "dimensione",
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spazi",
+   "titolo": "Spazi vettoriali e sottospazi",
+   "icona": "V",
+   "capitoli": [
+    6,
+    7,
+    8,
+    17,
+    27
+   ],
+   "voci": [
+    {
+     "id": "sp-spazio-vettoriale",
+     "tipo": "definizione",
+     "titolo": "Spazio vettoriale",
+     "testo": "Quattro ingredienti da dichiarare: l'insieme V, il campo 𝕂, la somma, il prodotto per scalare. (V, +) è un gruppo abeliano e valgono a(bv) = (ab)v, (a + b)v = av + bv, a(v + w) = av + aw, 1v = v. Esempi: 𝕂<sup>n</sup>, 𝕂[x], ℝ<sub>k</sub>[x], M(m, n, 𝕂), le funzioni ℝ → ℝ. ℂ è spazio vettoriale anche su ℝ (stesso insieme e stessa somma, scalari solo reali: spazio diverso). Valgono 0 · v = 0<sub>V</sub> e (−1)v = −v.",
+     "cap": [
+      6,
+      7
+     ],
+     "esame": 1,
+     "tag": [
+      "definizioni"
+     ]
+    },
+    {
+     "id": "sp-campo",
+     "tipo": "definizione",
+     "titolo": "La dimensione dipende dal campo",
+     "testo": "ℂ come spazio su ℂ ha dimensione 1 (base {1}); come spazio su ℝ ha dimensione 2 (base {1, i}). In generale ℂ<sup>n</sup> ha dimensione n su ℂ e 2n su ℝ. Per questo «spazio vettoriale» va sempre detto insieme al campo degli scalari.",
+     "esempio": "Su ℝ, 1 e i sono indipendenti (a + bi = 0 con a, b reali ⟹ a = b = 0); su ℂ no: i = i · 1.",
+     "cap": [
+      7,
+      10
+     ],
+     "esame": 1,
+     "tag": [
+      "dimensione"
+     ]
+    },
+    {
+     "id": "sp-funzioni",
+     "tipo": "esempio",
+     "titolo": "Spazi di funzioni e di matrici",
+     "testo": "Le funzioni ℝ → ℝ con somma e prodotto puntuali sono uno spazio vettoriale di dimensione infinita; le funzioni con f(0) = 0 sono un sottospazio, quelle con f(0) = 1 no. In M(n) sono sottospazi diagonali, triangolari, simmetriche, antisimmetriche, le matrici a traccia nulla; non lo sono le invertibili, quelle con det = 0 né quelle con det = 1.",
+     "esempio": "det: ( 1 0 ; 0 0 ) e ( 0 0 ; 0 1 ) hanno det 0 ma la somma I ha det 1: le matrici singolari non sono chiuse per somma.",
+     "cap": [
+      7,
+      8
+     ],
+     "esame": 1,
+     "tag": [
+      "sottospazi"
+     ]
+    },
+    {
+     "id": "sp-sottospazio",
+     "tipo": "definizione",
+     "titolo": "Sottospazio: tre condizioni",
+     "testo": "W ⊆ V è un sottospazio se: (1) 0 ∈ W; (2) è chiuso per somma; (3) è chiuso per prodotto per scalare. Sono sottospazi: le soluzioni di un sistema <b>omogeneo</b>, ogni Span, nuclei, immagini, autospazi, complementi ortogonali, ℝ<sub>k</sub>[x] in ℝ[x]. Per dire «no» basta un controesempio esplicito a una delle tre.",
+     "formula": "0 ∈ W,  w<sub>1</sub> + w<sub>2</sub> ∈ W,  λw ∈ W",
+     "esempio": "{(a, b, 0)} è un sottospazio di ℝ<sup>3</sup> (il piano z = 0). {(x, x)} lo è; la parabola {(x, x<sup>2</sup>)} no: (1, 1) c'è ma ½(1, 1) no.",
+     "cap": [
+      8
+     ],
+     "esame": 3,
+     "tag": [
+      "sottospazi"
+     ]
+    },
+    {
+     "id": "sp-trap-zero",
+     "tipo": "trappola",
+     "titolo": "Si impone «= 0», non «= 1»",
+     "testo": "Condizioni con un termine noto non nullo escludono lo zero: {(a, b, 1)} non è un sottospazio. Simulazione 2025/26: S = {p ∈ ℝ<sub>3</sub>[x] | p(0) = 1} <b>non</b> è un sottospazio (il polinomio nullo ha p(0) = 0), quindi la «dimensione» non esiste. Anche {(1 + t)x<sup>2</sup> + tx | t ∈ ℝ} sembra uno Span ma è x<sup>2</sup> + Span(x<sup>2</sup> + x): uno Span spostato, che non passa per 0.",
+     "cap": [
+      8,
+      27
+     ],
+     "esame": 3,
+     "tag": [
+      "sottospazi",
+      "quiz"
+     ]
+    },
+    {
+     "id": "sp-trap-unione",
+     "tipo": "trappola",
+     "titolo": "L'unione di sottospazi non è un sottospazio",
+     "testo": "L'<b>intersezione</b> di sottospazi è un sottospazio; l'<b>unione</b> in generale no, perché non è chiusa per somma. Gli assi di ℝ<sup>2</sup>: (1, 0) + (0, 1) = (1, 1) non sta su nessuno dei due. Le triangolari superiori e le inferiori sono sottospazi, le triangolari «superiori oppure inferiori» no: ( 1 1 ; 0 0 ) + ( 0 0 ; 1 0 ) = ( 1 1 ; 1 0 ). Il sottospazio giusto che contiene U e W è la somma U + W.",
+     "cap": [
+      8
+     ],
+     "esame": 2,
+     "tag": [
+      "sottospazi"
+     ]
+    },
+    {
+     "id": "sp-trap-esempi",
+     "tipo": "trappola",
+     "titolo": "Sottoinsiemi che sembrano sottospazi",
+     "testo": "<ul><li>la semiretta {(x, 0) | x ≥ 0}: (−1)(1, 0) esce;</li><li>{x<sup>2</sup> − 2x + 1 = 0} è il piano x = 1, senza origine; {x + 2yz + 3z = 7} non è lineare (yz) e non contiene 0;</li><li>appello di giugno 2025: tra le opzioni c'era {x + 3iy + 5z = 0} ⊆ ℝ<sup>3</sup>, scartata dalla soluzione ufficiale perché «non è definita sui reali»; la risposta giusta era l'unica equazione lineare, reale e omogenea (x + y/2 − 5πz = 0);</li><li>le matrici ortogonali O(2) non sono un sottospazio di M(2): la matrice nulla non è ortogonale (appello di luglio 2024);</li><li>i polinomi di grado esattamente k.</li></ul>",
+     "cap": [
+      8,
+      47
+     ],
+     "esame": 2,
+     "tag": [
+      "sottospazi",
+      "quiz"
+     ]
+    },
+    {
+     "id": "sp-matrici-speciali",
+     "tipo": "tabella",
+     "titolo": "Sottospazi di M(n) e loro dimensione",
+     "testo": "<table><tr><th>Sottospazio</th><th>Condizione</th><th>dim</th></tr><tr><td>D(n) diagonali</td><td>a<sub>ij</sub> = 0 per i ≠ j</td><td>n</td></tr><tr><td>T<sub>s</sub>(n) triangolari sup.</td><td>a<sub>ij</sub> = 0 per i &gt; j</td><td>n(n + 1)/2</td></tr><tr><td>T<sub>i</sub>(n) triangolari inf.</td><td>a<sub>ij</sub> = 0 per i &lt; j</td><td>n(n + 1)/2</td></tr><tr><td>S(n) simmetriche</td><td>ᵗA = A</td><td>n(n + 1)/2</td></tr><tr><td>A(n) antisimmetriche</td><td>ᵗA = −A (diagonale nulla)</td><td>n(n − 1)/2</td></tr></table>Le dimensioni si contano come parametri liberi (le dimensioni di S(n) e A(n) sono negli esercizi svolti, cap. 27 e 30).",
+     "esempio": "n = 3: diagonali 3, triangolari 6, simmetriche 6, antisimmetriche 3. Simmetriche 4 × 4 con la prima riga fatta di entrate uguali: 10 − 3 = 7 (simulazione 2023/24).",
+     "cap": [
+      8,
+      27,
+      30
+     ],
+     "esame": 2,
+     "tag": [
+      "dimensione",
+      "matrici"
+     ]
+    },
+    {
+     "id": "sp-dimensioni",
+     "tipo": "tabella",
+     "titolo": "Dimensioni da sapere",
+     "testo": "<table><tr><th>Spazio</th><th>Base canonica</th><th>dim</th></tr><tr><td>𝕂<sup>n</sup></td><td>e<sub>1</sub>, …, e<sub>n</sub></td><td>n</td></tr><tr><td>ℝ<sub>k</sub>[x]</td><td>1, x, …, x<sup>k</sup></td><td>k + 1</td></tr><tr><td>M(m, n, 𝕂)</td><td>E<sub>ij</sub> (un 1 al posto (i, j))</td><td>mn</td></tr><tr><td>Hom(V, W)</td><td>(isomorfo a M(m, n))</td><td>dim V · dim W</td></tr><tr><td>ℂ su ℝ</td><td>1, i</td><td>2</td></tr></table>",
+     "cap": [
+      10,
+      23
+     ],
+     "esame": 3,
+     "tag": [
+      "dimensione"
+     ]
+    },
+    {
+     "id": "sp-dim-condizioni",
+     "tipo": "formula",
+     "titolo": "Dimensione di un sottospazio dato da condizioni",
+     "testo": "Se W ⊆ V è descritto da r condizioni lineari omogenee <b>indipendenti</b>, dim W = dim V − r (è Rouché-Capelli: n − rango). Le condizioni si scrivono sui coefficienti (polinomi) o sulle entrate (matrici).",
+     "formula": "dim W = dim V − (numero di condizioni indipendenti)",
+     "esempio": "{p ∈ ℝ<sub>3</sub>[x] | p(6) = 0}: una condizione su 4 coefficienti, dim 3 (luglio 2025). {p ∈ ℝ<sub>3</sub>[x] | p(2) = p(−2) = 0}: due condizioni indipendenti, dim 2 (luglio 2026).",
+     "cap": [
+      10,
+      18,
+      27
+     ],
+     "esame": 3,
+     "tag": [
+      "dimensione",
+      "quiz"
+     ]
+    },
+    {
+     "id": "sp-trap-dim-polinomi",
+     "tipo": "trappola",
+     "titolo": "ℝ₄[x] ha dimensione 5",
+     "testo": "La dimensione di ℝ<sub>k</sub>[x] è k + <b>1</b>. Simulazione 2025/26: T : ℝ<sup>5</sup> → ℝ<sub>4</sub>[x] suriettiva ⟹ dim Ker T = 5 − 5 = <b>0</b> (non 1). Settembre 2024: T : ℝ<sup>6</sup> → ℝ<sub>3</sub>[x] suriettiva ⟹ dim Ker T = 6 − 4 = <b>2</b>.",
+     "cap": [
+      10,
+      21
+     ],
+     "esame": 3,
+     "tag": [
+      "dimensione",
+      "quiz"
+     ]
+    },
+    {
+     "id": "sp-affine",
+     "tipo": "definizione",
+     "titolo": "Sottospazio affine",
+     "testo": "S = x + W = {x + w | w ∈ W}, con W sottospazio (la <b>giacitura</b>) e x un punto qualunque di S. dim S = dim W. Le soluzioni di Ax = b, se esistono, sono x̄ + S<sub>0</sub> (soluzione particolare più soluzioni dell'omogeneo): sottospazio affine, vettoriale solo se b = 0. x + W = x′ + W′ ⟺ W = W′ e x − x′ ∈ W.",
+     "esempio": "x − y + z = 1, y − z = 2: S<sub>0</sub> = {(0, t, t)}, particolare (3, 0, −2), S = {(3, t, t − 2)}: una retta che non passa per l'origine.",
+     "cap": [
+      17,
+      50
+     ],
+     "esame": 2,
+     "tag": [
+      "affine"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "basi",
+   "titolo": "Span, indipendenza, basi e dimensione",
+   "icona": "∑",
+   "capitoli": [
+    9,
+    10,
+    19,
+    27,
+    34,
+    43
+   ],
+   "voci": [
+    {
+     "id": "b-span",
+     "tipo": "definizione",
+     "titolo": "Combinazioni lineari e Span",
+     "testo": "Span(v<sub>1</sub>, …, v<sub>k</sub>) = {λ<sub>1</sub>v<sub>1</sub> + … + λ<sub>k</sub>v<sub>k</sub> | λ<sub>i</sub> ∈ 𝕂}: è un sottospazio, il più piccolo che contiene i v<sub>i</sub>. Vettori ridondanti non lo allargano. In una scrittura parametrica (a + 2b, 2a + 4b) si raccolgono i parametri per leggere i generatori.",
+     "formula": "Span(v<sub>1</sub>, …, v<sub>k</sub>) = {λ<sub>1</sub>v<sub>1</sub> + … + λ<sub>k</sub>v<sub>k</sub>}",
+     "esempio": "Span((1, 2), (2, 4)) = Span((1, 2)): la retta y = 2x. Le matrici ( a b ; b a ) sono Span(I<sub>2</sub>, ( 0 1 ; 1 0 )).",
+     "cap": [
+      9
+     ],
+     "esame": 3,
+     "tag": [
+      "Span"
+     ]
+    },
+    {
+     "id": "b-appartiene",
+     "tipo": "metodo",
+     "titolo": "v ∈ Span(…)?",
+     "testo": "v ∈ Span(v<sub>1</sub>, …, v<sub>k</sub>) ⟺ il sistema con matrice completa (v<sub>1</sub> | … | v<sub>k</sub> | v) è compatibile, cioè rk(v<sub>1</sub> | … | v<sub>k</sub>) = rk(v<sub>1</sub> | … | v<sub>k</sub> | v). Con v generico si ottengono le equazioni cartesiane dello Span.",
+     "esempio": "Span((1, 0, 1), (0, 1, 1)) = {(a, b, a + b)} = {z = x + y}: (1, 2, 3) appartiene (1 + 2 = 3), (1, 2, 4) no.",
+     "cap": [
+      9,
+      18,
+      19
+     ],
+     "esame": 2,
+     "tag": [
+      "Span"
+     ]
+    },
+    {
+     "id": "b-indipendenza",
+     "tipo": "definizione",
+     "titolo": "Indipendenza lineare",
+     "testo": "v<sub>1</sub>, …, v<sub>k</sub> sono linearmente indipendenti se l'unica combinazione nulla è quella con tutti i coefficienti 0. Criterio: nella matrice che li ha <b>in colonna</b>, ridotta a scalini, <b>ogni colonna ha un pivot</b> (rango = k). Con k = n vettori di 𝕂<sup>n</sup>: indipendenti ⟺ det ≠ 0. Dipendenti ⟺ uno è combinazione degli altri.",
+     "formula": "λ<sub>1</sub>v<sub>1</sub> + … + λ<sub>k</sub>v<sub>k</sub> = 0 ⟹ λ<sub>1</sub> = … = λ<sub>k</sub> = 0",
+     "esempio": "v<sub>1</sub> = (1, 1, 2), v<sub>2</sub> = (−1, 1, −1), v<sub>4</sub> = (0, 1, 1): solo la soluzione banale, indipendenti e base di ℝ<sup>3</sup>.",
+     "cap": [
+      9,
+      19
+     ],
+     "esame": 3,
+     "tag": [
+      "indipendenza"
+     ]
+    },
+    {
+     "id": "b-trap-coppie",
+     "tipo": "trappola",
+     "titolo": "«Nessuno è multiplo di un altro» non basta",
+     "testo": "Con tre o più vettori l'indipendenza a coppie non dice nulla. (1, 1, 0), (0, 1, 1), (1, 0, −1) non sono multipli a due a due, ma v<sub>1</sub> − v<sub>2</sub> = v<sub>3</sub>: det = 0, rango 2, dipendenti. Per due vettori invece basta: dipendenti ⟺ uno è multiplo dell'altro.",
+     "cap": [
+      9,
+      19
+     ],
+     "esame": 3,
+     "tag": [
+      "indipendenza",
+      "quiz"
+     ]
+    },
+    {
+     "id": "b-casi",
+     "tipo": "formula",
+     "titolo": "Casi da riconoscere a colpo d'occhio",
+     "testo": "<ul><li>contiene il vettore nullo ⟹ dipendenti (un insieme con 0 non è mai una base);</li><li>{v} indipendente ⟺ v ≠ 0;</li><li>più di dim V vettori ⟹ dipendenti; meno di dim V ⟹ non generano;</li><li>sottoinsieme di indipendenti è indipendente; soprainsieme di generatori genera;</li><li>x e x<sup>2</sup> non sono multipli («multiplo» vuol dire per uno scalare).</li></ul>",
+     "cap": [
+      9,
+      11
+     ],
+     "esame": 3,
+     "tag": [
+      "indipendenza",
+      "generatori"
+     ]
+    },
+    {
+     "id": "b-generatori",
+     "tipo": "teorema",
+     "titolo": "Generatori: pivot in ogni riga",
+     "testo": "v<sub>1</sub>, …, v<sub>k</sub> ∈ 𝕂<sup>n</sup> generano 𝕂<sup>n</sup> ⟺ nella matrice con i vettori in colonna, ridotta a scalini, <b>ogni riga ha un pivot</b> (rango = n). Funziona anche se la matrice non è quadrata.",
+     "esempio": "(3, 2), (1, 5), (−1, 7): ( 3 1 −1 ; 2 5 7 ) → ( 3 1 −1 ; 0 13 23 ), pivot in tutte e due le righe: generano ℝ<sup>2</sup> (ma sono dipendenti).",
+     "cap": [
+      9,
+      19
+     ],
+     "esame": 3,
+     "tag": [
+      "generatori"
+     ]
+    },
+    {
+     "id": "b-trap-pivot",
+     "tipo": "trappola",
+     "titolo": "Colonne o righe?",
+     "testo": "Da ricordare in coppia: pivot in ogni <b>colonna</b> = indipendenti; pivot in ogni <b>riga</b> = generatori. Simulazione 2023/24: (1, 2, 0), (0, −1, 1), (1, 2, 3), (1, 0, 0) in ℝ<sup>3</sup> hanno rango 3: <b>generano</b> ℝ<sup>3</sup> ma, essendo 4, sono dipendenti (non sono una base).",
+     "cap": [
+      19
+     ],
+     "esame": 3,
+     "tag": [
+      "generatori",
+      "indipendenza",
+      "quiz"
+     ]
+    },
+    {
+     "id": "b-base",
+     "tipo": "teorema",
+     "titolo": "Base e dimensione",
+     "testo": "Base = indipendenti <b>e</b> generatori. Tutte le basi hanno lo stesso numero di elementi: dim V. Se si hanno <b>esattamente dim V</b> vettori basta controllare una delle due proprietà. Ogni insieme indipendente si completa a una base; da ogni insieme di generatori si estrae una base.",
+     "esempio": "(−1, 1) e (2, 1) non sono multipli: indipendenti, quindi base di ℝ<sup>2</sup> (due vettori in dimensione 2).",
+     "cap": [
+      10,
+      11,
+      19
+     ],
+     "esame": 3,
+     "tag": [
+      "basi"
+     ]
+    },
+    {
+     "id": "b-trap-una-condizione",
+     "tipo": "trappola",
+     "titolo": "Una sola condizione basta solo con dim V vettori",
+     "testo": "Tre vettori indipendenti in ℝ<sup>4</sup> non sono una base (non generano). 1, x, x<sup>2</sup>, 1 + 2x + x<sup>2</sup> generano ℝ<sub>2</sub>[x] ma sono 4 in dimensione 3: dipendenti, quindi non base (esame vero, ripreso al tutorato 2024/25).",
+     "cap": [
+      10
+     ],
+     "esame": 2,
+     "tag": [
+      "basi",
+      "quiz"
+     ]
+    },
+    {
+     "id": "b-coordinate",
+     "tipo": "definizione",
+     "titolo": "Coordinate in una base",
+     "testo": "In una base B = {v<sub>1</sub>, …, v<sub>n</sub>} ogni v si scrive <b>in un solo modo</b> come λ<sub>1</sub>v<sub>1</sub> + … + λ<sub>n</sub>v<sub>n</sub>; [v]<sub>B</sub> = (λ<sub>1</sub>, …, λ<sub>n</sub>) in colonna. Si trovano risolvendo il sistema (v<sub>1</sub> | … | v<sub>n</sub> | v); per i polinomi si confrontano i coefficienti partendo dal grado più alto (o dal termine noto se è isolato).",
+     "esempio": "(7, 3) nella base {(2, 3), (3, 2)}: (−1, 3). 6 + x<sup>2</sup> nella base {−x + x<sup>2</sup>, x, 1 + x + 2x<sup>2</sup>}: termine noto γ = 6, x<sup>2</sup>: α + 2γ = 1 ⟹ α = −11, x: −α + β + γ = 0 ⟹ β = −17. Coordinate (−11, −17, 6).",
+     "cap": [
+      10,
+      19,
+      22
+     ],
+     "esame": 3,
+     "tag": [
+      "coordinate"
+     ]
+    },
+    {
+     "id": "b-trap-coordinate",
+     "tipo": "trappola",
+     "titolo": "Le coordinate sono numeri, nell'ordine della base",
+     "testo": "Le coordinate seguono l'ordine dei vettori della base, non quello delle potenze; sono numeri, non polinomi. Simulazione 2024/25: q = 2x(x + 1) nella base x<sup>2</sup> + x − 1, x<sup>2</sup> − 1, x + 2 ha coordinate <b>(1, 1, 1)</b>; «(p<sub>1</sub>, p<sub>2</sub>, p<sub>3</sub>)» o «(4p<sub>1</sub>, …)» sono distrattori. Solo nella base canonica coordinate ed entrate coincidono.",
+     "cap": [
+      10,
+      22,
+      27
+     ],
+     "esame": 3,
+     "tag": [
+      "coordinate",
+      "quiz"
+     ]
+    },
+    {
+     "id": "b-estrarre",
+     "tipo": "metodo",
+     "titolo": "Estrarre una base da generatori",
+     "testo": "Si mettono i vettori in colonna e si riduce a scalini: i vettori <b>originali</b> corrispondenti alle colonne con pivot sono una base dello Span. Le relazioni si leggono risolvendo il sistema omogeneo.",
+     "esempio": "(1, 5, 3), (1, −1, 1), (3, 3, 5): pivot nelle prime due colonne, base {(1, 5, 3), (1, −1, 1)}; relazione v<sub>3</sub> = v<sub>1</sub> + 2v<sub>2</sub>.",
+     "cap": [
+      19
+     ],
+     "esame": 2,
+     "tag": [
+      "basi"
+     ]
+    },
+    {
+     "id": "b-completare",
+     "tipo": "metodo",
+     "titolo": "Completare a una base",
+     "testo": "Si aggiungono vettori (di solito della base canonica) che non stanno nello Span di quelli che si hanno, controllando ogni volta il rango; con n vettori in dimensione n basta det ≠ 0.",
+     "esempio": "Giugno 2026: 1, x + 1, x<sup>3</sup> + x + 1 si completano a una base di ℝ<sub>3</sub>[x] con q(x) + x<sup>2</sup> = x<sup>2</sup> + x + 1 (porta l'unico x<sup>2</sup>); 1, 3x + 3 e r(x) + 1 sono già nello Span.",
+     "cap": [
+      10,
+      19
+     ],
+     "esame": 2,
+     "tag": [
+      "basi",
+      "quiz"
+     ]
+    },
+    {
+     "id": "b-polinomi-matrici",
+     "tipo": "esempio",
+     "titolo": "Polinomi e matrici come vettori di coordinate",
+     "testo": "Con la base canonica un polinomio di ℝ<sub>k</sub>[x] diventa il vettore dei coefficienti, una matrice il vettore delle entrate: indipendenza, generatori e basi si studiano con la matrice dei coefficienti.",
+     "esempio": "f = 2x<sup>3</sup> − x<sup>2</sup> + x − 1, g = x<sup>2</sup> + x, h = x<sup>3</sup> + x − 2 in ℝ<sub>3</sub>[x]: rango 3, indipendenti ma non base. Le coordinate di h sono (−2, 1, 0, 1) (un tutor scrive −1 come termine noto).",
+     "cap": [
+      19,
+      22,
+      27
+     ],
+     "esame": 2,
+     "tag": [
+      "indipendenza",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "b-grassmann",
+     "tipo": "teorema",
+     "titolo": "Somma, intersezione e formula di Grassmann",
+     "testo": "U + W = {u + w} = Span(generatori di U e di W insieme); U ∩ W è un sottospazio. La somma è <b>diretta</b> (U ⊕ W) se U ∩ W = {0} (cap. 34 e 43). Formula di Grassmann: si usa per avere dim(U ∩ W) senza calcolarla. <i>Non nei riassunti né nelle dispense: è uscito solo in una simulazione del tutorato 2023/24.</i>",
+     "formula": "dim(U + W) = dim U + dim W − dim(U ∩ W)",
+     "esempio": "U = Span((1, 1, 0), (1, 0, −1)), W = Span((1, 0, 1), (0, 1, −1)): i 4 generatori hanno rango 3, quindi dim(U + W) = 3 e dim(U ∩ W) = 2 + 2 − 3 = 1: non diretta. Infatti (1, 0, 1) + (0, 1, −1) = (1, 1, 0) ∈ U, e U ∩ W = Span((1, 1, 0)).",
+     "cap": [
+      34,
+      43
+     ],
+     "esame": 1,
+     "tag": [
+      "Grassmann",
+      "non nei riassunti"
+     ]
+    },
+    {
+     "id": "b-trap-intersezione",
+     "tipo": "trappola",
+     "titolo": "Intersezione: il vettore deve stare in tutti e due",
+     "testo": "Nella simulazione del 2 febbraio 2024 il tutor trova U ∩ W = Span((0, 1, −1)) per gli spazi della voce precedente: è sbagliato, perché (0, 1, −1) ∉ U. Prima di concludere si controlla che il vettore trovato stia in entrambi. Ricordare anche: U ∩ W contiene sempre 0, quindi non è mai vuota, e U + W è sempre un sottospazio.",
+     "cap": [
+      34
+     ],
+     "esame": 1,
+     "tag": [
+      "Grassmann",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "b-somma-diretta",
+     "tipo": "trappola",
+     "titolo": "Somma diretta di tre o più sottospazi",
+     "testo": "Per due sottospazi: diretta ⟺ U ∩ W = {0}. Con tre o più non basta che le intersezioni a due a due siano nulle: in ℝ<sup>2</sup> le rette Span(e<sub>1</sub>), Span(e<sub>2</sub>), Span((1, 1)) si intersecano a coppie in 0, ma (1, 0) + (0, 1) + (−1, −1) = 0 è una scrittura non banale. Se la somma è diretta, unendo le basi si ottiene una base della somma.",
+     "cap": [
+      34
+     ],
+     "esame": 1,
+     "tag": [
+      "somma diretta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matrici",
+   "titolo": "Matrici, prodotto e rango",
+   "icona": "▦",
+   "capitoli": [
+    8,
+    11,
+    12,
+    16
+   ],
+   "voci": [
+    {
+     "id": "mat-prodotto",
+     "tipo": "formula",
+     "titolo": "Prodotto righe per colonne",
+     "testo": "Si moltiplica A (m × n) per B (n × p) solo se le colonne di A sono tante quante le righe di B; il risultato è m × p. L'entrata (i, j) è la riga i di A per la colonna j di B. Ax è la combinazione delle colonne di A con coefficienti le entrate di x.",
+     "formula": "(AB)<sub>ij</sub> = Σ<sub>k</sub> a<sub>ik</sub>b<sub>kj</sub>  ·  (m × n)(n × p) = m × p",
+     "esempio": "( 1 0 −1 ; 2 1 3 ) · ᵗ(2, 1, 1) = ᵗ(2 − 1, 4 + 1 + 3) = ᵗ(1, 8).",
+     "cap": [
+      12
+     ],
+     "esame": 3,
+     "tag": [
+      "prodotto"
+     ]
+    },
+    {
+     "id": "mat-trap-commutativo",
+     "tipo": "trappola",
+     "titolo": "AB ≠ BA, e AB = 0 non vuol dire A = 0",
+     "testo": "Il prodotto di matrici <b>non è commutativo</b>: con A = ( 1 2 ; 3 4 ) e B = ( 0 1 ; 1 0 ), AB = ( 2 1 ; 4 3 ) (scambia le colonne) ma BA = ( 3 4 ; 1 2 ) (scambia le righe). Non vale la legge di annullamento: ( 0 1 ; 0 0 )<sup>2</sup> = 0. Quindi (A + B)<sup>2</sup> = A<sup>2</sup> + AB + BA + B<sup>2</sup>, non A<sup>2</sup> + 2AB + B<sup>2</sup>, e da AB = AC non si può semplificare A (salvo A invertibile).",
+     "cap": [
+      12
+     ],
+     "esame": 3,
+     "tag": [
+      "prodotto",
+      "quiz"
+     ]
+    },
+    {
+     "id": "mat-proprieta",
+     "tipo": "formula",
+     "titolo": "Proprietà del prodotto e della trasposta",
+     "testo": "Associativo, distributivo, I<sub>m</sub>A = A = AI<sub>n</sub>. La trasposta (righe ↔ colonne) inverte l'ordine dei prodotti. Una matrice è simmetrica se ᵗA = A; ᵗAA e AᵗA sono sempre simmetriche.",
+     "formula": "ᵗ(AB) = ᵗB ᵗA  ·  (AB)<sup>−1</sup> = B<sup>−1</sup>A<sup>−1</sup>  ·  ᵗ(ᵗA) = A",
+     "cap": [
+      11,
+      12
+     ],
+     "esame": 2,
+     "tag": [
+      "prodotto",
+      "trasposta"
+     ]
+    },
+    {
+     "id": "mat-traccia",
+     "tipo": "formula",
+     "titolo": "Traccia",
+     "testo": "tr A = somma della diagonale (solo per quadrate). È lineare e tr(AB) = tr(BA) anche se AB ≠ BA. tr(AᵗA) = somma dei quadrati di <b>tutte</b> le entrate. Matrici simili hanno la stessa traccia (= somma degli autovalori).",
+     "formula": "tr(A + B) = tr A + tr B  ·  tr(λA) = λ tr A  ·  tr(AB) = tr(BA)",
+     "esempio": "A = ( 1 2 0 ; −1 3 1 ): tr(AᵗA) = 1 + 4 + 0 + 1 + 9 + 1 = 16.",
+     "cap": [
+      12
+     ],
+     "esame": 3,
+     "tag": [
+      "traccia",
+      "quiz"
+     ]
+    },
+    {
+     "id": "mat-trap-traccia",
+     "tipo": "trappola",
+     "titolo": "tr(AB) ≠ tr A · tr B",
+     "testo": "La traccia è lineare ma <b>non moltiplicativa</b>: con ( 1 2 ; 3 4 ) e ( 0 1 ; 1 1 ), tr(AB) = 9 mentre tr A · tr B = 5 · 1 = 5. Il prodotto di matrici esce in tutti e 15 gli appelli, quasi sempre come «calcola la traccia di …»: si calcola solo la diagonale del prodotto, senza fare tutto.",
+     "cap": [
+      12
+     ],
+     "esame": 3,
+     "tag": [
+      "traccia",
+      "quiz"
+     ]
+    },
+    {
+     "id": "mat-trap-dimensioni",
+     "tipo": "trappola",
+     "titolo": "Prima di moltiplicare, controllare le dimensioni",
+     "testo": "(2 × 3)(2 × 3) non si può fare; (3 × 2)(2 × 3) dà una 3 × 3, (2 × 3)(3 × 2) una 2 × 2. Un vettore di ℝ<sup>n</sup> si scrive <b>in colonna</b> (n × 1), quindi ᵗvw è un numero e vᵗw una matrice n × n. Determinante, traccia e potenze esistono solo per matrici quadrate.",
+     "cap": [
+      12
+     ],
+     "esame": 2,
+     "tag": [
+      "prodotto"
+     ]
+    },
+    {
+     "id": "mat-rango",
+     "tipo": "definizione",
+     "titolo": "Rango",
+     "testo": "rk(A) = numero di pivot dopo la riduzione a scalini = numero massimo di colonne indipendenti = numero massimo di righe indipendenti (rango per righe = rango per colonne) = dim Im L<sub>A</sub>. rk(A) ≤ min(m, n). Una quadrata n × n ha rango n ⟺ det ≠ 0 ⟺ è invertibile.",
+     "formula": "rk(A) = n° pivot = dim Span(colonne) = dim Span(righe)",
+     "esempio": "( 1 2 3 ; 2 4 6 ; 1 0 1 ): la seconda riga è il doppio della prima, la terza no: rango 2.",
+     "cap": [
+      11,
+      19
+     ],
+     "esame": 3,
+     "tag": [
+      "rango"
+     ]
+    },
+    {
+     "id": "mat-scalini",
+     "tipo": "metodo",
+     "titolo": "Mosse di Gauss e forma a scalini",
+     "testo": "Tre mosse per righe: scambiare due righe; moltiplicare una riga per λ ≠ 0; sommare a una riga un multiplo di un'altra. Non cambiano rango né soluzioni del sistema. A scalini: ogni riga inizia (pivot) più a destra della precedente, le righe nulle in fondo. A scalini <b>ridotta</b>: pivot 1 e zeri sopra e sotto ogni pivot.",
+     "cap": [
+      16
+     ],
+     "esame": 3,
+     "tag": [
+      "Gauss"
+     ]
+    },
+    {
+     "id": "mat-trap-righe-colonne",
+     "tipo": "trappola",
+     "titolo": "Mosse per righe e per colonne: non mescolarle",
+     "testo": "Per il <b>solo rango</b> si possono usare anche le mosse per colonne (rango per righe = rango per colonne). Se però servono le <b>soluzioni</b> del sistema, una base dello Span delle colonne o il nucleo, si usano solo mosse per righe: le mosse per colonne cambiano le incognite. E nella matrice completa (A | b) mai mosse per colonne che coinvolgono b.",
+     "cap": [
+      11,
+      16
+     ],
+     "esame": 2,
+     "tag": [
+      "Gauss",
+      "rango"
+     ]
+    },
+    {
+     "id": "mat-rango-parametro",
+     "tipo": "esempio",
+     "titolo": "Rango con un parametro",
+     "testo": "Con una quadrata: det(A) = 0 dà i valori critici; fuori da questi il rango è massimo, nei valori critici si sostituisce e si riduce. Con una non quadrata: si riduce a scalini senza dividere per espressioni che possono annullarsi, oppure si usano i minori.",
+     "esempio": "A = ( 1 1 k ; 1 k 1 ; k 1 1 ): det A = −(k − 1)<sup>2</sup>(k + 2). Per k ≠ 1, −2 rango 3; k = 1: tre righe uguali, rango 1; k = −2: rango 2.",
+     "cap": [
+      18,
+      28
+     ],
+     "esame": 3,
+     "tag": [
+      "rango",
+      "parametro"
+     ]
+    },
+    {
+     "id": "mat-trap-progressioni",
+     "tipo": "trappola",
+     "titolo": "Righe in progressione aritmetica: rango 2",
+     "testo": "Matrici come ( 1 2 3 ; 4 5 6 ; 7 8 9 ) o quella con 1, …, 16 hanno rango <b>2</b> (det = 0): R<sub>3</sub> − R<sub>2</sub> = R<sub>2</sub> − R<sub>1</sub>. Lo stesso con entrate 10i + j. Riconoscerle subito fa risparmiare un determinante (crocetta frequente). Errore di un tutor sul foglio 2 (es. 8): rango 4 invece di 3, per un pivot letto male.",
+     "cap": [
+      11,
+      30
+     ],
+     "esame": 2,
+     "tag": [
+      "rango",
+      "quiz",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "mat-speciali",
+     "tipo": "definizione",
+     "titolo": "Matrici speciali",
+     "testo": "<b>Diagonale</b>: zeri fuori dalla diagonale. <b>Triangolare superiore</b>: zeri sotto la diagonale. <b>Simmetrica</b>: ᵗA = A. <b>Antisimmetrica</b>: ᵗA = −A (diagonale nulla). <b>Identità</b> I<sub>n</sub>. <b>Invertibile</b>: esiste A<sup>−1</sup> con AA<sup>−1</sup> = A<sup>−1</sup>A = I. <b>Ortogonale</b>: ᵗAA = I. <b>Hermitiana</b> (complessa): ᵗA = Ā.",
+     "cap": [
+      8,
+      15,
+      47
+     ],
+     "esame": 2,
+     "tag": [
+      "definizioni"
+     ]
+    },
+    {
+     "id": "mat-potenze",
+     "tipo": "esempio",
+     "titolo": "Potenze di matrici",
+     "testo": "Diagonali: si elevano le entrate. ( 1 1 ; 0 1 )<sup>n</sup> = ( 1 n ; 0 1 ) (si vede calcolando le prime e poi per induzione). In generale, se A è diagonalizzabile, A<sup>n</sup> = PD<sup>n</sup>P<sup>−1</sup>.",
+     "esempio": "( 2 0 ; 0 −1 )<sup>5</sup> = ( 32 0 ; 0 −1 ); ( 1 1 ; 0 1 )<sup>7</sup> = ( 1 7 ; 0 1 ).",
+     "cap": [
+      12,
+      32
+     ],
+     "esame": 1,
+     "tag": [
+      "potenze"
+     ]
+    },
+    {
+     "id": "mat-somma-scalare",
+     "tipo": "definizione",
+     "titolo": "M(m, n, 𝕂) come spazio vettoriale",
+     "testo": "Somma e prodotto per scalare entrata per entrata; dim M(m, n) = mn con la base E<sub>ij</sub>. Un prodotto AB richiede dimensioni compatibili, la somma A + B dimensioni uguali.",
+     "cap": [
+      8
+     ],
+     "esame": 1,
+     "tag": [
+      "matrici"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "determinante",
+   "titolo": "Determinante",
+   "icona": "det",
+   "capitoli": [
+    13,
+    14,
+    15,
+    30
+   ],
+   "voci": [
+    {
+     "id": "det-2x2",
+     "tipo": "formula",
+     "titolo": "Determinante 2 × 2",
+     "testo": "Diagonale principale meno diagonale secondaria. det A ≠ 0 ⟺ le colonne sono una base ⟺ A invertibile.",
+     "formula": "det ( a b ; c d ) = ad − bc",
+     "esempio": "det ( 1 2 ; 3 4 ) = 4 − 6 = −2.",
+     "cap": [
+      13
+     ],
+     "esame": 3,
+     "tag": [
+      "determinante"
+     ]
+    },
+    {
+     "id": "det-sarrus",
+     "tipo": "formula",
+     "titolo": "Sarrus (solo 3 × 3)",
+     "testo": "Si ricopiano le prime due colonne a destra: tre diagonali verso il basso con il +, tre verso l'alto con il −. <b>Vale solo per le 3 × 3.</b>",
+     "formula": "det = a<sub>11</sub>a<sub>22</sub>a<sub>33</sub> + a<sub>12</sub>a<sub>23</sub>a<sub>31</sub> + a<sub>13</sub>a<sub>21</sub>a<sub>32</sub> − a<sub>13</sub>a<sub>22</sub>a<sub>31</sub> − a<sub>11</sub>a<sub>23</sub>a<sub>32</sub> − a<sub>12</sub>a<sub>21</sub>a<sub>33</sub>",
+     "esempio": "( 1 2 1 ; 2 1 2 ; −1 0 1 ): (1 − 4 + 0) − (−1 + 0 + 4) = −3 − 3 = −6.",
+     "cap": [
+      13
+     ],
+     "esame": 3,
+     "tag": [
+      "determinante"
+     ]
+    },
+    {
+     "id": "det-laplace",
+     "tipo": "teorema",
+     "titolo": "Sviluppo di Laplace",
+     "testo": "Si sviluppa lungo una riga o una colonna qualsiasi (meglio quella con più zeri): ogni entrata per il suo cofattore. C<sub>ij</sub> è la sottomatrice senza riga i e colonna j; i segni (−1)<sup>i+j</sup> formano una scacchiera che parte da + in alto a sinistra.",
+     "formula": "det A = Σ<sub>j</sub> (−1)<sup>i+j</sup> a<sub>ij</sub> det C<sub>ij</sub>  ·  cof<sub>ij</sub> = (−1)<sup>i+j</sup> det C<sub>ij</sub>",
+     "esempio": "( 1 3 7 ; 1 5 5 ; 1 4 10 ) lungo la prima riga: 1·(50 − 20) − 3·(10 − 5) + 7·(4 − 5) = 30 − 15 − 7 = 8.",
+     "cap": [
+      13
+     ],
+     "esame": 3,
+     "tag": [
+      "determinante"
+     ]
+    },
+    {
+     "id": "det-mosse",
+     "tipo": "tabella",
+     "titolo": "Come le mosse di Gauss cambiano il determinante",
+     "testo": "<table><tr><th>Mossa</th><th>Effetto su det</th></tr><tr><td>scambio di due righe (o colonne)</td><td>cambia segno</td></tr><tr><td>riga moltiplicata per λ</td><td>det moltiplicato per λ</td></tr><tr><td>riga + λ · altra riga</td><td>invariato</td></tr><tr><td>matrice triangolare</td><td>prodotto della diagonale</td></tr></table>Strategia: si riduce a triangolare tenendo conto degli scambi e dei fattori, poi si moltiplica la diagonale.",
+     "cap": [
+      14
+     ],
+     "esame": 3,
+     "tag": [
+      "determinante",
+      "Gauss"
+     ]
+    },
+    {
+     "id": "det-trap-gauss",
+     "tipo": "trappola",
+     "titolo": "Gauss non conserva il determinante",
+     "testo": "Dopo una riduzione a scalini il determinante è quello della matrice ridotta <b>corretto</b> per gli scambi (segno) e per le righe moltiplicate per λ (si divide per λ). ( 0 1 2 ; 1 0 3 ; 2 1 0 ): scambio R<sub>1</sub> ↔ R<sub>2</sub>, poi R<sub>3</sub> − 2R<sub>1</sub> e R<sub>3</sub> − R<sub>2</sub> danno ( 1 0 3 ; 0 1 2 ; 0 0 −8 ), con det −8. Per lo scambio det A = <b>+8</b>: chi dimentica lo scambio scrive −8. Controllo con Sarrus: 0 + 6 + 2 − 0 − 0 − 0 = 8.",
+     "cap": [
+      14
+     ],
+     "esame": 3,
+     "tag": [
+      "determinante",
+      "Gauss"
+     ]
+    },
+    {
+     "id": "det-binet",
+     "tipo": "teorema",
+     "titolo": "Binet e proprietà",
+     "testo": "det(AB) = det A · det B (Binet); det ᵗA = det A; det A<sup>−1</sup> = 1/det A; det(A<sup>k</sup>) = (det A)<sup>k</sup>; per A n × n, <b>det(λA) = λ<sup>n</sup> det A</b>. Righe (o colonne) uguali, proporzionali o una riga nulla ⟹ det = 0.",
+     "formula": "det(AB) = det A · det B  ·  det(λA) = λ<sup>n</sup> det A  ·  det A<sup>−1</sup> = 1/det A",
+     "esempio": "det A = −2 ⟹ det A<sup>4</sup> = 16 (appello e simulazione). A 3 × 3 con det −6: det(2A) = 8 · (−6) = −48, non −12.",
+     "cap": [
+      14,
+      15
+     ],
+     "esame": 3,
+     "tag": [
+      "determinante",
+      "quiz"
+     ]
+    },
+    {
+     "id": "det-trap-somma",
+     "tipo": "trappola",
+     "titolo": "det(A + B) ≠ det A + det B; det(2A) ≠ 2 det A",
+     "testo": "Il determinante è moltiplicativo ma <b>non additivo</b>: ( 1 0 ; 0 0 ) e ( 0 0 ; 0 1 ) hanno det 0 ma la somma è I con det 1. Ed è lineare in <b>ciascuna riga</b> separatamente, non nella matrice intera: moltiplicando tutta A (n × n) per λ il det si moltiplica per λ<sup>n</sup>.",
+     "cap": [
+      14
+     ],
+     "esame": 3,
+     "tag": [
+      "determinante",
+      "quiz"
+     ]
+    },
+    {
+     "id": "det-trap-non-quadrata",
+     "tipo": "trappola",
+     "titolo": "Determinante solo per matrici quadrate",
+     "testo": "Il determinante di una 2 × 3 <b>non esiste</b> (opzione frequente nelle crocette). Se A è 3 × 2, AᵗA è 3 × 3 ma ha rango ≤ 2, quindi det(AᵗA) = 0; ᵗAA è 2 × 2 e può avere det ≠ 0 (per A = ( 1 2 ; 3 4 ; 5 6 ) vale 24). Binet non si applica: A non ha determinante.",
+     "cap": [
+      13
+     ],
+     "esame": 3,
+     "tag": [
+      "determinante",
+      "quiz"
+     ]
+    },
+    {
+     "id": "det-zero-colpo-occhio",
+     "tipo": "esempio",
+     "titolo": "Determinanti nulli da riconoscere",
+     "testo": "Righe in progressione aritmetica (1…9, 10i + j), una riga somma di altre, due righe proporzionali: det = 0 senza calcoli. Simulazione 2023/24: una 4 × 4 con la quarta riga somma delle prime tre, det = 0.",
+     "cap": [
+      14,
+      30
+     ],
+     "esame": 2,
+     "tag": [
+      "determinante",
+      "quiz"
+     ]
+    },
+    {
+     "id": "det-triangolare",
+     "tipo": "formula",
+     "titolo": "Triangolari e diagonali a blocchi",
+     "testo": "Il determinante di una triangolare (o diagonale) è il prodotto della diagonale. Per una matrice a blocchi triangolare ( A B ; 0 D ) vale det A · det D.",
+     "formula": "det = a<sub>11</sub>a<sub>22</sub>…a<sub>nn</sub>",
+     "esempio": "( 2 1 0 3 ; 0 −1 5 2 ; 0 0 3 1 ; 0 0 0 1 ): 2 · (−1) · 3 · 1 = −6.",
+     "cap": [
+      13,
+      14
+     ],
+     "esame": 2,
+     "tag": [
+      "determinante"
+     ]
+    },
+    {
+     "id": "det-parametro",
+     "tipo": "metodo",
+     "titolo": "Determinante con parametro",
+     "testo": "Sviluppare lungo la riga o colonna più comoda, raccogliere e <b>fattorizzare</b> subito: gli zeri del det sono i valori critici del parametro. Controllo veloce: si sostituisce un valore semplice (k = 0) nella matrice e nel risultato.",
+     "esempio": "Febbraio 2026: ( 1 2 k ; −1 1 −k ; k k 1 ) ha det = 3(1 − k<sup>2</sup>); per k = 0 vale 3 = det ( 1 2 0 ; −1 1 0 ; 0 0 1 ). Valori critici k = ±1.",
+     "cap": [
+      14,
+      28
+     ],
+     "esame": 3,
+     "tag": [
+      "determinante",
+      "parametro"
+     ]
+    },
+    {
+     "id": "det-geometrico",
+     "tipo": "teorema",
+     "titolo": "Significato: area, volume, invertibilità",
+     "testo": "|det(v<sub>1</sub> | … | v<sub>n</sub>)| è l'area (n = 2) o il volume (n = 3) del parallelogramma o parallelepipedo generato. det = 0 ⟺ vettori dipendenti ⟺ volume nullo. In ℝ<sup>3</sup> det(u | v | w) = ⟨u × v, w⟩ (prodotto misto).",
+     "esempio": "det(e<sub>1</sub> + e<sub>2</sub> | 2e<sub>2</sub> | 3e<sub>3</sub>) = 1 · 2 · 3 = 6.",
+     "cap": [
+      14,
+      49
+     ],
+     "esame": 1,
+     "tag": [
+      "determinante"
+     ]
+    },
+    {
+     "id": "det-trap-laplace-segni",
+     "tipo": "trappola",
+     "titolo": "Segni dei cofattori",
+     "testo": "Il segno è (−1)<sup>i+j</sup>, cioè la scacchiera + − + / − + − / + − +: sviluppando lungo la <b>seconda</b> riga si parte con il −. Errore tipico: usare sempre + − + qualunque sia la riga scelta.",
+     "cap": [
+      13
+     ],
+     "esame": 2,
+     "tag": [
+      "determinante"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inversa",
+   "titolo": "Matrice inversa",
+   "icona": "A⁻¹",
+   "capitoli": [
+    15,
+    30
+   ],
+   "voci": [
+    {
+     "id": "inv-2x2",
+     "tipo": "formula",
+     "titolo": "Inversa 2 × 2",
+     "testo": "Si scambiano gli elementi della diagonale, si cambia segno agli altri due e si divide per il determinante.",
+     "formula": "( a b ; c d )<sup>−1</sup> = (1/(ad − bc)) · ( d −b ; −c a )",
+     "esempio": "( 2 1 ; 5 3 ): det 1, inversa ( 3 −1 ; −5 2 ). ( 1 2 ; 3 4 )<sup>−1</sup> = ( −2 1 ; 3/2 −1/2 ).",
+     "cap": [
+      15
+     ],
+     "esame": 3,
+     "tag": [
+      "inversa"
+     ]
+    },
+    {
+     "id": "inv-cofattori",
+     "tipo": "formula",
+     "titolo": "Inversa con i cofattori",
+     "testo": "A è invertibile ⟺ det A ≠ 0. L'inversa è la <b>trasposta</b> della matrice dei cofattori, divisa per det A. Attenzione all'ordine: l'entrata (i, j) di A<sup>−1</sup> usa il cofattore (j, i).",
+     "formula": "A<sup>−1</sup> = (1/det A) · ᵗcof(A),  (A<sup>−1</sup>)<sub>ij</sub> = (−1)<sup>i+j</sup> det C<sub>ji</sub> / det A",
+     "esempio": "A = ( 1 0 1 ; 0 2 1 ; 3 0 0 ), det A = −6: A<sup>−1</sup> = ( 0 0 1/3 ; −1/2 1/2 1/6 ; 1 0 −1/3 ).",
+     "cap": [
+      15
+     ],
+     "esame": 3,
+     "tag": [
+      "inversa"
+     ]
+    },
+    {
+     "id": "inv-gauss-jordan",
+     "tipo": "metodo",
+     "titolo": "Inversa con Gauss-Jordan (A | I)",
+     "testo": "Si affianca l'identità e si riduce (solo mosse per righe) finché a sinistra compare I: a destra c'è A<sup>−1</sup>. Se a sinistra compare una riga nulla, A non è invertibile. <i>Non nei riassunti: il Quaderno inverte con i cofattori (cap. 15); (A | I) è il metodo standard, utile anche come controllo.</i>",
+     "formula": "(A | I) → … → (I | A<sup>−1</sup>)",
+     "esempio": "B = ( 2 −1 0 ; −2 1 1 ; 1 −1 3 ), det B = 1: B<sup>−1</sup> = ( 4 3 −1 ; 7 6 −2 ; 1 1 0 ) (anche con i cofattori).",
+     "cap": [
+      15
+     ],
+     "esame": 1,
+     "tag": [
+      "inversa",
+      "non nei riassunti"
+     ]
+    },
+    {
+     "id": "inv-verifica",
+     "tipo": "metodo",
+     "titolo": "Verificare sempre: A · A⁻¹ = I",
+     "testo": "Basta controllare una riga e una colonna del prodotto per scoprire quasi tutti gli errori (segni dei cofattori, trasposta dimenticata). Per una quadrata basta AB = I per avere anche BA = I.",
+     "esempio": "( 2 −1 0 ) · colonna 1 di B<sup>−1</sup> = 2·4 − 7 + 0 = 1; per la colonna 2: 2·3 − 6 = 0. Giusto.",
+     "cap": [
+      15
+     ],
+     "esame": 2,
+     "tag": [
+      "inversa"
+     ]
+    },
+    {
+     "id": "inv-trap-trasposta",
+     "tipo": "trappola",
+     "titolo": "Si traspone la matrice dei cofattori",
+     "testo": "Nella formula c'è ᵗcof(A): dimenticare la trasposta dà una matrice sbagliata (salvo cofattori simmetrici). Nell'esempio A = ( 1 0 1 ; 0 2 1 ; 3 0 0 ), cof(A)/det A ≠ A<sup>−1</sup>. Secondo errore: dividere per det A con il segno sbagliato.",
+     "cap": [
+      15
+     ],
+     "esame": 3,
+     "tag": [
+      "inversa",
+      "quiz"
+     ]
+    },
+    {
+     "id": "inv-trap-somma",
+     "tipo": "trappola",
+     "titolo": "(A + B)⁻¹ ≠ A⁻¹ + B⁻¹, (AB)⁻¹ = B⁻¹A⁻¹",
+     "testo": "L'inversa del prodotto inverte l'ordine (come la trasposta). Per la somma non c'è formula: I + I = 2I ha inversa ½I, non 2I. Anche se A e B sono invertibili, A + B può non esserlo (I + (−I) = 0).",
+     "cap": [
+      15
+     ],
+     "esame": 2,
+     "tag": [
+      "inversa"
+     ]
+    },
+    {
+     "id": "inv-trap-non-quadrata",
+     "tipo": "trappola",
+     "titolo": "Solo le quadrate hanno inversa",
+     "testo": "Una matrice m × n con m ≠ n non è invertibile, anche se esiste B con AB = I: ( 1 0 ) · ᵗ( 1 0 ) = ( 1 ), ma ᵗ( 1 0 ) · ( 1 0 ) = ( 1 0 ; 0 0 ) ≠ I<sub>2</sub>. Per le quadrate invece AB = I basta per avere anche BA = I.",
+     "cap": [
+      15
+     ],
+     "esame": 2,
+     "tag": [
+      "inversa",
+      "quiz"
+     ]
+    },
+    {
+     "id": "inv-parametro",
+     "tipo": "esempio",
+     "titolo": "Invertibilità con parametro",
+     "testo": "A è invertibile esattamente per i valori del parametro che non annullano det A. Domanda tipica delle crocette: «per quali k A è invertibile?».",
+     "esempio": "( 1 k ; k 4 ): det = 4 − k<sup>2</sup>, invertibile ⟺ k ≠ ±2.",
+     "cap": [
+      15,
+      30
+     ],
+     "esame": 2,
+     "tag": [
+      "inversa",
+      "parametro"
+     ]
+    },
+    {
+     "id": "inv-equivalenze",
+     "tipo": "teorema",
+     "titolo": "Teorema delle condizioni equivalenti",
+     "testo": "Per A n × n sono equivalenti: A invertibile; det A ≠ 0; rk A = n; colonne (righe) indipendenti, cioè base di 𝕂<sup>n</sup>; Ax = b ha una e una sola soluzione per ogni b; Ax = 0 ha solo la soluzione nulla; Ker L<sub>A</sub> = {0}; L<sub>A</sub> è biiettiva; 0 non è autovalore.",
+     "cap": [
+      15,
+      18,
+      22,
+      31
+     ],
+     "esame": 3,
+     "tag": [
+      "inversa",
+      "teoremi"
+     ]
+    },
+    {
+     "id": "inv-sistemi",
+     "tipo": "esempio",
+     "titolo": "Risolvere Ax = b con l'inversa",
+     "testo": "Se A è invertibile, x = A<sup>−1</sup>b. Conviene solo se l'inversa è già nota o se si risolvono più sistemi con la stessa A; altrimenti Gauss è più veloce.",
+     "esempio": "( 2 1 ; 5 3 )x = ᵗ(1, 2): x = ( 3 −1 ; −5 2 )ᵗ(1, 2) = ᵗ(1, −1).",
+     "cap": [
+      15,
+      17
+     ],
+     "esame": 1,
+     "tag": [
+      "inversa",
+      "sistemi"
+     ]
+    },
+    {
+     "id": "inv-ortogonale",
+     "tipo": "formula",
+     "titolo": "Inverse che non si calcolano",
+     "testo": "Diagonale: si invertono le entrate. Ortogonale: A<sup>−1</sup> = ᵗA. Rotazione: Rot<sub>ϑ</sub><sup>−1</sup> = Rot<sub>−ϑ</sub>. Riflessione: è inversa di sé stessa. Matrice del cambio di base: [I]<sup>B</sup><sub>B′</sub> ha inversa [I]<sup>B′</sup><sub>B</sub>.",
+     "cap": [
+      15,
+      24,
+      46,
+      47
+     ],
+     "esame": 2,
+     "tag": [
+      "inversa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sistemi",
+   "titolo": "Sistemi lineari e Rouché-Capelli",
+   "icona": "≡",
+   "capitoli": [
+    16,
+    17,
+    18,
+    28
+   ],
+   "voci": [
+    {
+     "id": "sis-forma",
+     "tipo": "definizione",
+     "titolo": "Sistema in forma matriciale",
+     "testo": "m equazioni in n incognite: Ax = b con A ∈ M(m, n) matrice dei coefficienti, (A | b) matrice <b>completa</b>. Omogeneo se b = 0: ha sempre la soluzione nulla e le soluzioni S<sub>0</sub> = Ker A formano un sottospazio. Le soluzioni di Ax = b sono x̄ + S<sub>0</sub> (particolare più omogeneo).",
+     "formula": "Ax = b,  S = x̄ + S<sub>0</sub>,  S<sub>0</sub> = Ker A",
+     "cap": [
+      16,
+      17
+     ],
+     "esame": 3,
+     "tag": [
+      "sistemi"
+     ]
+    },
+    {
+     "id": "sis-rouche",
+     "tipo": "teorema",
+     "titolo": "Teorema di Rouché-Capelli",
+     "testo": "Ax = b ha soluzioni ⟺ rk(A) = rk(A | b). In tal caso le soluzioni dipendono da <b>n − rk(A)</b> parametri liberi (n = numero di <b>incognite</b>): una sola se rk(A) = n, infinite (∞<sup>n − r</sup>) se rk(A) &lt; n. Se rk(A) &lt; rk(A | b) nessuna soluzione: compare una riga ( 0 … 0 | c ) con c ≠ 0.",
+     "formula": "compatibile ⟺ rk A = rk(A | b);  n° parametri = n − rk A",
+     "esempio": "x + y = 1, x + y = 2: rk A = 1, rk(A | b) = 2, nessuna soluzione (due rette parallele).",
+     "cap": [
+      18
+     ],
+     "esame": 3,
+     "tag": [
+      "Rouché-Capelli"
+     ]
+    },
+    {
+     "id": "sis-tabella",
+     "tipo": "tabella",
+     "titolo": "Quante soluzioni",
+     "testo": "<table><tr><th>Situazione</th><th>Soluzioni</th></tr><tr><td>rk A &lt; rk(A | b)</td><td>nessuna</td></tr><tr><td>rk A = rk(A | b) = n</td><td>una sola</td></tr><tr><td>rk A = rk(A | b) = r &lt; n</td><td>∞<sup>n − r</sup> (n − r parametri)</td></tr><tr><td>A quadrata, det A ≠ 0</td><td>una sola, per ogni b</td></tr><tr><td>omogeneo, det A = 0</td><td>infinite</td></tr></table>Con più incognite che equazioni (m &lt; n) non c'è mai una soluzione unica.",
+     "cap": [
+      18
+     ],
+     "esame": 3,
+     "tag": [
+      "Rouché-Capelli",
+      "quiz"
+     ]
+    },
+    {
+     "id": "sis-trap-parametri",
+     "tipo": "trappola",
+     "titolo": "Parametri = incognite − rango, non equazioni − rango",
+     "testo": "Il numero di parametri liberi è n − rk A con n = numero di <b>incognite</b> (colonne di A, senza b). Se la matrice completa è 3 × 5, le incognite sono <b>4</b> (l'ultima colonna è b): con rango 3 la soluzione ha 1 parametro (appello). Equazioni ripetute o combinazione delle altre non contano: conta il rango.",
+     "cap": [
+      18
+     ],
+     "esame": 3,
+     "tag": [
+      "Rouché-Capelli",
+      "quiz"
+     ]
+    },
+    {
+     "id": "sis-gauss",
+     "tipo": "metodo",
+     "titolo": "Risolvere con Gauss",
+     "testo": "<ol><li>Matrice completa (A | b).</li><li>Riduzione a scalini con mosse <b>per righe</b>.</li><li>Rouché: se compare ( 0 … 0 | c ), c ≠ 0, nessuna soluzione.</li><li>Le incognite senza pivot sono parametri liberi; si risolve dal basso verso l'alto (sostituzione all'indietro).</li><li>Si verifica nella prima equazione.</li></ol>",
+     "esempio": "x + y + z = 6, x + 2y + 3z = 14, 2x + y + z = 7: R<sub>2</sub> − R<sub>1</sub>, R<sub>3</sub> − 2R<sub>1</sub> e poi R<sub>3</sub> + R<sub>2</sub> danno z = 3, y = 2, x = 1.",
+     "cap": [
+      16
+     ],
+     "esame": 3,
+     "tag": [
+      "Gauss",
+      "sistemi"
+     ]
+    },
+    {
+     "id": "sis-parametrica",
+     "tipo": "esempio",
+     "titolo": "Soluzione in forma parametrica",
+     "testo": "Con ∞<sup>1</sup> soluzioni si scrive S = x̄ + Span(v): una retta (affine). Il vettore v genera S<sub>0</sub>; x̄ si ottiene ponendo il parametro uguale a 0.",
+     "esempio": "x − y + z = 1, 2x + y − z = 0, x + 2y − 2z = −1: rango 2, S = (1/3, −2/3, 0) + Span((0, 1, 1)). Controllo: (1/3, −2/3 + t, t) soddisfa le tre equazioni per ogni t.",
+     "cap": [
+      17
+     ],
+     "esame": 3,
+     "tag": [
+      "sistemi"
+     ]
+    },
+    {
+     "id": "sis-parametro-2x2",
+     "tipo": "esempio",
+     "titolo": "Sistema 2 × 2 con parametro",
+     "testo": "x + ky = 4 − k, kx + 4y = 4. det A = 4 − k<sup>2</sup>. Per k ≠ ±2 una sola soluzione. k = 2: le due equazioni sono x + 2y = 2 (uguali): ∞<sup>1</sup> soluzioni. k = −2: x − 2y = 6 e −2x + 4y = 4, cioè x − 2y = −2: incompatibili, nessuna soluzione.",
+     "cap": [
+      18,
+      28
+     ],
+     "esame": 2,
+     "tag": [
+      "parametro"
+     ]
+    },
+    {
+     "id": "sis-parametro-esame",
+     "tipo": "esempio",
+     "titolo": "Sistema 3 × 3 con parametro (febbraio 2025)",
+     "testo": "x + 2y = 2, −x + ky + kz = k − 1, 2x − 2ky = 4. det A = 2k(k + 2).<ul><li>k ≠ 0, −2: una sola soluzione, (2, 0, (k + 1)/k);</li><li>k = 0: rk A = 2, rk(A | b) = 3, nessuna soluzione;</li><li>k = −2: rk A = rk(A | b) = 2, ∞<sup>1</sup> soluzioni (2, 0, 1/2) + Span((−2, 1, 0)).</li></ul>",
+     "cap": [
+      28
+     ],
+     "esame": 3,
+     "tag": [
+      "parametro",
+      "esame"
+     ]
+    },
+    {
+     "id": "sis-parametro-luglio26",
+     "tipo": "esempio",
+     "titolo": "Tre casi diversi (luglio 2026)",
+     "testo": "x + ky + z = 1, (k + 1)x + (k + 1)y + 2z = k + 1, x + y + kz = k<sup>2</sup>: det A = −(k − 1)<sup>2</sup>(k + 2).<ul><li>k = 1: tutte le righe di (A | b) uguali a ( 1 1 1 | 1 ), rango 1: ∞<sup>2</sup> soluzioni;</li><li>k = −2: rk A = 2, rk(A | b) = 3, nessuna;</li><li>altrimenti una sola; per k = 0 è (1/2, −1/2, 1/2).</li></ul>",
+     "cap": [
+      28
+     ],
+     "esame": 3,
+     "tag": [
+      "parametro",
+      "esame"
+     ]
+    },
+    {
+     "id": "sis-trap-dividere",
+     "tipo": "trappola",
+     "titolo": "Non dividere per un'espressione che può annullarsi",
+     "testo": "Riducendo con un parametro, una mossa come «R<sub>2</sub> diviso (k − 1)» vale solo per k ≠ 1: il caso k = 1 va studiato a parte sostituendo nella matrice di partenza. Stesso discorso se si sceglie come pivot un'entrata con k. Errore del foglio 1 del tutorato (es. 10): «k ≠ 3» invece di k ≠ −3.",
+     "cap": [
+      28
+     ],
+     "esame": 3,
+     "tag": [
+      "parametro",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "sis-trap-det-zero",
+     "tipo": "trappola",
+     "titolo": "det A = 0 non vuol dire «nessuna soluzione»",
+     "testo": "Se det A = 0 il sistema ha <b>nessuna oppure infinite</b> soluzioni: bisogna confrontare rk A con rk(A | b). x + y = 2, x + y = 2 ha infinite soluzioni; x + y = 2, x + y = 3 nessuna. Un omogeneo con det = 0 ha sempre infinite soluzioni.",
+     "cap": [
+      18,
+      28
+     ],
+     "esame": 3,
+     "tag": [
+      "Rouché-Capelli",
+      "quiz"
+     ]
+    },
+    {
+     "id": "sis-incompatibile",
+     "tipo": "esempio",
+     "titolo": "Riconoscere un sistema impossibile",
+     "testo": "Se dopo la riduzione compare una riga 0 = c con c ≠ 0, non ci sono soluzioni. Simulazione 2025/26: si arriva a 0 = −1. In geometria: piani paralleli distinti, rette parallele, tre piani senza punto comune.",
+     "esempio": "x + y + z = 1, 2x + 2y + 2z = 1: R<sub>2</sub> − 2R<sub>1</sub> dà 0 = −1, nessuna soluzione (piani paralleli).",
+     "cap": [
+      16,
+      18
+     ],
+     "esame": 2,
+     "tag": [
+      "Rouché-Capelli"
+     ]
+    },
+    {
+     "id": "sis-omogeneo",
+     "tipo": "teorema",
+     "titolo": "Sistemi omogenei",
+     "testo": "Ax = 0 ha sempre la soluzione 0. Ha soluzioni non nulle ⟺ rk A &lt; n; per A quadrata ⟺ det A = 0. dim S<sub>0</sub> = n − rk A. Con più incognite che equazioni ha sempre soluzioni non nulle.",
+     "formula": "dim S<sub>0</sub> = n − rk(A)",
+     "cap": [
+      17,
+      18
+     ],
+     "esame": 3,
+     "tag": [
+      "sistemi",
+      "nucleo"
+     ]
+    },
+    {
+     "id": "sis-cramer",
+     "tipo": "formula",
+     "titolo": "Regola di Cramer (solo per controllo)",
+     "testo": "Se A è quadrata con det A ≠ 0, x<sub>i</sub> = det A<sub>i</sub> / det A, dove A<sub>i</sub> ha la colonna i sostituita da b. <i>Non nei riassunti né nelle dispense</i>: utile solo come controllo rapido per un sistema 2 × 2.",
+     "esempio": "2x + y = 1, 5x + 3y = 2: det A = 1, x = det ( 1 1 ; 2 3 ) = 1, y = det ( 2 1 ; 5 2 ) = −1.",
+     "cap": [
+      18
+     ],
+     "esame": 0,
+     "tag": [
+      "non nei riassunti"
+     ]
+    },
+    {
+     "id": "sis-trap-verifica",
+     "tipo": "trappola",
+     "titolo": "Verificare la soluzione in tutte le equazioni",
+     "testo": "Un segno sbagliato in una mossa di Gauss dà una «soluzione» che soddisfa solo alcune equazioni. Si sostituisce sempre nelle equazioni <b>di partenza</b>, non in quelle ridotte. Con una soluzione parametrica si controlla sia x̄ (in Ax = b) sia il vettore direzione (in Ax = 0).",
+     "cap": [
+      16,
+      17
+     ],
+     "esame": 2,
+     "tag": [
+      "sistemi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "applicazioni",
+   "titolo": "Applicazioni lineari, nucleo e immagine",
+   "icona": "f",
+   "capitoli": [
+    20,
+    21,
+    22,
+    25
+   ],
+   "voci": [
+    {
+     "id": "app-definizione",
+     "tipo": "definizione",
+     "titolo": "Applicazione lineare",
+     "testo": "f : V → W è lineare se f(v + w) = f(v) + f(w) e f(λv) = λf(v). Conseguenze: <b>f(0) = 0</b> e f manda combinazioni in combinazioni. Per 𝕂<sup>n</sup> → 𝕂<sup>m</sup>: lineare ⟺ ogni componente è un polinomio omogeneo di primo grado nelle variabili (niente costanti, quadrati, prodotti, valori assoluti). Ogni A ∈ M(m, n) dà L<sub>A</sub>(x) = Ax.",
+     "esempio": "f(x, y) = (x + y, 3x − y) è lineare; f(x, y) = (x + 1, y) no (f(0) ≠ 0); f(x, y) = (xy, x) no; f(x, y) = (|x|, y) no.",
+     "cap": [
+      20
+     ],
+     "esame": 3,
+     "tag": [
+      "applicazioni"
+     ]
+    },
+    {
+     "id": "app-trap-zero",
+     "tipo": "trappola",
+     "titolo": "f(0) = 0 è necessario ma non sufficiente",
+     "testo": "Se f(0) ≠ 0, f non è lineare. Ma f(0) = 0 non basta: f(x, y) = xy manda 0 in 0, eppure f(2, 2) = 4 ≠ 2f(1, 1) = 2. Per escludere la linearità basta un controesempio; per provarla si verificano le due proprietà (o si scrive f = L<sub>A</sub>).",
+     "cap": [
+      20
+     ],
+     "esame": 2,
+     "tag": [
+      "applicazioni",
+      "quiz"
+     ]
+    },
+    {
+     "id": "app-base",
+     "tipo": "teorema",
+     "titolo": "Una lineare è determinata dai valori su una base",
+     "testo": "Dati una base v<sub>1</sub>, …, v<sub>n</sub> di V e vettori qualsiasi w<sub>1</sub>, …, w<sub>n</sub> di W, esiste ed è <b>unica</b> f lineare con f(v<sub>i</sub>) = w<sub>i</sub>. Per calcolare f(v) si scrive v nella base e si usa la linearità. Se i v<sub>i</sub> non sono una base, f può non esistere o non essere unica.",
+     "esempio": "f(1, 1) = (2, 0), f(1, −1) = (0, 4): (3, 1) = 2(1, 1) + (1, −1), quindi f(3, 1) = (4, 0) + (0, 4) = (4, 4).",
+     "cap": [
+      20,
+      22
+     ],
+     "esame": 2,
+     "tag": [
+      "applicazioni"
+     ]
+    },
+    {
+     "id": "app-ker-im",
+     "tipo": "definizione",
+     "titolo": "Nucleo e immagine",
+     "testo": "<b>Ker f</b> = {v ∈ V | f(v) = 0} (sottospazio di V): per L<sub>A</sub> è S<sub>0</sub>, le soluzioni di Ax = 0. <b>Im f</b> = {f(v)} (sottospazio di W) = Span(f(v<sub>1</sub>), …, f(v<sub>n</sub>)) per una base qualsiasi; per L<sub>A</sub> è lo Span delle <b>colonne</b> di A. dim Im = rk A.",
+     "formula": "Ker L<sub>A</sub> = {Ax = 0}  ·  Im L<sub>A</sub> = Span(A<sup>1</sup>, …, A<sup>n</sup>)  ·  dim Im = rk A",
+     "esempio": "f(x<sub>1</sub>, …, x<sub>4</sub>) = (x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub>, x<sub>2</sub> + x<sub>3</sub> + x<sub>4</sub>, x<sub>1</sub> − x<sub>4</sub>): rango 2, Ker = Span((0, −1, 1, 0), (1, −1, 0, 1)), Im = Span((1, 0, 1), (1, 1, 0)).",
+     "cap": [
+      21
+     ],
+     "esame": 3,
+     "tag": [
+      "nucleo",
+      "immagine"
+     ]
+    },
+    {
+     "id": "app-dimensione",
+     "tipo": "teorema",
+     "titolo": "Teorema della dimensione (nullità più rango)",
+     "testo": "Per f : V → W lineare con V di dimensione finita. Da qui le dimensioni di nucleo e immagine si ricavano l'una dall'altra.",
+     "formula": "dim V = dim Ker f + dim Im f",
+     "esempio": "T : ℝ<sup>6</sup> → ℝ<sub>3</sub>[x] suriettiva: dim Im = 4, quindi dim Ker = 6 − 4 = 2 (settembre 2024).",
+     "cap": [
+      21
+     ],
+     "esame": 3,
+     "tag": [
+      "dimensione",
+      "nucleo",
+      "immagine"
+     ]
+    },
+    {
+     "id": "app-iniettiva",
+     "tipo": "teorema",
+     "titolo": "Iniettiva, suriettiva, isomorfismo",
+     "testo": "f iniettiva ⟺ Ker f = {0}; suriettiva ⟺ Im f = W ⟺ dim Im = dim W. Se dim V &gt; dim W, f <b>non è mai iniettiva</b>; se dim V &lt; dim W, <b>non è mai suriettiva</b>. Se dim V = dim W: iniettiva ⟺ suriettiva ⟺ biiettiva (isomorfismo) ⟺ det della matrice associata ≠ 0. Due spazi sono isomorfi ⟺ hanno la stessa dimensione.",
+     "esempio": "f : ℝ<sup>4</sup> → ℝ<sup>2</sup> non è mai iniettiva (Ker ha dimensione ≥ 2); g : ℝ<sup>2</sup> → ℝ<sup>3</sup> non è mai suriettiva.",
+     "cap": [
+      21,
+      22
+     ],
+     "esame": 3,
+     "tag": [
+      "iniettiva",
+      "quiz"
+     ]
+    },
+    {
+     "id": "app-trap-dimensioni",
+     "tipo": "trappola",
+     "titolo": "Il confronto delle dimensioni decide da solo",
+     "testo": "Nelle crocette «f : ℝ<sup>4</sup> → ℝ<sup>2</sup> è iniettiva?» la risposta è no <b>senza guardare la formula</b>: dim Ker ≥ 4 − 2 = 2. Al contrario, dim V ≤ dim W non garantisce l'iniettività (la funzione nulla). E «suriettiva» si misura sulla dimensione del codominio W, non di V.",
+     "cap": [
+      21
+     ],
+     "esame": 3,
+     "tag": [
+      "iniettiva",
+      "quiz"
+     ]
+    },
+    {
+     "id": "app-polinomi",
+     "tipo": "esempio",
+     "titolo": "Applicazioni tra spazi di polinomi",
+     "testo": "Si lavora sulle coordinate nella base canonica: il nucleo si trova imponendo che tutti i coefficienti dell'immagine siano 0; l'immagine è lo Span delle immagini della base.",
+     "esempio": "Febbraio 2025: T(ax<sup>2</sup> + bx + c) = (a − b)x<sup>2</sup> + (a + b)x − c. Ker: a − b = a + b = c = 0, solo 0. Quindi dim Im = 3 e Im T = ℝ<sub>2</sub>[x] (non Span(x<sup>2</sup>, x)).",
+     "cap": [
+      21,
+      23
+     ],
+     "esame": 3,
+     "tag": [
+      "polinomi",
+      "esame"
+     ]
+    },
+    {
+     "id": "app-derivata",
+     "tipo": "esempio",
+     "titolo": "La derivata",
+     "testo": "D : ℝ<sub>3</sub>[x] → ℝ<sub>2</sub>[x], D(p) = p′ è lineare e suriettiva; Ker D = costanti (dimensione 1), e infatti 4 = 1 + 3. Nelle basi canoniche (1, x, x<sup>2</sup>, x<sup>3</sup>) e (1, x, x<sup>2</sup>) la matrice ha per colonne le coordinate di D(1) = 0, D(x) = 1, D(x<sup>2</sup>) = 2x, D(x<sup>3</sup>) = 3x<sup>2</sup>.",
+     "formula": "[D] = ( 0 1 0 0 ; 0 0 2 0 ; 0 0 0 3 )",
+     "cap": [
+      20,
+      23
+     ],
+     "esame": 2,
+     "tag": [
+      "polinomi",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "app-trap-ker-im",
+     "tipo": "trappola",
+     "titolo": "Ker sta nella partenza, Im nell'arrivo",
+     "testo": "Per f : ℝ<sup>3</sup> → ℝ<sup>2</sup> il nucleo è fatto di vettori con 3 componenti e l'immagine di vettori con 2. L'immagine è generata dalle <b>colonne</b> di A (non dalle righe), e come base si prendono le colonne <b>originali</b> corrispondenti ai pivot, non quelle ridotte. Simulazione 2023/24: il nucleo (−2, 1, −4) si trova scrivendo le immagini in colonna.",
+     "cap": [
+      21
+     ],
+     "esame": 3,
+     "tag": [
+      "nucleo",
+      "immagine",
+      "quiz"
+     ]
+    },
+    {
+     "id": "app-trap-segni",
+     "tipo": "trappola",
+     "titolo": "Ricontrollare il nucleo: A · v = 0",
+     "testo": "Un errore di segno nel passare da y − (4/3)z = 0 a «y = −4z/3» è comune (tutorato 2024/25). Ogni vettore trovato nel nucleo si moltiplica per A: deve dare 0. Con A = ( 1 0 −2 ; 0 3 −4 ) il nucleo è Span((2, 4/3, 1)).",
+     "cap": [
+      21
+     ],
+     "esame": 2,
+     "tag": [
+      "nucleo",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "app-composizione",
+     "tipo": "formula",
+     "titolo": "Composizione e inversa",
+     "testo": "La composizione di lineari è lineare e corrisponde al prodotto delle matrici <b>nell'ordine della composizione</b>. f è invertibile ⟺ la sua matrice (quadrata) lo è, e la matrice dell'inversa è l'inversa.",
+     "formula": "[g ∘ f]<sup>B</sup><sub>D</sub> = [g]<sup>C</sup><sub>D</sub> [f]<sup>B</sup><sub>C</sub>  ·  [f<sup>−1</sup>]<sup>C</sup><sub>B</sub> = ([f]<sup>B</sup><sub>C</sub>)<sup>−1</sup>",
+     "cap": [
+      25
+     ],
+     "esame": 2,
+     "tag": [
+      "composizione"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matrice-associata",
+   "titolo": "Matrice associata e cambi di base",
+   "icona": "[f]",
+   "capitoli": [
+    22,
+    23,
+    24,
+    26,
+    54
+   ],
+   "voci": [
+    {
+     "id": "ma-definizione",
+     "tipo": "definizione",
+     "titolo": "Matrice associata [f]ᴮ_C",
+     "testo": "B = {v<sub>1</sub>, …, v<sub>n</sub>} base di V (partenza, <b>in alto</b>), C base di W (arrivo, <b>in basso</b>). La colonna j è il vettore delle coordinate in C di f(v<sub>j</sub>). È una matrice dim W × dim V (righe = dimensione d'arrivo). Serve a calcolare f in coordinate.",
+     "formula": "[f]<sup>B</sup><sub>C</sub> = ( [f(v<sub>1</sub>)]<sub>C</sub> | … | [f(v<sub>n</sub>)]<sub>C</sub> )  ·  [f(v)]<sub>C</sub> = [f]<sup>B</sup><sub>C</sub> [v]<sub>B</sub>",
+     "esempio": "f(x, y) = (x + y, 3x − y) nelle basi canoniche: f(e<sub>1</sub>) = (1, 3), f(e<sub>2</sub>) = (1, −1), quindi [f] = ( 1 1 ; 3 −1 ).",
+     "cap": [
+      22,
+      23
+     ],
+     "esame": 3,
+     "tag": [
+      "matrice associata"
+     ]
+    },
+    {
+     "id": "ma-trap-colonne",
+     "tipo": "trappola",
+     "titolo": "Le immagini vanno in colonna",
+     "testo": "Errore più frequente: scrivere le coordinate delle immagini <b>in riga</b>, ottenendo la trasposta. Gennaio 2024: T(x, y) = (2x + y, x + 2y), B = {(0, 1), (1, 2)}: T(0, 1) = (1, 2) = 0·v<sub>1</sub> + 1·v<sub>2</sub>, T(1, 2) = (4, 5) = −3v<sub>1</sub> + 4v<sub>2</sub>, quindi [T]<sup>B</sup><sub>B</sub> = ( 0 −3 ; 1 4 ); la trasposta ( 0 1 ; −3 4 ) era tra le opzioni.",
+     "cap": [
+      22
+     ],
+     "esame": 3,
+     "tag": [
+      "matrice associata",
+      "quiz"
+     ]
+    },
+    {
+     "id": "ma-trap-base",
+     "tipo": "trappola",
+     "titolo": "Coordinate nella base d'arrivo, non nella canonica",
+     "testo": "Le colonne di [f]<sup>B</sup><sub>C</sub> sono le coordinate di f(v<sub>j</sub>) <b>in C</b>: scrivere direttamente f(v<sub>j</sub>) (cioè le coordinate canoniche) dà [f]<sup>B</sup><sub>E</sub>, un'altra matrice. Nell'esempio di gennaio 2024 la colonna «(1, 2)» è sbagliata: in B diventa (0, 1).",
+     "cap": [
+      22
+     ],
+     "esame": 3,
+     "tag": [
+      "matrice associata",
+      "quiz"
+     ]
+    },
+    {
+     "id": "ma-esempio-esame",
+     "tipo": "esempio",
+     "titolo": "Matrice in una base data (settembre 2026)",
+     "testo": "B = {(1, 1, 0), (1, 0, 1), (1, 1, 1)}, T(a, b, c) = (2a + c, a + b, −a + b + 3c). T(v<sub>1</sub>) = (2, 2, 0) = 2v<sub>1</sub>; T(v<sub>2</sub>) = (3, 1, 2) = v<sub>1</sub> + 2v<sub>2</sub>; T(v<sub>3</sub>) = (3, 2, 3) = v<sub>2</sub> + 2v<sub>3</sub>. Quindi [T]<sup>B</sup><sub>B</sub> = ( 2 1 0 ; 0 2 1 ; 0 0 2 ).",
+     "cap": [
+      23,
+      54
+     ],
+     "esame": 3,
+     "tag": [
+      "matrice associata",
+      "esame"
+     ]
+    },
+    {
+     "id": "ma-cambio-base",
+     "tipo": "definizione",
+     "titolo": "Matrice del cambio di base [I]ᴮ_B′",
+     "testo": "È la matrice associata all'identità: le colonne sono le coordinate dei vettori della base di partenza B nella base di arrivo B′. Trasforma coordinate: [v]<sub>B′</sub> = [I]<sup>B</sup><sub>B′</sub>[v]<sub>B</sub> («da B a B′»). Se l'arrivo è la canonica E, le colonne sono i vettori di B stessi.",
+     "formula": "[I]<sup>B</sup><sub>B′</sub> = ( [v<sub>1</sub>]<sub>B′</sub> | … | [v<sub>n</sub>]<sub>B′</sub> )  ·  [I]<sup>B</sup><sub>E</sub> = ( v<sub>1</sub> | … | v<sub>n</sub> )  ·  ([I]<sup>B</sup><sub>B′</sub>)<sup>−1</sup> = [I]<sup>B′</sup><sub>B</sub>",
+     "esempio": "B = {(1, 1), (1, 2)}, B′ = {(0, 1), (−1, 3)}: (1, 1) = 4(0, 1) − (−1, 3), (1, 2) = 5(0, 1) − (−1, 3), quindi [I]<sup>B</sup><sub>B′</sub> = ( 4 5 ; −1 −1 ).",
+     "cap": [
+      24
+     ],
+     "esame": 3,
+     "tag": [
+      "cambio di base"
+     ]
+    },
+    {
+     "id": "ma-cambio-canonica",
+     "tipo": "formula",
+     "titolo": "Cambio di base passando dalla canonica",
+     "testo": "Tra due basi qualsiasi si passa per E: prima B → E (vettori di B in colonna), poi E → B′ (inversa della matrice dei vettori di B′).",
+     "formula": "[I]<sup>B</sup><sub>B′</sub> = ([I]<sup>B′</sup><sub>E</sub>)<sup>−1</sup> [I]<sup>B</sup><sub>E</sub>",
+     "esempio": "Con le basi della voce precedente: ( 0 −1 ; 1 3 )<sup>−1</sup>( 1 1 ; 1 2 ) = ( 3 1 ; −1 0 )( 1 1 ; 1 2 ) = ( 4 5 ; −1 −1 ).",
+     "cap": [
+      24
+     ],
+     "esame": 3,
+     "tag": [
+      "cambio di base"
+     ]
+    },
+    {
+     "id": "ma-coordinate",
+     "tipo": "esempio",
+     "titolo": "Coordinate con la matrice di cambio",
+     "testo": "Per avere le coordinate in B′ di un vettore dato in canonica si usa [I]<sup>E</sup><sub>B′</sub> = (matrice dei vettori di B′)<sup>−1</sup>.",
+     "esempio": "B′ = {(1, 1), (1, 2)}: [I]<sup>E</sup><sub>B′</sub> = ( 1 1 ; 1 2 )<sup>−1</sup> = ( 2 −1 ; −1 1 ), e (3, 7) ha coordinate (−1, 4): −(1, 1) + 4(1, 2) = (3, 7).",
+     "cap": [
+      24
+     ],
+     "esame": 2,
+     "tag": [
+      "cambio di base",
+      "coordinate"
+     ]
+    },
+    {
+     "id": "ma-trap-verso",
+     "tipo": "trappola",
+     "titolo": "Il verso del cambio di base",
+     "testo": "Nel Quaderno [I]<sup>B</sup><sub>B′</sub> porta coordinate in B a coordinate in B′ e ha in colonna i vettori di <b>B</b> scritti in <b>B′</b>. Molti testi (e il tutor del foglio 2) chiamano «matrice di passaggio da B a B′» quella con i vettori di B′ scritti in B, cioè l'inversa: prima di usare una formula si controlla <b>quali vettori stanno in colonna</b>. Settembre 2024: B = {(2, 4), (4, 2)}, C = {(2, 0), (0, −2)}, [id]<sup>B</sup><sub>C</sub> = ( 1 2 ; −2 −1 ); la chiave ufficiale indicava la trasposta.",
+     "cap": [
+      24,
+      54
+     ],
+     "esame": 3,
+     "tag": [
+      "cambio di base",
+      "quiz",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "ma-formula-cambio",
+     "tipo": "teorema",
+     "titolo": "Matrice associata in altre basi",
+     "testo": "Con P = [I<sub>V</sub>]<sup>B</sup><sub>B′</sub> e Q = [I<sub>W</sub>]<sup>C</sup><sub>C′</sub>: si torna alle vecchie basi (P<sup>−1</sup>), si applica f, si passa alle nuove (Q). Per un endomorfismo (stessa base in partenza e arrivo) B ↦ B′ dà una matrice <b>simile</b>. In pratica, partendo dalla canonica: [f]<sup>B</sup><sub>B</sub> = M<sup>−1</sup>AM con M = (vettori di B in colonna).",
+     "formula": "[f]<sup>B′</sup><sub>C′</sub> = Q [f]<sup>B</sup><sub>C</sub> P<sup>−1</sup>  ·  [f]<sup>B′</sup><sub>B′</sub> = P [f]<sup>B</sup><sub>B</sub> P<sup>−1</sup>  ·  [L<sub>A</sub>]<sup>B</sup><sub>B</sub> = M<sup>−1</sup>AM",
+     "esempio": "A = ( 1 2 ; 2 1 ), B = {(1, 1), (1, 2)}: M<sup>−1</sup>AM = ( 2 −1 ; −1 1 )( 3 4 ; 3 5 ) = ( 3 6 ; 0 −1 ).",
+     "cap": [
+      26
+     ],
+     "esame": 3,
+     "tag": [
+      "cambio di base",
+      "matrice associata"
+     ]
+    },
+    {
+     "id": "ma-simili",
+     "tipo": "teorema",
+     "titolo": "Matrici simili",
+     "testo": "A e B sono simili se B = PAP<sup>−1</sup> con P invertibile: rappresentano lo stesso endomorfismo in due basi. Simili ⟹ stessi det, traccia, rango, polinomio caratteristico, autovalori con m<sub>a</sub> e m<sub>g</sub>. <b>Non vale il viceversa</b>.",
+     "esempio": "I<sub>2</sub> e ( 1 1 ; 0 1 ) hanno stesso det, traccia e polinomio caratteristico (t − 1)<sup>2</sup>, ma non sono simili: l'unica simile a I è I stessa (PIP<sup>−1</sup> = I).",
+     "cap": [
+      26
+     ],
+     "esame": 2,
+     "tag": [
+      "simili"
+     ]
+    },
+    {
+     "id": "ma-trap-ordine",
+     "tipo": "trappola",
+     "titolo": "Ordine dei prodotti e delle basi",
+     "testo": "Le matrici si leggono da destra a sinistra: in Q[f]P<sup>−1</sup> prima si applica P<sup>−1</sup>. Scambiare P e P<sup>−1</sup> dà una matrice simile ma sbagliata. Anche l'<b>ordine dei vettori</b> nella base conta: scambiandoli si permutano righe e colonne.",
+     "cap": [
+      24,
+      26
+     ],
+     "esame": 2,
+     "tag": [
+      "cambio di base"
+     ]
+    },
+    {
+     "id": "ma-hom",
+     "tipo": "teorema",
+     "titolo": "Hom(V, W) e matrici",
+     "testo": "Fissate le basi, f ↦ [f]<sup>B</sup><sub>C</sub> è un isomorfismo tra Hom(V, W) e M(m, n): dim Hom(V, W) = dim V · dim W. rk [f] = dim Im f in qualsiasi base; f è un isomorfismo ⟺ [f] è quadrata e invertibile.",
+     "cap": [
+      23
+     ],
+     "esame": 1,
+     "tag": [
+      "matrice associata"
+     ]
+    },
+    {
+     "id": "ma-polinomi",
+     "tipo": "esempio",
+     "titolo": "Matrice di un'applicazione sui polinomi",
+     "testo": "Si calcola l'immagine di ogni polinomio della base e se ne scrivono i coefficienti <b>in colonna</b>, nell'ordine 1, x, x<sup>2</sup>.",
+     "esempio": "T : ℝ<sub>2</sub>[x] → ℝ<sub>2</sub>[x], T(p) = p(x + 2) + p(−x): T(1) = 2, T(x) = 2, T(x<sup>2</sup>) = 2x<sup>2</sup> + 4x + 4. Matrice nella base canonica ( 2 2 4 ; 0 0 4 ; 0 0 2 ).",
+     "cap": [
+      23,
+      54
+     ],
+     "esame": 2,
+     "tag": [
+      "polinomi",
+      "matrice associata"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autovalori",
+   "titolo": "Autovalori, autovettori e diagonalizzazione",
+   "icona": "λ",
+   "capitoli": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    55
+   ],
+   "voci": [
+    {
+     "id": "aut-definizione",
+     "tipo": "definizione",
+     "titolo": "Autovalore e autovettore",
+     "testo": "λ ∈ 𝕂 è autovalore di f (o di A) se esiste v <b>≠ 0</b> con f(v) = λv; v è un autovettore. L'<b>autospazio</b> V<sub>λ</sub> = Ker(A − λI) è un sottospazio (contiene anche 0, che però non è autovettore). 0 è autovalore ⟺ Ker A ≠ {0} ⟺ det A = 0.",
+     "formula": "Av = λv, v ≠ 0  ·  V<sub>λ</sub> = Ker(A − λI)",
+     "esempio": "f(x, y) = (x + y, 3x − y): f(1, 1) = (2, 2) = 2(1, 1), quindi (1, 1) è autovettore con autovalore 2 (simulazione 2023/24).",
+     "cap": [
+      31
+     ],
+     "esame": 3,
+     "tag": [
+      "autovalori"
+     ]
+    },
+    {
+     "id": "aut-polinomio",
+     "tipo": "formula",
+     "titolo": "Polinomio caratteristico",
+     "testo": "Gli autovalori sono le radici di p<sub>A</sub>(t) = det(A − tI) (convenzione del corso). Per una 2 × 2 si scrive subito con traccia e determinante. Matrici simili hanno lo stesso p<sub>A</sub>, quindi p<sub>f</sub> non dipende dalla base.",
+     "formula": "p<sub>A</sub>(t) = det(A − tI)  ·  2 × 2: p<sub>A</sub>(t) = t<sup>2</sup> − tr(A)·t + det A",
+     "esempio": "A = ( −2 6 ; −2 5 ): tr = 3, det = −10 + 12 = 2, p = t<sup>2</sup> − 3t + 2 = (t − 1)(t − 2). Autovalori 1 e 2.",
+     "cap": [
+      33
+     ],
+     "esame": 3,
+     "tag": [
+      "autovalori"
+     ]
+    },
+    {
+     "id": "aut-trap-segno",
+     "tipo": "trappola",
+     "titolo": "det(A − tI) e det(tI − A) differiscono per (−1)ⁿ",
+     "testo": "Le radici sono le stesse, ma per n dispari il polinomio cambia segno: nel corso per una 3 × 3 il coefficiente di t<sup>3</sup> è <b>−1</b>. Nelle crocette che danno p<sub>A</sub> già scritto si confronta con la convenzione det(A − tI). Settembre 2024: p = −(t − k)<sup>2</sup>(t − 1).",
+     "cap": [
+      33
+     ],
+     "esame": 2,
+     "tag": [
+      "autovalori",
+      "quiz"
+     ]
+    },
+    {
+     "id": "aut-proprieta",
+     "tipo": "formula",
+     "titolo": "Somma e prodotto degli autovalori",
+     "testo": "Contati con molteplicità (in ℂ): somma = tr A, prodotto = det A. Per una triangolare (o diagonale) gli autovalori sono le entrate della diagonale. Se λ è autovalore di A: λ<sup>k</sup> lo è di A<sup>k</sup>, 1/λ di A<sup>−1</sup>, λ + c di A + cI (stessi autovettori).",
+     "formula": "λ<sub>1</sub> + … + λ<sub>n</sub> = tr A  ·  λ<sub>1</sub> ⋯ λ<sub>n</sub> = det A",
+     "cap": [
+      33
+     ],
+     "esame": 2,
+     "tag": [
+      "autovalori",
+      "quiz"
+     ]
+    },
+    {
+     "id": "aut-molteplicita",
+     "tipo": "definizione",
+     "titolo": "Molteplicità algebrica e geometrica",
+     "testo": "m<sub>a</sub>(λ) = molteplicità di λ come radice di p<sub>A</sub>; m<sub>g</sub>(λ) = dim V<sub>λ</sub> = n − rk(A − λI). Vale sempre <b>1 ≤ m<sub>g</sub>(λ) ≤ m<sub>a</sub>(λ)</b>: se m<sub>a</sub> = 1 allora anche m<sub>g</sub> = 1 e non serve controllarlo.",
+     "formula": "m<sub>g</sub>(λ) = n − rk(A − λI)  ·  1 ≤ m<sub>g</sub> ≤ m<sub>a</sub>",
+     "esempio": "( 3 1 ; 0 3 ): m<sub>a</sub>(3) = 2, A − 3I = ( 0 1 ; 0 0 ) ha rango 1, m<sub>g</sub>(3) = 1 e V<sub>3</sub> = Span((1, 0)). Non diagonalizzabile.",
+     "cap": [
+      35
+     ],
+     "esame": 3,
+     "tag": [
+      "molteplicità"
+     ]
+    },
+    {
+     "id": "aut-trap-mg",
+     "tipo": "trappola",
+     "titolo": "m_g ≤ m_a, e m_g si calcola davvero",
+     "testo": "Una radice doppia di p<sub>A</sub> può avere autospazio di dimensione 1: non si può dedurre m<sub>g</sub> = 2 da m<sub>a</sub> = 2. Al contrario m<sub>g</sub> non supera mai m<sub>a</sub>: se un calcolo dà m<sub>g</sub> &gt; m<sub>a</sub> c'è un errore. Errore di un tutor (2024/25): calcolato m<sub>g</sub> dell'autovalore sbagliato (m<sub>g</sub>(2) al posto di m<sub>g</sub>(1)).",
+     "cap": [
+      35
+     ],
+     "esame": 3,
+     "tag": [
+      "molteplicità",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "aut-diagonalizzabile",
+     "tipo": "teorema",
+     "titolo": "Criterio di diagonalizzabilità",
+     "testo": "f (o A) è diagonalizzabile se esiste una base di autovettori, cioè A = PDP<sup>−1</sup> con D diagonale. Succede ⟺ <b>(a)</b> p<sub>A</sub> ha n radici in 𝕂 contate con molteplicità <b>e</b> <b>(b)</b> m<sub>g</sub>(λ) = m<sub>a</sub>(λ) per ogni autovalore. Equivalente: la somma delle dim V<sub>λ</sub> è n. Gli autospazi sono in somma diretta.",
+     "formula": "diagonalizzabile ⟺ Σ m<sub>a</sub> = n in 𝕂 e m<sub>g</sub>(λ) = m<sub>a</sub>(λ) ∀λ",
+     "cap": [
+      32,
+      35
+     ],
+     "esame": 3,
+     "tag": [
+      "diagonalizzabilità"
+     ]
+    },
+    {
+     "id": "aut-distinti",
+     "tipo": "teorema",
+     "titolo": "n autovalori distinti ⟹ diagonalizzabile",
+     "testo": "Autovettori di autovalori distinti sono indipendenti: se A n × n ha n autovalori distinti in 𝕂 è diagonalizzabile. È una condizione <b>sufficiente, non necessaria</b> (I ha l'unico autovalore 1 ed è diagonale).",
+     "esempio": "( 1 5 7 ; 0 2 9 ; 0 0 3 ) è triangolare con autovalori 1, 2, 3 distinti: diagonalizzabile senza fare altri conti.",
+     "cap": [
+      34
+     ],
+     "esame": 3,
+     "tag": [
+      "diagonalizzabilità",
+      "quiz"
+     ]
+    },
+    {
+     "id": "aut-esempio",
+     "tipo": "esempio",
+     "titolo": "Diagonalizzare una 3 × 3",
+     "testo": "A = ( 3 0 0 ; −4 −1 −8 ; 0 0 3 ): p<sub>A</sub> = −(t − 3)<sup>2</sup>(t + 1). A − 3I = ( 0 0 0 ; −4 −4 −8 ; 0 0 0 ) ha rango 1: m<sub>g</sub>(3) = 2 = m<sub>a</sub>. V<sub>3</sub> = Span((−1, 1, 0), (−2, 0, 1)), V<sub>−1</sub> = Span((0, 1, 0)). P = ( −1 −2 0 ; 1 0 1 ; 0 1 0 ), D = diag(3, 3, −1) e A = PDP<sup>−1</sup>.",
+     "cap": [
+      36
+     ],
+     "esame": 3,
+     "tag": [
+      "diagonalizzabilità"
+     ]
+    },
+    {
+     "id": "aut-trap-ordine",
+     "tipo": "trappola",
+     "titolo": "Colonne di P nello stesso ordine di D",
+     "testo": "La colonna j di P è un autovettore dell'autovalore in posizione j di D. Cambiando l'ordine in una delle due bisogna cambiarlo anche nell'altra: nell'esempio precedente, con le stesse P, D = diag(−1, 3, 3) è sbagliata. Le colonne di P devono essere indipendenti (P invertibile).",
+     "cap": [
+      32,
+      36
+     ],
+     "esame": 2,
+     "tag": [
+      "diagonalizzabilità"
+     ]
+    },
+    {
+     "id": "aut-trap-verifica",
+     "tipo": "trappola",
+     "titolo": "Verificare gli autovettori: Av = λv",
+     "testo": "Ogni autovettore si controlla moltiplicando: un segno sbagliato nel risolvere (A − λI)v = 0 dà un vettore che non è autovettore. Simulazione 2023/24 (AGSIM1-P3): il tutor propone (1, 1, 0) per l'autovalore 3, ma A(1, 1, 0) = (3, −5, 0); gli autovettori giusti sono (−1, 1, 0) e (−2, 0, 1), quelli della voce precedente.",
+     "cap": [
+      31,
+      36
+     ],
+     "esame": 2,
+     "tag": [
+      "autovettori",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "aut-trap-polinomio",
+     "tipo": "trappola",
+     "titolo": "Il polinomio caratteristico non basta",
+     "testo": "Sapere p<sub>A</sub> non decide la diagonalizzabilità se ci sono radici multiple: I<sub>2</sub> e ( 1 1 ; 0 1 ) hanno lo stesso p = (t − 1)<sup>2</sup>, la prima è diagonale, la seconda non è diagonalizzabile. Crocetta tipica: «p<sub>A</sub> = −t(t − 3)<sup>2</sup>»: gli autovalori sono {0, 3} ma la diagonalizzabilità dipende da m<sub>g</sub>(3).",
+     "cap": [
+      33,
+      35
+     ],
+     "esame": 3,
+     "tag": [
+      "diagonalizzabilità",
+      "quiz"
+     ]
+    },
+    {
+     "id": "aut-trap-reali",
+     "tipo": "trappola",
+     "titolo": "Su ℝ servono radici reali",
+     "testo": "La rotazione di π/2, ( 0 −1 ; 1 0 ), ha p = t<sup>2</sup> + 1: nessun autovalore reale, <b>non</b> diagonalizzabile su ℝ, ma diagonalizzabile su ℂ (autovalori ±i distinti). Si dichiara sempre il campo.",
+     "cap": [
+      35
+     ],
+     "esame": 2,
+     "tag": [
+      "diagonalizzabilità"
+     ]
+    },
+    {
+     "id": "aut-parametro",
+     "tipo": "esempio",
+     "titolo": "Diagonalizzabilità con parametro",
+     "testo": "Si fattorizza p<sub>A</sub>, si trovano i valori del parametro per cui due autovalori coincidono o diventano non reali, e solo per quelli si controlla m<sub>g</sub>.",
+     "esempio": "A = ( 3 k + 4 1 ; −1 −3 −1 ; 0 0 2 ): p<sub>A</sub> = (2 − t)(t<sup>2</sup> + k − 5). Per k &gt; 5 radici non reali: no. k = 5: 0 doppio con m<sub>g</sub> = 1: no. k = 1: autovalori 2, 2, −2 ma m<sub>g</sub>(2) = 2: sì. Quindi diagonalizzabile su ℝ ⟺ k &lt; 5.",
+     "cap": [
+      36,
+      55
+     ],
+     "esame": 3,
+     "tag": [
+      "diagonalizzabilità",
+      "parametro"
+     ]
+    },
+    {
+     "id": "aut-esame-set24",
+     "tipo": "esempio",
+     "titolo": "Autovalore doppio che dipende da k (settembre 2024)",
+     "testo": "A = ( 0 1 0 ; −k k + 1 0 ; −k 1 k ): p<sub>A</sub> = −(t − k)<sup>2</sup>(t − 1). Per k ≠ 1 l'autovalore k è doppio ma m<sub>g</sub>(k) = 2: diagonalizzabile. Per k = 1 l'unico autovalore 1 ha m<sub>a</sub> = 3 e m<sub>g</sub> &lt; 3: non diagonalizzabile.",
+     "cap": [
+      36,
+      55
+     ],
+     "esame": 3,
+     "tag": [
+      "parametro",
+      "esame"
+     ]
+    },
+    {
+     "id": "aut-esame-gen25",
+     "tipo": "esempio",
+     "titolo": "Autovalori 2, 1, k (gennaio 2025)",
+     "testo": "A = ( 1 + k −k 0 ; 1 0 0 ; 0 0 2 ): autovalori 2, 1, k. Distinti per k ≠ 1, 2. Per k = 2 m<sub>g</sub>(2) = 2: sì. Per k = 1 m<sub>g</sub>(1) = 1 &lt; 2: no. Diagonalizzabile ⟺ k ≠ 1. Per k = 0: P = ( 0 1 0 ; 0 1 1 ; 1 0 0 ), D = diag(2, 1, 0).",
+     "cap": [
+      36,
+      55
+     ],
+     "esame": 3,
+     "tag": [
+      "parametro",
+      "esame"
+     ]
+    },
+    {
+     "id": "aut-esame-triangolare",
+     "tipo": "esempio",
+     "titolo": "Triangolare con parametro (luglio 2025)",
+     "testo": "A = ( 4 1 0 ; 0 −2k 1 ; 0 0 k<sup>2</sup> ): autovalori 4, −2k, k<sup>2</sup> (diagonale). Coincidono per k = 0 (0 doppio), k = 2 (4 doppio), k = −2 (4 triplo): in tutti e tre i casi m<sub>g</sub> &lt; m<sub>a</sub> (gli 1 sopra la diagonale). Diagonalizzabile ⟺ k ∉ {0, 2, −2}.",
+     "cap": [
+      36,
+      55
+     ],
+     "esame": 2,
+     "tag": [
+      "parametro",
+      "esame"
+     ]
+    },
+    {
+     "id": "aut-potenze",
+     "tipo": "formula",
+     "titolo": "Potenze con la diagonalizzazione",
+     "testo": "Se A = PDP<sup>−1</sup> allora A<sup>k</sup> = PD<sup>k</sup>P<sup>−1</sup>, e D<sup>k</sup> si calcola elevando la diagonale.",
+     "formula": "A<sup>k</sup> = P D<sup>k</sup> P<sup>−1</sup>",
+     "esempio": "A = ( −2 6 ; −2 5 ): V<sub>1</sub> = Span((2, 1)), V<sub>2</sub> = Span((3, 2)), P = ( 2 3 ; 1 2 ), D = diag(1, 2), A<sup>10</sup> = P diag(1, 1024) P<sup>−1</sup>.",
+     "cap": [
+      32
+     ],
+     "esame": 1,
+     "tag": [
+      "potenze"
+     ]
+    },
+    {
+     "id": "aut-spettrale",
+     "tipo": "teorema",
+     "titolo": "Teorema spettrale (simmetriche reali)",
+     "testo": "Nei riassunti (cap. 34): le matrici <b>simmetriche reali</b> sono diagonalizzabili (enunciato senza dimostrazione). Nelle dispense, versione completa: A reale simmetrica ⟺ esiste una base <b>ortonormale</b> di autovettori ⟺ esiste M ortogonale con ᵗMAM = D. Autovettori di autovalori distinti sono ortogonali; basta normalizzarli (Gram-Schmidt solo dentro un autospazio di dimensione ≥ 2). <i>Non nei riassunti (dispense §25-26: teorema 26.1, corollario 26.2).</i>",
+     "formula": "A = ᵗA reale ⟹ ᵗMAM = D,  M ortogonale (M<sup>−1</sup> = ᵗM)",
+     "esempio": "Gennaio 2026: A = ( 1 k<sup>2</sup> 0 ; k k + 1 k ; 0 k 1 ) è simmetrica ⟺ k ∈ {0, 1}. Per k = 1: autovalori 0, 1, 3 e base ortonormale (1, −1, 1)/√3, (−1, 0, 1)/√2, (1, 2, 1)/√6.",
+     "cap": [
+      34
+     ],
+     "esame": 2,
+     "tag": [
+      "teorema spettrale",
+      "simmetriche",
+      "non nei riassunti"
+     ]
+    },
+    {
+     "id": "aut-trap-simmetrica-complessa",
+     "tipo": "trappola",
+     "titolo": "Solo simmetriche reali",
+     "testo": "Il teorema vale per matrici simmetriche <b>reali</b>. ( 1 i ; i −1 ) è simmetrica ma complessa: A<sup>2</sup> = 0, l'unico autovalore è 0 e A ≠ 0, quindi non è diagonalizzabile. Per le complesse il ruolo delle simmetriche lo fanno le <b>hermitiane</b> (ᵗA = Ā), che hanno autovalori reali.",
+     "cap": [
+      34
+     ],
+     "esame": 1,
+     "tag": [
+      "simmetriche",
+      "hermitiane"
+     ]
+    },
+    {
+     "id": "aut-procedura-veloce",
+     "tipo": "tabella",
+     "titolo": "Diagonalizzabile? Decisione rapida",
+     "testo": "<table><tr><th>Situazione</th><th>Conclusione</th></tr><tr><td>radici non reali (su ℝ)</td><td>no</td></tr><tr><td>n autovalori distinti in 𝕂</td><td>sì</td></tr><tr><td>simmetrica reale</td><td>sì (spettrale)</td></tr><tr><td>autovalore con m<sub>a</sub> ≥ 2</td><td>controllare m<sub>g</sub> = n − rk(A − λI)</td></tr><tr><td>triangolare con diagonale costante, non diagonale</td><td>no</td></tr></table>",
+     "cap": [
+      34,
+      35,
+      36
+     ],
+     "esame": 3,
+     "tag": [
+      "diagonalizzabilità"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prodotti-scalari",
+   "titolo": "Prodotti scalari e forme quadratiche",
+   "icona": "⟨,⟩",
+   "capitoli": [
+    37,
+    38,
+    39,
+    40,
+    56
+   ],
+   "voci": [
+    {
+     "id": "ps-definizione",
+     "tipo": "definizione",
+     "titolo": "Prodotto scalare",
+     "testo": "Un prodotto scalare su V reale è g : V × V → ℝ (scritto anche ⟨v, w⟩) <b>bilineare</b> e <b>simmetrico</b>. Nel corso non deve essere per forza definito positivo. È <b>definito positivo</b> se g(v, v) &gt; 0 per ogni v ≠ 0; <b>degenere</b> se esiste v ≠ 0 ortogonale a tutto V. Euclideo: v • w = v<sub>1</sub>w<sub>1</sub> + … + v<sub>n</sub>w<sub>n</sub>.",
+     "esempio": "g((x<sub>1</sub>, x<sub>2</sub>), (y<sub>1</sub>, y<sub>2</sub>)) = x<sub>1</sub>y<sub>1</sub> su ℝ<sup>2</sup> è un prodotto scalare degenere: e<sub>2</sub> è ortogonale a tutto.",
+     "cap": [
+      37
+     ],
+     "esame": 3,
+     "tag": [
+      "prodotto scalare"
+     ]
+    },
+    {
+     "id": "ps-matrice",
+     "tipo": "formula",
+     "titolo": "Prodotto scalare da una matrice simmetrica",
+     "testo": "Ogni S simmetrica n × n dà g<sub>S</sub>(v, w) = ᵗvSw, e ogni prodotto scalare su ℝ<sup>n</sup> è di questo tipo con S<sub>ij</sub> = g(e<sub>i</sub>, e<sub>j</sub>). Lettura al contrario: in Σ a<sub>ij</sub>x<sub>i</sub>y<sub>j</sub> il coefficiente di x<sub>i</sub>y<sub>j</sub> è l'entrata (i, j).",
+     "formula": "g<sub>S</sub>(v, w) = ᵗv S w  ·  S<sub>ij</sub> = g(e<sub>i</sub>, e<sub>j</sub>)",
+     "esempio": "S = ( 1 2 ; 2 3 ): g(e<sub>1</sub>, e<sub>2</sub>) = 2; g((1, −1), (1, −1)) = 1 − 4 + 3 = 0, quindi (1, −1) ≠ 0 ha «norma» 0: g<sub>S</sub> non è definito positivo.",
+     "cap": [
+      38
+     ],
+     "esame": 3,
+     "tag": [
+      "prodotto scalare"
+     ]
+    },
+    {
+     "id": "ps-trap-non-simmetrica",
+     "tipo": "trappola",
+     "titolo": "Matrice non simmetrica: non è un prodotto scalare",
+     "testo": "Con A non simmetrica ᵗvAw è bilineare ma non simmetrica: per A = ( 0 1 ; 0 0 ), ᵗe<sub>1</sub>Ae<sub>2</sub> = 1 ma ᵗe<sub>2</sub>Ae<sub>1</sub> = 0. E una simmetrica non dà per forza un prodotto definito positivo (voce precedente).",
+     "cap": [
+      38
+     ],
+     "esame": 2,
+     "tag": [
+      "prodotto scalare",
+      "quiz"
+     ]
+    },
+    {
+     "id": "ps-cambio-base",
+     "tipo": "formula",
+     "titolo": "Matrice di Gram e cambio di base",
+     "testo": "[g]<sub>B</sub> ha entrate g(v<sub>i</sub>, v<sub>j</sub>) ed è sempre simmetrica. Cambiando base con M = [I]<sup>B′</sup><sub>B</sub> (vettori di B′ scritti in B, in colonna) la matrice diventa ᵗMSM: si dice che S e S′ sono <b>congruenti</b>. Il segno del determinante non cambia (det S′ = (det M)<sup>2</sup> det S).",
+     "formula": "S′ = ᵗM S M  (prodotti scalari)  ·  A′ = M<sup>−1</sup>AM  (endomorfismi)",
+     "esempio": "S = ( 1 2 ; 2 3 ), B′ = {(0, 1), (1, 1)}: M = ( 0 1 ; 1 1 ), ᵗMSM = ( 3 5 ; 5 8 ). Controllo: g((0, 1), (0, 1)) = 3, g((1, 1), (1, 1)) = 8.",
+     "cap": [
+      39
+     ],
+     "esame": 3,
+     "tag": [
+      "Gram",
+      "cambio di base"
+     ]
+    },
+    {
+     "id": "ps-trap-congruenza",
+     "tipo": "trappola",
+     "titolo": "ᵗMSM, non M⁻¹SM",
+     "testo": "Per i prodotti scalari la matrice cambia per <b>congruenza</b> (trasposta), per gli endomorfismi per <b>similitudine</b> (inversa). Coincidono solo se M è ortogonale. Nell'esempio M<sup>−1</sup>SM ≠ ( 3 5 ; 5 8 ). Per controllare si calcola direttamente un'entrata, g(v′<sub>1</sub>, v′<sub>1</sub>).",
+     "cap": [
+      39
+     ],
+     "esame": 3,
+     "tag": [
+      "Gram",
+      "quiz"
+     ]
+    },
+    {
+     "id": "ps-forma-quadratica",
+     "tipo": "formula",
+     "titolo": "Forma quadratica e sua matrice",
+     "testo": "q(x) = g<sub>S</sub>(x, x) = ᵗxSx con S simmetrica, unica. Sulla diagonale i coefficienti dei quadrati; fuori diagonale <b>metà</b> del coefficiente del termine misto (x<sub>i</sub>x<sub>j</sub> compare due volte: S<sub>ij</sub> e S<sub>ji</sub>).",
+     "formula": "q(x) = Σ S<sub>ii</sub>x<sub>i</sub><sup>2</sup> + Σ<sub>i&lt;j</sub> 2S<sub>ij</sub>x<sub>i</sub>x<sub>j</sub>",
+     "esempio": "q = −x<sub>1</sub><sup>2</sup> + 2x<sub>1</sub>x<sub>2</sub> + 4x<sub>1</sub>x<sub>3</sub> − x<sub>3</sub><sup>2</sup>: S = ( −1 1 2 ; 1 0 0 ; 2 0 −1 ).",
+     "cap": [
+      40
+     ],
+     "esame": 3,
+     "tag": [
+      "forme quadratiche"
+     ]
+    },
+    {
+     "id": "ps-trap-meta",
+     "tipo": "trappola",
+     "titolo": "Fuori diagonale va la metà",
+     "testo": "Errore tipico: mettere 2 (o 4) al posto di 1 (o 2) nell'esempio precedente: la matrice con il coefficiente intero rappresenta una forma diversa (il doppio dei termini misti). Controllo: ricalcolare ᵗxSx e confrontare.",
+     "cap": [
+      40
+     ],
+     "esame": 3,
+     "tag": [
+      "forme quadratiche",
+      "quiz"
+     ]
+    },
+    {
+     "id": "ps-degenere",
+     "tipo": "teorema",
+     "titolo": "Degenere ⟺ det S = 0",
+     "testo": "g<sub>S</sub> è degenere ⟺ det S = 0; i vettori ortogonali a tutto sono Ker S (il <b>radicale</b>). Un prodotto definito positivo non è mai degenere. La degenerazione non dipende dalla base (congruenza).",
+     "esempio": "Simulazione 2025/26: S = ( 0 1 0 ; 1 0 −1 ; 0 −1 0 ) ha det 0 ed è degenere: (1, 0, 1) è ortogonale a tutto (S(1, 0, 1) = 0).",
+     "cap": [
+      37,
+      40
+     ],
+     "esame": 2,
+     "tag": [
+      "prodotto scalare",
+      "quiz"
+     ]
+    },
+    {
+     "id": "ps-segnatura",
+     "tipo": "teorema",
+     "titolo": "Invarianti per congruenza e segno degli autovalori",
+     "testo": "Il cap. 40 enuncia senza dimostrazione che il <b>numero di autovalori positivi, negativi e nulli</b> di S non cambia per congruenza (teorema di Sylvester; la parola «segnatura» non compare nei riassunti né nelle dispense). Quindi: tutti &gt; 0 ⟺ g<sub>S</sub> definito positivo; ce n'è uno 0 ⟺ degenere; segni diversi ⟺ indefinito. Per una 2 × 2: det S &lt; 0 ⟹ indefinito; det S &gt; 0 e S<sub>11</sub> &gt; 0 ⟹ definito positivo.",
+     "esempio": "S = ( 2 1 0 ; 1 2 1 ; 0 1 2 ): autovalori 2, 2 ± √2, tutti positivi: definito positivo. S = ( 1 2 ; 2 3 ): det −1, indefinito.",
+     "cap": [
+      40
+     ],
+     "esame": 1,
+     "tag": [
+      "forme quadratiche",
+      "segnatura"
+     ]
+    },
+    {
+     "id": "ps-definito-positivo",
+     "tipo": "trappola",
+     "titolo": "Definito positivo: q(x) &gt; 0 per ogni x ≠ 0",
+     "testo": "Non basta che le entrate siano positive (( 1 2 ; 2 1 ) ha det −3: indefinita) né che la diagonale sia positiva. Non basta nemmeno q(e<sub>i</sub>) &gt; 0 sui vettori della base. Serve q(x) &gt; 0 per <b>ogni</b> x ≠ 0 (simulazione 2023/24): si controllano gli autovalori o si completa il quadrato.",
+     "cap": [
+      37,
+      40
+     ],
+     "esame": 2,
+     "tag": [
+      "forme quadratiche",
+      "quiz"
+     ]
+    },
+    {
+     "id": "ps-hermitiano",
+     "tipo": "definizione",
+     "titolo": "Prodotti e matrici hermitiane (su ℂ)",
+     "testo": "Su ℂ<sup>n</sup> il prodotto hermitiano è lineare nella prima variabile, <b>antilineare</b> nella seconda (⟨v, λw⟩ = λ̄⟨v, w⟩) e ⟨w, v⟩ = conj⟨v, w⟩. Con una matrice: g<sub>H</sub>(x, y) = ᵗx H ȳ con H <b>hermitiana</b>, ᵗH = H̄: diagonale reale, entrate simmetriche coniugate. Le hermitiane hanno autovalori reali. <i>Non nei riassunti (dispense §25).</i>",
+     "formula": "ᵗH = H̄  ·  ⟨v, λw⟩ = λ̄⟨v, w⟩",
+     "esempio": "Febbraio 2025: g = x<sub>1</sub>ȳ<sub>1</sub> + 3i x<sub>1</sub>ȳ<sub>2</sub> − 3i x<sub>2</sub>ȳ<sub>1</sub> + 3x<sub>2</sub>ȳ<sub>2</sub> è hermitiano: H = ( 1 3i ; −3i 3 ). Con 3i sulla diagonale non lo è.",
+     "cap": [
+      38
+     ],
+     "esame": 2,
+     "tag": [
+      "hermitiane",
+      "non nei riassunti"
+     ]
+    },
+    {
+     "id": "ps-trap-hermitiana",
+     "tipo": "trappola",
+     "titolo": "Hermitiana non vuol dire simmetrica",
+     "testo": "In una hermitiana le entrate fuori diagonale sono <b>coniugate</b>, non uguali: ( 1 3i ; 3i 3 ) è simmetrica ma non hermitiana. E la diagonale deve essere reale. Le crocette sulle hermitiane sono uscite in 8 appelli su 15, ma in nessuno delle ultime 4 sessioni.",
+     "cap": [
+      38
+     ],
+     "esame": 2,
+     "tag": [
+      "hermitiane",
+      "quiz"
+     ]
+    },
+    {
+     "id": "ps-confronto",
+     "tipo": "tabella",
+     "titolo": "Endomorfismi e prodotti scalari a confronto",
+     "testo": "<table><tr><th></th><th>Endomorfismo T</th><th>Prodotto scalare g</th></tr><tr><td>matrice</td><td>colonne = [T(v<sub>j</sub>)]<sub>B</sub></td><td>S<sub>ij</sub> = g(v<sub>i</sub>, v<sub>j</sub>)</td></tr><tr><td>uso</td><td>[T(v)] = A[v]</td><td>g(v, w) = ᵗ[v] S [w]</td></tr><tr><td>cambio di base</td><td>M<sup>−1</sup>AM (simili)</td><td>ᵗMSM (congruenti)</td></tr><tr><td>invarianti</td><td>det, tr, autovalori</td><td>segno di det, n° autovalori &gt; 0, &lt; 0, = 0</td></tr></table>",
+     "cap": [
+      39
+     ],
+     "esame": 2,
+     "tag": [
+      "Gram",
+      "cambio di base"
+     ]
+    },
+    {
+     "id": "ps-esame",
+     "tipo": "esempio",
+     "titolo": "Norme, angolo e ortogonale con g_S (luglio 2026)",
+     "testo": "S = ( 2 1 0 ; 1 2 0 ; 0 0 1 ), u = (1, 0, 1), v = (1, 1, 0). g(u, u) = 3, g(v, v) = 6, g(u, v) = 3: ‖u‖ = √3, ‖v‖ = √6, cos ϑ = 3/√18 = √2/2, ϑ = π/4. Il complemento ortogonale di Span(u, v) è Span((1, −1, −1)). Attenzione: tutto con g<sub>S</sub>, non con il prodotto euclideo (con quello u • v = 1).",
+     "cap": [
+      41,
+      42,
+      43
+     ],
+     "esame": 3,
+     "tag": [
+      "esame",
+      "norma"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ortogonalita",
+   "titolo": "Norma, angoli, ortogonalità, Gram-Schmidt e proiezioni",
+   "icona": "⊥",
+   "capitoli": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    56
+   ],
+   "voci": [
+    {
+     "id": "ort-norma",
+     "tipo": "formula",
+     "titolo": "Norma e distanza",
+     "testo": "Con g definito positivo: ‖v‖ = √g(v, v), d(v, w) = ‖v − w‖. ‖λv‖ = |λ|·‖v‖. Versore: v/‖v‖ (norma 1). Con g<sub>S</sub> la norma è √(ᵗvSv): se ᵗvSv = 9 allora ‖v‖ = 3 (non 9).",
+     "formula": "‖v‖ = √g(v, v)  ·  d(v, w) = ‖v − w‖",
+     "esempio": "‖(1, 2, 2)‖ = √9 = 3; versore (1/3, 2/3, 2/3).",
+     "cap": [
+      41
+     ],
+     "esame": 3,
+     "tag": [
+      "norma"
+     ]
+    },
+    {
+     "id": "ort-cauchy-schwarz",
+     "tipo": "teorema",
+     "titolo": "Cauchy-Schwarz, triangolare, Pitagora",
+     "testo": "|g(v, w)| ≤ ‖v‖·‖w‖ (uguale solo se dipendenti); ‖v + w‖ ≤ ‖v‖ + ‖w‖. Se v ⊥ w: ‖v + w‖<sup>2</sup> = ‖v‖<sup>2</sup> + ‖w‖<sup>2</sup>. Valgono per g definito positivo.",
+     "formula": "|g(v, w)| ≤ ‖v‖ ‖w‖  ·  ‖v + w‖ ≤ ‖v‖ + ‖w‖",
+     "cap": [
+      41,
+      42
+     ],
+     "esame": 1,
+     "tag": [
+      "norma"
+     ]
+    },
+    {
+     "id": "ort-angolo",
+     "tipo": "formula",
+     "titolo": "Angolo tra due vettori",
+     "testo": "Per v, w ≠ 0 l'angolo ϑ ∈ [0, π] è dato dal coseno. Ortogonali ⟺ g(v, w) = 0 (ϑ = π/2). Coseno negativo ⟺ angolo ottuso.",
+     "formula": "cos ϑ = g(v, w) / (‖v‖ ‖w‖),  ϑ ∈ [0, π]",
+     "esempio": "Triangolo di vertici e<sub>1</sub>, e<sub>2</sub>, e<sub>3</sub>: in e<sub>1</sub> i lati sono e<sub>2</sub> − e<sub>1</sub> = (−1, 1, 0) e e<sub>3</sub> − e<sub>1</sub> = (−1, 0, 1), cos = 1/2, angolo π/3.",
+     "cap": [
+      42
+     ],
+     "esame": 3,
+     "tag": [
+      "angoli"
+     ]
+    },
+    {
+     "id": "ort-trap-angolo-interno",
+     "tipo": "trappola",
+     "titolo": "Angolo interno di un triangolo: lati uscenti dallo stesso vertice",
+     "testo": "Per l'angolo in A si usano B − A e C − A (entrambi uscenti da A). Prendendo due lati «testa-coda», come B − A e C − B, si trova il supplementare: nel triangolo e<sub>1</sub>, e<sub>2</sub>, e<sub>3</sub> esce 2π/3 = 120° invece di 60° (errore di un tutor 2024/25; il triangolo è equilatero).",
+     "cap": [
+      42
+     ],
+     "esame": 2,
+     "tag": [
+      "angoli",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "ort-complemento",
+     "tipo": "definizione",
+     "titolo": "Complemento ortogonale",
+     "testo": "U<sup>⊥</sup> = {v | g(v, u) = 0 per ogni u ∈ U}: basta imporre l'ortogonalità ai <b>generatori</b> di U (un sistema omogeneo). Con g definito positivo: V = U ⊕ U<sup>⊥</sup>, dim U<sup>⊥</sup> = n − dim U, (U<sup>⊥</sup>)<sup>⊥</sup> = U.",
+     "formula": "dim U<sup>⊥</sup> = dim V − dim U",
+     "esempio": "U = Span((1, 1, −1)) in ℝ<sup>3</sup>: U<sup>⊥</sup> = {x + y − z = 0}, di dimensione 2; (2, 0, 2) ci sta (2 + 0 − 2 = 0).",
+     "cap": [
+      43
+     ],
+     "esame": 3,
+     "tag": [
+      "complemento ortogonale"
+     ]
+    },
+    {
+     "id": "ort-proiezione-vettore",
+     "tipo": "formula",
+     "titolo": "Proiezione su un vettore",
+     "testo": "La componente di v lungo u ≠ 0. Al denominatore c'è ‖u‖<sup>2</sup> = g(u, u), non ‖u‖. v − pr<sub>u</sub>(v) è ortogonale a u.",
+     "formula": "pr<sub>u</sub>(v) = ( g(v, u) / g(u, u) ) · u",
+     "esempio": "pr<sub>(1, 1, 1)</sub>(1, 2, 3) = (6/3)(1, 1, 1) = (2, 2, 2); resto (−1, 0, 1) ⊥ (1, 1, 1).",
+     "cap": [
+      43
+     ],
+     "esame": 3,
+     "tag": [
+      "proiezione"
+     ]
+    },
+    {
+     "id": "ort-trap-norma-quadrato",
+     "tipo": "trappola",
+     "titolo": "Si divide per ‖u‖², non per ‖u‖",
+     "testo": "Nella proiezione il denominatore è g(u, u) = ‖u‖<sup>2</sup>. Errore di un tutor (2024/25): «distanza 1» invece di √2/2, per una proiezione senza dividere per la norma al quadrato. Controllo: v − pr(v) deve essere ortogonale a u.",
+     "cap": [
+      43
+     ],
+     "esame": 3,
+     "tag": [
+      "proiezione",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "ort-gram-schmidt",
+     "tipo": "metodo",
+     "titolo": "Gram-Schmidt",
+     "testo": "Da una base v<sub>1</sub>, …, v<sub>k</sub> si costruisce una base ortogonale dello stesso Span sottraendo a ogni vettore le proiezioni sui precedenti <b>già ortogonalizzati</b>; poi, se serve, si normalizza. Moltiplicare un w<sub>i</sub> per una costante (per togliere le frazioni) non cambia nulla.",
+     "formula": "w<sub>1</sub> = v<sub>1</sub>,  w<sub>k</sub> = v<sub>k</sub> − Σ<sub>i&lt;k</sub> ( g(v<sub>k</sub>, w<sub>i</sub>) / g(w<sub>i</sub>, w<sub>i</sub>) ) w<sub>i</sub>",
+     "esempio": "(1, 1, 0), (0, 1, 1), (1, 0, 1) ⟶ w<sub>1</sub> = (1, 1, 0), w<sub>2</sub> = (0, 1, 1) − ½(1, 1, 0) = (−1/2, 1/2, 1), w<sub>3</sub> = (1, 0, 1) − ½w<sub>1</sub> − ⅓w<sub>2</sub> = (2/3, −2/3, 2/3).",
+     "cap": [
+      44
+     ],
+     "esame": 3,
+     "tag": [
+      "Gram-Schmidt"
+     ]
+    },
+    {
+     "id": "ort-trap-gs-prodotto",
+     "tipo": "trappola",
+     "titolo": "Gram-Schmidt con il prodotto giusto",
+     "testo": "Se il testo dà g<sub>S</sub>, tutte le proiezioni si fanno con g<sub>S</sub>: la base canonica non è ortogonale. Con S = ( 2 1 0 ; 1 2 1 ; 0 1 2 ), da e<sub>1</sub>, e<sub>2</sub>, e<sub>3</sub> si ottiene (1, 0, 0), (−1/2, 1, 0), (1/3, −2/3, 1). Errori dei tutor: usare un vettore originale v<sub>i</sub> al posto del w<sub>i</sub> già ortogonalizzato (simulazione 2025/26).",
+     "cap": [
+      44,
+      56
+     ],
+     "esame": 2,
+     "tag": [
+      "Gram-Schmidt",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "ort-proiezione-sottospazio",
+     "tipo": "formula",
+     "titolo": "Proiezione ortogonale su un sottospazio",
+     "testo": "Con una base <b>ortogonale</b> w<sub>1</sub>, …, w<sub>k</sub> di U si sommano le proiezioni sui singoli vettori. Con una base non ortogonale prima Gram-Schmidt, oppure si risolve il sistema «v − p ⊥ generatori di U». pr<sub>U</sub>(v) è il punto di U più vicino a v e d(v, U) = ‖v − pr<sub>U</sub>(v)‖.",
+     "formula": "pr<sub>U</sub>(v) = Σ ( g(v, w<sub>i</sub>) / g(w<sub>i</sub>, w<sub>i</sub>) ) w<sub>i</sub>  ·  d(v, U) = ‖v − pr<sub>U</sub>(v)‖",
+     "esempio": "v = (1, 1, 1), U = Span((1, 1, 0), (0, 1, 1)): base ortogonale (1, 1, 0), (−1/2, 1/2, 1); pr<sub>U</sub>(v) = (2/3, 4/3, 2/3), d(v, U) = 1/√3.",
+     "cap": [
+      43,
+      44
+     ],
+     "esame": 3,
+     "tag": [
+      "proiezione"
+     ]
+    },
+    {
+     "id": "ort-trap-base-non-ortogonale",
+     "tipo": "trappola",
+     "titolo": "La somma delle proiezioni vale solo con base ortogonale",
+     "testo": "Con U = Span((1, 1, 0), (0, 1, 1)), sommando le proiezioni sui due generatori (non ortogonali) si ottiene (1, 2, 1), che non è pr<sub>U</sub>(1, 1, 1) = (2/3, 4/3, 2/3): infatti (1, 1, 1) − (1, 2, 1) = (0, −1, 0) non è ortogonale a U.",
+     "cap": [
+      43,
+      44
+     ],
+     "esame": 3,
+     "tag": [
+      "proiezione",
+      "quiz"
+     ]
+    },
+    {
+     "id": "ort-ortonormale",
+     "tipo": "definizione",
+     "titolo": "Basi ortonormali",
+     "testo": "Una base è ortogonale se i vettori sono a due a due ortogonali, ortonormale se in più hanno norma 1. Vettori non nulli a due a due ortogonali sono indipendenti. In una base ortonormale le coordinate sono i prodotti scalari: v = Σ g(v, u<sub>i</sub>)u<sub>i</sub>.",
+     "formula": "[v]<sub>B</sub> = ( g(v, u<sub>1</sub>), …, g(v, u<sub>n</sub>) )  (B ortonormale)",
+     "cap": [
+      44
+     ],
+     "esame": 2,
+     "tag": [
+      "Gram-Schmidt"
+     ]
+    },
+    {
+     "id": "ort-minimi-quadrati",
+     "tipo": "metodo",
+     "titolo": "Minimi quadrati",
+     "testo": "Se Ax = b non ha soluzioni si cerca x<sub>0</sub> che rende minimo ‖Ax − b‖: Ax<sub>0</sub> = pr<sub>Im A</sub>(b). Si risolvono le <b>equazioni normali</b> (sempre compatibili). Se le colonne di A sono indipendenti la soluzione è unica, x<sub>0</sub> = (ᵗAA)<sup>−1</sup>ᵗAb. Controllo: ᵗA(b − Ax<sub>0</sub>) = 0. Mai uscito negli appelli 2024-2026.",
+     "formula": "ᵗA A x<sub>0</sub> = ᵗA b",
+     "esempio": "Retta y = a + ct per (0, 1), (1, 2), (2, 2): A = ( 1 0 ; 1 1 ; 1 2 ), b = (1, 2, 2), ᵗAA = ( 3 3 ; 3 5 ), ᵗAb = (5, 6): y = 7/6 + t/2.",
+     "cap": [
+      45
+     ],
+     "esame": 0,
+     "tag": [
+      "minimi quadrati"
+     ]
+    },
+    {
+     "id": "ort-trap-prodotto-giusto",
+     "tipo": "trappola",
+     "titolo": "Ortogonale rispetto a quale prodotto?",
+     "testo": "Con g<sub>S</sub> l'ortogonalità cambia: con S = ( 2 1 0 ; 1 2 0 ; 0 0 1 ), (1, 0, 0) e (1, −2, 0) sono ortogonali per g<sub>S</sub> (2 − 2 = 0) ma non per il prodotto euclideo. Complementi ortogonali, proiezioni, norme e angoli si calcolano sempre con il prodotto dato dal testo.",
+     "cap": [
+      42,
+      43
+     ],
+     "esame": 3,
+     "tag": [
+      "prodotto scalare",
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "isometrie",
+   "titolo": "Rotazioni, riflessioni, isometrie e matrici ortogonali",
+   "icona": "↻",
+   "capitoli": [
+    46,
+    47
+   ],
+   "voci": [
+    {
+     "id": "iso-rotazioni",
+     "tipo": "formula",
+     "titolo": "Rotazioni e riflessioni del piano",
+     "testo": "Rot<sub>ϑ</sub> ruota di ϑ in senso antiorario (det 1). Rif<sub>ϑ</sub> è la riflessione rispetto alla retta che forma un angolo <b>ϑ/2</b> con l'asse x (det −1, Rif<sup>2</sup> = I).",
+     "formula": "Rot<sub>ϑ</sub> = ( cos ϑ −sen ϑ ; sen ϑ cos ϑ )  ·  Rif<sub>ϑ</sub> = ( cos ϑ sen ϑ ; sen ϑ −cos ϑ )",
+     "esempio": "Rot<sub>π/2</sub> = ( 0 −1 ; 1 0 ); Rif<sub>π/2</sub> = ( 0 1 ; 1 0 ) scambia le coordinate: riflessione rispetto a y = x (angolo π/4).",
+     "cap": [
+      46
+     ],
+     "esame": 2,
+     "tag": [
+      "rotazioni"
+     ]
+    },
+    {
+     "id": "iso-composizione",
+     "tipo": "formula",
+     "titolo": "Comporre rotazioni e riflessioni",
+     "testo": "Rot<sub>α</sub>Rot<sub>β</sub> = Rot<sub>α+β</sub>; Rot<sub>ϑ</sub><sup>−1</sup> = Rot<sub>−ϑ</sub> = ᵗRot<sub>ϑ</sub>; il prodotto di due riflessioni è una rotazione, rotazione per riflessione è una riflessione. Gli autovalori di Rif sono 1 (la retta) e −1 (la perpendicolare).",
+     "cap": [
+      46
+     ],
+     "esame": 1,
+     "tag": [
+      "rotazioni"
+     ]
+    },
+    {
+     "id": "iso-trap-angolo-meta",
+     "tipo": "trappola",
+     "titolo": "Rif_ϑ riflette rispetto alla retta di angolo ϑ/2",
+     "testo": "Rif<sub>ϑ</sub> non è la riflessione rispetto alla retta di angolo ϑ: ( 0 1 ; 1 0 ) = Rif<sub>π/2</sub> riflette rispetto a y = x, cioè l'angolo π/4. E Rot<sub>ϑ</sub> non ha autovalori reali se ϑ non è multiplo di π.",
+     "cap": [
+      46
+     ],
+     "esame": 1,
+     "tag": [
+      "rotazioni"
+     ]
+    },
+    {
+     "id": "iso-ortogonale",
+     "tipo": "definizione",
+     "titolo": "Matrici ortogonali",
+     "testo": "A ∈ M(n, ℝ) è ortogonale se ᵗAA = I, cioè A<sup>−1</sup> = ᵗA ⟺ le colonne (e le righe) sono una base ortonormale. det A = ±1. Formano il gruppo O(n): il prodotto di ortogonali è ortogonale. In dimensione 2 sono esattamente le Rot e le Rif.",
+     "formula": "ᵗAA = I  ·  det A = ±1",
+     "esempio": "( 3/5 −4/5 ; 4/5 3/5 ): colonne di norma 1 e ortogonali (−12/25 + 12/25 = 0): è Rot<sub>ϑ</sub> con cos ϑ = 3/5.",
+     "cap": [
+      47
+     ],
+     "esame": 2,
+     "tag": [
+      "ortogonali"
+     ]
+    },
+    {
+     "id": "iso-isometria",
+     "tipo": "definizione",
+     "titolo": "Isometrie",
+     "testo": "f : V → W lineare è un'isometria se conserva il prodotto scalare: g′(f(v), f(w)) = g(v, w); conserva norme, distanze e angoli ed è iniettiva. In matrici (basi qualsiasi, Gram S e S′): ᵗAS′A = S. Con prodotti euclidei e basi ortonormali: A ortogonale. In ℝ<sup>3</sup> le isometrie con det 1 sono rotazioni attorno a un asse, quelle con det −1 antirotazioni.",
+     "formula": "ᵗA S′ A = S",
+     "cap": [
+      47
+     ],
+     "esame": 1,
+     "tag": [
+      "isometrie"
+     ]
+    },
+    {
+     "id": "iso-trap-sottospazio",
+     "tipo": "trappola",
+     "titolo": "O(n) è un gruppo, non un sottospazio",
+     "testo": "Le matrici ortogonali non formano un sottospazio di M(n): la matrice nulla non è ortogonale e I + I = 2I non lo è (ᵗ(2I)(2I) = 4I). Appello di luglio 2024. Nemmeno le matrici con det 1 sono un sottospazio.",
+     "cap": [
+      47
+     ],
+     "esame": 1,
+     "tag": [
+      "ortogonali",
+      "quiz"
+     ]
+    },
+    {
+     "id": "iso-trap-normalizzare",
+     "tipo": "trappola",
+     "titolo": "Colonne ortogonali non bastano: servono di norma 1",
+     "testo": "( 1 1 ; 1 −1 ) ha colonne ortogonali ma ᵗAA = 2I: non è ortogonale. Lo diventa dividendo per √2. Nel teorema spettrale la M deve avere colonne <b>ortonormali</b>: si normalizzano gli autovettori.",
+     "cap": [
+      47
+     ],
+     "esame": 2,
+     "tag": [
+      "ortogonali"
+     ]
+    },
+    {
+     "id": "iso-autovalori",
+     "tipo": "teorema",
+     "titolo": "Autovalori di un'isometria",
+     "testo": "Se λ è autovalore reale di una matrice ortogonale, |λ| = 1 (‖Av‖ = ‖v‖), quindi λ = ±1. Una rotazione di ℝ<sup>3</sup> diversa dall'identità ha l'autovalore 1 con autospazio di dimensione 1: l'asse.",
+     "cap": [
+      47
+     ],
+     "esame": 0,
+     "tag": [
+      "isometrie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prodotto-vettoriale",
+   "titolo": "Prodotto vettoriale",
+   "icona": "×",
+   "capitoli": [
+    48,
+    49,
+    57
+   ],
+   "voci": [
+    {
+     "id": "pv-formula",
+     "tipo": "formula",
+     "titolo": "Prodotto vettoriale in ℝ³",
+     "testo": "Si ricorda come determinante «formale» con e<sub>1</sub>, e<sub>2</sub>, e<sub>3</sub> nella prima riga. Il risultato è <b>perpendicolare</b> a v e a w. Controllo veloce: prodotto scalare con v e con w uguale a 0.",
+     "formula": "v × w = (v<sub>2</sub>w<sub>3</sub> − v<sub>3</sub>w<sub>2</sub>, v<sub>3</sub>w<sub>1</sub> − v<sub>1</sub>w<sub>3</sub>, v<sub>1</sub>w<sub>2</sub> − v<sub>2</sub>w<sub>1</sub>)",
+     "esempio": "(1, 1, 0) × (2, 0, 1) = (1·1 − 0·0, 0·2 − 1·1, 1·0 − 1·2) = (1, −1, −2).",
+     "cap": [
+      48
+     ],
+     "esame": 3,
+     "tag": [
+      "prodotto vettoriale"
+     ]
+    },
+    {
+     "id": "pv-proprieta",
+     "tipo": "teorema",
+     "titolo": "Proprietà",
+     "testo": "Bilineare; <b>antisimmetrico</b>: w × v = −(v × w), quindi v × v = 0; <b>non è associativo</b>. v × w = 0 ⟺ v, w dipendenti (paralleli). e<sub>1</sub> × e<sub>2</sub> = e<sub>3</sub>, e<sub>2</sub> × e<sub>3</sub> = e<sub>1</sub>, e<sub>3</sub> × e<sub>1</sub> = e<sub>2</sub> (regola della mano destra).",
+     "esempio": "(e<sub>1</sub> × e<sub>1</sub>) × e<sub>2</sub> = 0, ma e<sub>1</sub> × (e<sub>1</sub> × e<sub>2</sub>) = e<sub>1</sub> × e<sub>3</sub> = −e<sub>2</sub>.",
+     "cap": [
+      48,
+      49
+     ],
+     "esame": 2,
+     "tag": [
+      "prodotto vettoriale"
+     ]
+    },
+    {
+     "id": "pv-trap-ordine",
+     "tipo": "trappola",
+     "titolo": "v × w ≠ w × v; esiste solo in ℝ³",
+     "testo": "Scambiando i fattori cambia il segno (conta per l'orientazione, non per la retta normale). Non è associativo. Il prodotto vettoriale è definito solo in ℝ<sup>3</sup>; non va confuso con il prodotto scalare (che dà un numero).",
+     "cap": [
+      48,
+      49
+     ],
+     "esame": 2,
+     "tag": [
+      "prodotto vettoriale",
+      "quiz"
+     ]
+    },
+    {
+     "id": "pv-trap-componente",
+     "tipo": "trappola",
+     "titolo": "La seconda componente ha il segno meno",
+     "testo": "Nel determinante formale la componente lungo e<sub>2</sub> prende il segno −: è v<sub>3</sub>w<sub>1</sub> − v<sub>1</sub>w<sub>3</sub>. Per (1, 1, 0) × (2, 0, 1) vale 0·2 − 1·1 = −1, non +1. Controllo sempre: il risultato deve essere ortogonale a entrambi i fattori.",
+     "cap": [
+      48
+     ],
+     "esame": 2,
+     "tag": [
+      "prodotto vettoriale"
+     ]
+    },
+    {
+     "id": "pv-area",
+     "tipo": "formula",
+     "titolo": "Norma, area e identità di Lagrange",
+     "testo": "‖v × w‖ = ‖v‖‖w‖ sen ϑ = area del parallelogramma di lati v e w; il triangolo ha area metà. Identità di Lagrange per i conti senza seno.",
+     "formula": "‖v × w‖<sup>2</sup> = ‖v‖<sup>2</sup>‖w‖<sup>2</sup> − ⟨v, w⟩<sup>2</sup>  ·  area triangolo = ½‖v × w‖",
+     "esempio": "v = (1, 1, −1), w = (1, −1, −1): v × w = (−2, 0, −2), area 2√2; Lagrange: 3 · 3 − 1<sup>2</sup> = 8 = (2√2)<sup>2</sup>.",
+     "cap": [
+      49
+     ],
+     "esame": 1,
+     "tag": [
+      "prodotto vettoriale",
+      "area"
+     ]
+    },
+    {
+     "id": "pv-area-triangolo",
+     "tipo": "esempio",
+     "titolo": "Area di un triangolo nello spazio",
+     "testo": "Con vertici A, B, C: area = ½‖(B − A) × (C − A)‖. Il vettore trovato è anche normale al piano del triangolo.",
+     "esempio": "A = (1, 0, 0), B = (0, 2, 0), C = (0, 0, 3): (−1, 2, 0) × (−1, 0, 3) = (6, 3, 2), norma 7: area 7/2, piano 6x + 3y + 2z = 6.",
+     "cap": [
+      49,
+      57
+     ],
+     "esame": 1,
+     "tag": [
+      "area"
+     ]
+    },
+    {
+     "id": "pv-trap-area",
+     "tipo": "trappola",
+     "titolo": "Area: norma del prodotto vettoriale, non prodotto delle norme",
+     "testo": "‖v‖·‖w‖ è l'area solo se v ⊥ w. Nel triangolo serve il ½. Un tutor (2024/25) ottiene √(12 − 2√3) per un'area che vale 2√2: si ricontrolla con Lagrange.",
+     "cap": [
+      49
+     ],
+     "esame": 1,
+     "tag": [
+      "area",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "pv-misto",
+     "tipo": "formula",
+     "titolo": "Prodotto misto e volume",
+     "testo": "⟨u × v, w⟩ = det(u | v | w): in valore assoluto è il volume del parallelepipedo. È 0 ⟺ u, v, w sono complanari (dipendenti). Serve per le rette sghembe (numeratore della distanza).",
+     "formula": "⟨u × v, w⟩ = det(u | v | w)",
+     "cap": [
+      49,
+      53
+     ],
+     "esame": 1,
+     "tag": [
+      "prodotto vettoriale"
+     ]
+    },
+    {
+     "id": "pv-usi",
+     "tipo": "tabella",
+     "titolo": "A cosa serve in geometria",
+     "testo": "<table><tr><th>Problema</th><th>Uso di ×</th></tr><tr><td>normale al piano per P con giacitura Span(v, w)</td><td>n = v × w</td></tr><tr><td>direzione della retta π<sub>1</sub> ∩ π<sub>2</sub></td><td>n<sub>1</sub> × n<sub>2</sub></td></tr><tr><td>distanza punto-retta</td><td>‖v × (P − P<sub>0</sub>)‖ / ‖v‖</td></tr><tr><td>distanza tra rette sghembe</td><td>|⟨P<sub>2</sub> − P<sub>1</sub>, v<sub>1</sub> × v<sub>2</sub>⟩| / ‖v<sub>1</sub> × v<sub>2</sub>‖</td></tr><tr><td>rette parallele?</td><td>v<sub>1</sub> × v<sub>2</sub> = 0</td></tr></table>",
+     "cap": [
+      48,
+      53,
+      57
+     ],
+     "esame": 3,
+     "tag": [
+      "prodotto vettoriale",
+      "geometria"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geometria",
+   "titolo": "Geometria affine: rette e piani",
+   "icona": "△",
+   "capitoli": [
+    50,
+    51,
+    52,
+    53,
+    57
+   ],
+   "voci": [
+    {
+     "id": "geo-retta-parametrica",
+     "tipo": "formula",
+     "titolo": "Retta: forma parametrica e cartesiana",
+     "testo": "Parametrica: r = P<sub>0</sub> + Span(v), cioè P<sub>0</sub> + tv (punto e vettore direzione). Cartesiana in ℝ<sup>3</sup>: <b>due</b> equazioni (intersezione di due piani non paralleli). Da cartesiana a parametrica si risolve il sistema (1 parametro); da parametrica a cartesiana si elimina t.",
+     "formula": "r : (x, y, z) = P<sub>0</sub> + t v  ·  r : { a<sub>1</sub>x + b<sub>1</sub>y + c<sub>1</sub>z = d<sub>1</sub> ; a<sub>2</sub>x + b<sub>2</sub>y + c<sub>2</sub>z = d<sub>2</sub> }",
+     "esempio": "Retta per A = (1, 0, 2) e B = (3, 1, 1): direzione B − A = (2, 1, −1), r = (1 + 2t, t, 2 − t); eliminando t = y: x − 2y = 1, y + z = 2.",
+     "cap": [
+      50
+     ],
+     "esame": 3,
+     "tag": [
+      "rette"
+     ]
+    },
+    {
+     "id": "geo-piano",
+     "tipo": "formula",
+     "titolo": "Piano: cartesiana, parametrica, normale",
+     "testo": "ax + by + cz = d ha vettore <b>normale</b> n = (a, b, c) (perpendicolare al piano). Parametrica: P<sub>0</sub> + Span(v, w) con v, w indipendenti (giacitura). Da parametrica a cartesiana: n = v × w e d = ⟨n, P<sub>0</sub>⟩. Piano per tre punti non allineati A, B, C: giacitura Span(B − A, C − A).",
+     "formula": "π : ⟨n, X − P<sub>0</sub>⟩ = 0  ·  n = v × w",
+     "esempio": "(1, 2, −3) + Span((1, 0, 1), (2, −1, 0)): n = (1, 0, 1) × (2, −1, 0) = (1, 2, −1), d = 1 + 4 + 3 = 8: x + 2y − z = 8.",
+     "cap": [
+      50,
+      57
+     ],
+     "esame": 3,
+     "tag": [
+      "piani"
+     ]
+    },
+    {
+     "id": "geo-giacitura",
+     "tipo": "definizione",
+     "titolo": "Spazi affini e giacitura",
+     "testo": "Un sottospazio affine è P + W: la giacitura W è un sottospazio vettoriale (le direzioni). Retta: dim W = 1; piano: dim W = 2. La giacitura di {Ax = b} è {Ax = 0}: si toglie il termine noto. Due spazi affini sono <b>paralleli</b> se una giacitura contiene l'altra.",
+     "esempio": "π : x + 2y − z = 8 ha giacitura {x + 2y − z = 0}; π′ : x + 2y − z = 0 è parallelo a π (stessa giacitura) e passa per l'origine.",
+     "cap": [
+      50
+     ],
+     "esame": 2,
+     "tag": [
+      "affine"
+     ]
+    },
+    {
+     "id": "geo-trap-piano-r3",
+     "tipo": "trappola",
+     "titolo": "In ℝ³ una sola equazione è un piano, non una retta",
+     "testo": "ax + by + cz = d in ℝ<sup>3</sup> è un piano; una retta richiede due equazioni (o la forma parametrica). In ℝ<sup>2</sup> invece ax + by = c è una retta. E ax + by = c letta in ℝ<sup>3</sup> è un piano parallelo all'asse z.",
+     "cap": [
+      50
+     ],
+     "esame": 2,
+     "tag": [
+      "rette",
+      "piani"
+     ]
+    },
+    {
+     "id": "geo-posizione-rette",
+     "tipo": "metodo",
+     "titolo": "Posizione reciproca di due rette",
+     "testo": "r = P<sub>1</sub> + tv<sub>1</sub>, s = P<sub>2</sub> + uv<sub>2</sub>.<ol><li>v<sub>1</sub>, v<sub>2</sub> proporzionali (v<sub>1</sub> × v<sub>2</sub> = 0): <b>parallele</b>, <b>coincidenti</b> se in più P<sub>2</sub> ∈ r.</li><li>Altrimenti det(v<sub>1</sub> | v<sub>2</sub> | P<sub>2</sub> − P<sub>1</sub>) = 0: <b>incidenti</b> (complanari); ≠ 0: <b>sghembe</b>.</li></ol>In alternativa si risolve P<sub>1</sub> + tv<sub>1</sub> = P<sub>2</sub> + uv<sub>2</sub>: una soluzione = incidenti, nessuna con direzioni non parallele = sghembe.",
+     "esempio": "r : (3 + t, 1 + 3t, 2t), s : (1 − u, 1, u): v<sub>1</sub> = (1, 3, 2), v<sub>2</sub> = (−1, 0, 1) non proporzionali, P<sub>2</sub> − P<sub>1</sub> = (−2, 0, 0), det = −6 ≠ 0: sghembe (simulazione 2025/26).",
+     "cap": [
+      51,
+      57
+     ],
+     "esame": 3,
+     "tag": [
+      "posizione reciproca"
+     ]
+    },
+    {
+     "id": "geo-trap-sghembe",
+     "tipo": "trappola",
+     "titolo": "Non parallele non vuol dire incidenti",
+     "testo": "Nel piano due rette non parallele si incontrano sempre; nello spazio possono essere <b>sghembe</b>. Prima di cercare il punto d'intersezione si controlla det(v<sub>1</sub> | v<sub>2</sub> | P<sub>2</sub> − P<sub>1</sub>). Usare due parametri diversi (t e u) per le due rette: con lo stesso parametro si cercano «punti che passano insieme», non l'intersezione.",
+     "cap": [
+      51
+     ],
+     "esame": 3,
+     "tag": [
+      "posizione reciproca",
+      "quiz"
+     ]
+    },
+    {
+     "id": "geo-posizione-piani",
+     "tipo": "tabella",
+     "titolo": "Posizioni reciproche con i piani",
+     "testo": "<table><tr><th>Oggetti</th><th>Criterio</th><th>Esito</th></tr><tr><td>due piani</td><td>normali proporzionali?</td><td>sì: paralleli (o coincidenti se anche d proporzionale); no: si incontrano in una retta</td></tr><tr><td>retta e piano</td><td>⟨v, n⟩ = 0?</td><td>no: un punto; sì: retta parallela al piano (contenuta se P<sub>0</sub> ∈ π)</td></tr><tr><td>tre piani</td><td>rango di A e di (A | b)</td><td>rk 3: un punto; incompatibile: nessun punto comune</td></tr></table>È sempre Rouché-Capelli sul sistema delle equazioni.",
+     "cap": [
+      51
+     ],
+     "esame": 3,
+     "tag": [
+      "posizione reciproca"
+     ]
+    },
+    {
+     "id": "geo-intersezione-piani",
+     "tipo": "metodo",
+     "titolo": "Retta come intersezione di due piani",
+     "testo": "Direzione: v = n<sub>1</sub> × n<sub>2</sub>. Punto: si risolve il sistema fissando una coordinata (per esempio x = 0). Esce in 5 appelli su 15.",
+     "esempio": "π<sub>1</sub> : x + 2y − z = 1, π<sub>2</sub> : 2x − y + z = 3: v = (1, 2, −1) × (2, −1, 1) = (1, −3, −5); con x = 0: 2y − z = 1, −y + z = 3 ⟹ y = 4, z = 7. r = (0, 4, 7) + t(1, −3, −5).",
+     "cap": [
+      51,
+      57
+     ],
+     "esame": 2,
+     "tag": [
+      "rette",
+      "intersezioni"
+     ]
+    },
+    {
+     "id": "geo-intersezione-retta-piano",
+     "tipo": "metodo",
+     "titolo": "Intersezione retta-piano",
+     "testo": "Si sostituisce la parametrica della retta nell'equazione del piano: un'equazione in t. Una soluzione: un punto; 0 = c ≠ 0: parallela esterna; 0 = 0: retta contenuta. Esce in 8 appelli su 15.",
+     "esempio": "r = (1 + t, 2 − t, 3t), π : x + 2y + z = 1: (1 + t) + 2(2 − t) + 3t = 1 ⟹ 5 + 2t = 1 ⟹ t = −2, punto (−1, 4, −6).",
+     "cap": [
+      51
+     ],
+     "esame": 3,
+     "tag": [
+      "intersezioni"
+     ]
+    },
+    {
+     "id": "geo-angolo-rette",
+     "tipo": "formula",
+     "titolo": "Angolo tra due rette e tra due piani",
+     "testo": "Tra rette (anche sghembe) si usano le direzioni, tra piani le normali, sempre con il <b>valore assoluto</b>: l'angolo è in [0, π/2].",
+     "formula": "cos ϑ = |⟨v<sub>1</sub>, v<sub>2</sub>⟩| / (‖v<sub>1</sub>‖ ‖v<sub>2</sub>‖)  ·  cos ϑ = |⟨n<sub>1</sub>, n<sub>2</sub>⟩| / (‖n<sub>1</sub>‖ ‖n<sub>2</sub>‖)",
+     "esempio": "Rette con direzioni (0, 1, 2), (1, −1, 0): cos ϑ = 1/(√5·√2) = 1/√10. Piani x + y − z = 3 e x − y − z = 9: cos ϑ = 1/3, ϑ = arccos(1/3).",
+     "cap": [
+      52
+     ],
+     "esame": 3,
+     "tag": [
+      "angoli"
+     ]
+    },
+    {
+     "id": "geo-trap-angolo-acuto",
+     "tipo": "trappola",
+     "titolo": "L'angolo tra rette o piani è al massimo π/2",
+     "testo": "Senza valore assoluto si può trovare l'angolo ottuso tra i vettori: tra due piani le normali possono formare 2π/3, ma l'angolo tra i piani è <b>π/3</b> (simulazione 2023/24, opzione 2π/3 tra i distrattori). Tra vettori invece l'angolo va in [0, π] e il segno del coseno conta.",
+     "cap": [
+      52
+     ],
+     "esame": 3,
+     "tag": [
+      "angoli",
+      "quiz"
+     ]
+    },
+    {
+     "id": "geo-angolo-retta-piano",
+     "tipo": "formula",
+     "titolo": "Angolo tra retta e piano: col seno",
+     "testo": "L'angolo tra la retta (direzione v) e il piano (normale n) è il complementare dell'angolo tra v e n: si usa il <b>seno</b>. Esce in 8 appelli su 15.",
+     "formula": "sen ϑ = |⟨v, n⟩| / (‖v‖ ‖n‖),  ϑ ∈ [0, π/2]",
+     "esempio": "v = (1, 0, 2), π : x + 2y + z = 1: sen ϑ = 3/(√5·√6) = 3/√30, ϑ = arcsen(3/√30).",
+     "cap": [
+      52
+     ],
+     "esame": 3,
+     "tag": [
+      "angoli"
+     ]
+    },
+    {
+     "id": "geo-trap-seno-coseno",
+     "tipo": "trappola",
+     "titolo": "Retta-piano: seno, non coseno",
+     "testo": "Usando il coseno si trova l'angolo tra la retta e la <b>normale</b>, cioè π/2 − ϑ. Luglio 2025: piano x + z = 3 (n = (1, 0, 1)) e retta di direzione (2, 2, 0): |⟨v, n⟩|/(‖v‖‖n‖) = 2/4 = 1/2, quindi ϑ = <b>π/6</b> col seno; chi usa il coseno risponde π/3 (opzione presente). Esercizio 9 del cap. 57: il tutor scrive cos α = −1/√11 (angolo con la normale e senza modulo); l'angolo con il piano è arcsen(1/√11).",
+     "cap": [
+      52,
+      57
+     ],
+     "esame": 3,
+     "tag": [
+      "angoli",
+      "quiz",
+      "tutorato"
+     ]
+    },
+    {
+     "id": "geo-dist-punto-piano",
+     "tipo": "formula",
+     "titolo": "Distanza punto-piano",
+     "testo": "Si sostituisce il punto nell'equazione <b>scritta come ax + by + cz − d</b> e si divide per la norma della normale.",
+     "formula": "d(P, π) = |ax<sub>0</sub> + by<sub>0</sub> + cz<sub>0</sub> − d| / √(a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup>)",
+     "esempio": "P = (2, 1, −2), π : 2x − y + z = 4: |4 − 1 − 2 − 4|/√6 = 3/√6 = √6/2.",
+     "cap": [
+      53
+     ],
+     "esame": 2,
+     "tag": [
+      "distanze"
+     ]
+    },
+    {
+     "id": "geo-trap-segno-d",
+     "tipo": "trappola",
+     "titolo": "Il termine noto va portato a sinistra",
+     "testo": "Con π : x + 2y + 2z = −1 e P = (0, 4, 3): |0 + 8 + 6 <b>+ 1</b>|/3 = <b>5</b>. Chi sostituisce in x + 2y + 2z − 1 (segno sbagliato) trova 13/3, che era tra le opzioni. Ricordare anche di dividere per ‖n‖ (qui 3).",
+     "cap": [
+      53
+     ],
+     "esame": 3,
+     "tag": [
+      "distanze",
+      "quiz"
+     ]
+    },
+    {
+     "id": "geo-dist-punto-retta",
+     "tipo": "formula",
+     "titolo": "Distanza punto-retta",
+     "testo": "Con r = P<sub>0</sub> + tv: area del parallelogramma di lati v e P − P<sub>0</sub> diviso la base ‖v‖. In alternativa: si trova il punto H di r con P − H ⊥ v e si calcola ‖P − H‖.",
+     "formula": "d(P, r) = ‖v × (P − P<sub>0</sub>)‖ / ‖v‖",
+     "esempio": "P = (1, −2, 3), r = (−1, 0, 1) + t(3, 2, 1): P − P<sub>0</sub> = (2, −2, 2), v × (P − P<sub>0</sub>) = (6, −4, −10), d = √152/√14 = 2√133/7.",
+     "cap": [
+      53
+     ],
+     "esame": 1,
+     "tag": [
+      "distanze"
+     ]
+    },
+    {
+     "id": "geo-dist-sghembe",
+     "tipo": "formula",
+     "titolo": "Distanza tra rette sghembe",
+     "testo": "Si proietta P<sub>2</sub> − P<sub>1</sub> sulla direzione perpendicolare a entrambe, n = v<sub>1</sub> × v<sub>2</sub>. Esce in 7 appelli su 15 (spesso come problema aperto con parametro).",
+     "formula": "d(r, s) = |⟨P<sub>2</sub> − P<sub>1</sub>, v<sub>1</sub> × v<sub>2</sub>⟩| / ‖v<sub>1</sub> × v<sub>2</sub>‖ = |det(v<sub>1</sub> | v<sub>2</sub> | P<sub>2</sub> − P<sub>1</sub>)| / ‖v<sub>1</sub> × v<sub>2</sub>‖",
+     "esempio": "r = (0, 1, 0) + t(1, 0, 1), s = (0, 1, 1) + u(1, 1, 0): v<sub>1</sub> × v<sub>2</sub> = (−1, 1, 1), P<sub>2</sub> − P<sub>1</sub> = (0, 0, 1), d = 1/√3. Per (2, −5, 1) + t(2, 0, 1) e (1, 1, 0) + u(−1, −2, 3): d = 40/√69.",
+     "cap": [
+      53,
+      57
+     ],
+     "esame": 3,
+     "tag": [
+      "distanze",
+      "sghembe"
+     ]
+    },
+    {
+     "id": "geo-trap-distanze",
+     "tipo": "trappola",
+     "titolo": "Quale formula per quale distanza",
+     "testo": "<ul><li>rette <b>incidenti</b>: distanza 0 (non si usa la formula, che dà 0 comunque);</li><li>rette <b>parallele</b>: v<sub>1</sub> × v<sub>2</sub> = 0, la formula delle sghembe divide per 0: si usa la distanza di un punto di s da r;</li><li>retta parallela a un piano: distanza punto-piano di un suo punto.</li></ul>",
+     "cap": [
+      53
+     ],
+     "esame": 3,
+     "tag": [
+      "distanze",
+      "quiz"
+     ]
+    },
+    {
+     "id": "geo-dist-parallele",
+     "tipo": "esempio",
+     "titolo": "Distanza tra rette parallele",
+     "testo": "Si prende un punto qualsiasi di una e si calcola la distanza dall'altra.",
+     "esempio": "r = t(1, 1, 0) e s = (1, 0, 0) + u(1, 1, 0): d = ‖(1, 1, 0) × (1, 0, 0)‖/√2 = 1/√2 = √2/2.",
+     "cap": [
+      53,
+      57
+     ],
+     "esame": 1,
+     "tag": [
+      "distanze"
+     ]
+    },
+    {
+     "id": "geo-perpendicolare",
+     "tipo": "metodo",
+     "titolo": "Rette e piani perpendicolari",
+     "testo": "Retta perpendicolare a π per P: direzione n. Piano perpendicolare a r per P: normale v, cioè ⟨v, X − P⟩ = 0. Proiezione ortogonale di P su π: intersezione di π con la retta P + tn.",
+     "esempio": "Proiezione di P = (0, 4, 3) su x + 2y + 2z = −1: P + t(1, 2, 2) nel piano dà 14 + 9t = −1, t = −5/3, H = (−5/3, 2/3, −1/3); ‖P − H‖ = 5/3 · 3 = 5.",
+     "cap": [
+      52,
+      53
+     ],
+     "esame": 2,
+     "tag": [
+      "rette",
+      "piani"
+     ]
+    },
+    {
+     "id": "geo-piano-retta-punto",
+     "tipo": "metodo",
+     "titolo": "Piano che contiene una retta e un punto (o due rette)",
+     "testo": "Giacitura: la direzione v della retta e P − P<sub>0</sub> (dal punto della retta al punto dato); n = v × (P − P<sub>0</sub>). Per due rette incidenti o parallele: le due direzioni (se parallele: v e P<sub>2</sub> − P<sub>1</sub>).",
+     "esempio": "Retta (1, 0, 0) + t(0, 1, 1) e P = (0, 0, 0): n = (0, 1, 1) × (−1, 0, 0) = (0, −1, 1), piano −y + z = 0.",
+     "cap": [
+      50,
+      57
+     ],
+     "esame": 2,
+     "tag": [
+      "piani"
+     ]
+    },
+    {
+     "id": "geo-trap-normale-direzione",
+     "tipo": "trappola",
+     "titolo": "Normale e direzione non vanno confuse",
+     "testo": "(a, b, c) in ax + by + cz = d è la normale, non una direzione del piano. Retta parallela al piano ⟺ ⟨v, n⟩ = 0 (non v proporzionale a n, che è la perpendicolare). Piani paralleli ⟺ normali proporzionali; piani perpendicolari ⟺ ⟨n<sub>1</sub>, n<sub>2</sub>⟩ = 0.",
+     "cap": [
+      50,
+      52
+     ],
+     "esame": 2,
+     "tag": [
+      "piani",
+      "quiz"
+     ]
+    },
+    {
+     "id": "geo-sistema-tre-piani",
+     "tipo": "esempio",
+     "titolo": "Tre piani: Rouché-Capelli",
+     "testo": "Un punto comune ⟺ det ≠ 0 della matrice delle normali; se det = 0, nessun punto o una retta comune a seconda di rk(A | b).",
+     "esempio": "x + y + z = 2, x − y = 0, y − z = 0: det = 3 ≠ 0, punto (2/3, 2/3, 2/3).",
+     "cap": [
+      51
+     ],
+     "esame": 1,
+     "tag": [
+      "intersezioni"
+     ]
+    }
+   ]
+  }
+ ],
+ "decisore": [
+  {
+   "id": "inizio",
+   "domanda": "Che cosa devo fare?",
+   "risposte": [
+    {
+     "testo": "Un calcolo con i numeri complessi",
+     "va_a": "complessi"
+    },
+    {
+     "testo": "Vettori e sottospazi: indipendenza, basi, dimensione, Span, intersezioni",
+     "va_a": "vettori"
+    },
+    {
+     "testo": "Una matrice: determinante, rango, inversa, traccia",
+     "va_a": "matrici"
+    },
+    {
+     "testo": "Un sistema lineare",
+     "va_a": "sistemi"
+    },
+    {
+     "testo": "Un'applicazione lineare: nucleo, immagine, matrice associata, cambio di base",
+     "va_a": "applicazioni"
+    },
+    {
+     "testo": "Autovalori, autovettori, diagonalizzabilità",
+     "va_a": "autovalori"
+    },
+    {
+     "testo": "Prodotti scalari, norme, ortogonalità, proiezioni",
+     "va_a": "prodotti"
+    },
+    {
+     "testo": "Rette e piani nello spazio",
+     "va_a": "geometria"
+    }
+   ]
+  },
+  {
+   "id": "complessi",
+   "domanda": "Che cosa chiede l'esercizio sui complessi?",
+   "risposte": [
+    {
+     "testo": "Un quoziente o un inverso",
+     "formula": "z<sup>−1</sup> = z̄/|z|<sup>2</sup>: si moltiplica per il coniugato del denominatore",
+     "esempio": "(1 + 3i)/(2 − i) = (1 + 3i)(2 + i)/5 = (−1 + 7i)/5",
+     "cap": [
+      2
+     ]
+    },
+    {
+     "testo": "Passare alla forma polare",
+     "formula": "r = √(a<sup>2</sup> + b<sup>2</sup>), θ = arctan(b/a) corretto con il quadrante",
+     "esempio": "−3 + 3i = 3√2 e<sup>i3π/4</sup>",
+     "cap": [
+      3
+     ],
+     "metodo": "complessi-polare"
+    },
+    {
+     "testo": "Una potenza zⁿ",
+     "formula": "De Moivre: (re<sup>iθ</sup>)<sup>n</sup> = r<sup>n</sup>e<sup>inθ</sup>",
+     "esempio": "(1 − i√3)<sup>18</sup> = 2<sup>18</sup>",
+     "cap": [
+      3
+     ],
+     "metodo": "complessi-polare"
+    },
+    {
+     "testo": "Le radici n-esime o un'equazione zⁿ = w",
+     "formula": "w<sub>k</sub> = ⁿ√r<sub>0</sub> e<sup>i(θ<sub>0</sub>/n + 2kπ/n)</sup>, k = 0, …, n − 1",
+     "esempio": "z<sup>3</sup> = 8i: √3 + i, −√3 + i, −2i",
+     "cap": [
+      3
+     ],
+     "metodo": "radici-n"
+    },
+    {
+     "testo": "Un'equazione di secondo grado o biquadratica",
+     "formula": "z = (−b ± √Δ)/(2a), con ±√Δ le due radici quadrate complesse; biquadratica: t = z<sup>2</sup>",
+     "esempio": "z<sup>2</sup> + (1 − i)z − i = 0: Δ = 2i, z = i oppure z = −1",
+     "cap": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vettori",
+   "domanda": "Che cosa devo stabilire sui vettori o sui sottospazi?",
+   "risposte": [
+    {
+     "testo": "Se un insieme è un sottospazio",
+     "formula": "0 ∈ W, chiuso per somma e per prodotto per scalare; per il no basta un controesempio",
+     "esempio": "{p ∈ ℝ<sub>3</sub>[x] | p(0) = 1} non contiene 0: non è un sottospazio",
+     "cap": [
+      8
+     ]
+    },
+    {
+     "testo": "Se dei vettori sono linearmente indipendenti",
+     "formula": "in colonna, rango = numero di vettori (pivot in ogni colonna); n vettori di 𝕂<sup>n</sup>: det ≠ 0",
+     "esempio": "(1, 1, 0), (0, 1, 1), (1, 0, −1): det = 0, dipendenti",
+     "cap": [
+      9,
+      19
+     ],
+     "metodo": "rango"
+    },
+    {
+     "testo": "Se generano lo spazio o se sono una base",
+     "formula": "generano ⟺ rango = dim V (pivot in ogni riga); base ⟺ indipendenti e generatori (con dim V vettori ne basta una)",
+     "esempio": "4 vettori di rango 3 in ℝ<sup>3</sup>: generano ma non sono una base",
+     "cap": [
+      10,
+      19
+     ],
+     "metodo": "rango"
+    },
+    {
+     "testo": "Una base e la dimensione di uno Span",
+     "formula": "generatori in colonna, si tengono gli originali delle colonne pivot",
+     "esempio": "Span((1, 5, 3), (1, −1, 1), (3, 3, 5)): base dei primi due, dim 2",
+     "cap": [
+      19
+     ],
+     "metodo": "base-span"
+    },
+    {
+     "testo": "Una base di un sottospazio dato da equazioni",
+     "formula": "si risolve il sistema omogeneo; dim = dim V − n° condizioni indipendenti",
+     "esempio": "{p(1) = 2p(0)} in ℝ<sub>2</sub>[x]: base {1 + x, 1 + x<sup>2</sup>}",
+     "cap": [
+      10,
+      27
+     ],
+     "metodo": "base-equazioni"
+    },
+    {
+     "testo": "Le equazioni cartesiane di uno Span",
+     "formula": "Gauss su (generatori | vettore generico): le righe che si annullano danno le equazioni",
+     "esempio": "Span((1, 2, 0), (0, 1, 1)) = {2x − y + z = 0}",
+     "cap": [
+      19
+     ],
+     "metodo": "equazioni-span"
+    },
+    {
+     "testo": "Le coordinate di un vettore in una base",
+     "formula": "risolvere (v<sub>1</sub> | … | v<sub>n</sub> | v); le coordinate seguono l'ordine della base",
+     "esempio": "(7, 3) nella base {(2, 3), (3, 2)}: (−1, 3)",
+     "cap": [
+      10,
+      19
+     ]
+    },
+    {
+     "testo": "Intersezione e somma di due sottospazi",
+     "formula": "dim(U + W) = dim U + dim W − dim(U ∩ W)",
+     "esempio": "due piani distinti per l'origine in ℝ<sup>3</sup>: somma ℝ<sup>3</sup>, intersezione una retta",
+     "cap": [
+      34,
+      43
+     ],
+     "metodo": "grassmann"
+    }
+   ]
+  },
+  {
+   "id": "matrici",
+   "domanda": "Che cosa devo calcolare sulla matrice?",
+   "risposte": [
+    {
+     "testo": "Il determinante",
+     "formula": "ad − bc; Sarrus; Laplace sulla riga con più zeri; Gauss tenendo conto di scambi e fattori",
+     "esempio": "det ( 1 3 7 ; 1 5 5 ; 1 4 10 ) = 8",
+     "cap": [
+      13,
+      14
+     ],
+     "metodo": "calcolo-determinante"
+    },
+    {
+     "testo": "Il determinante di un prodotto, di una potenza, di λA",
+     "formula": "det(AB) = det A det B, det(A<sup>k</sup>) = (det A)<sup>k</sup>, det(λA) = λ<sup>n</sup> det A",
+     "esempio": "det A = −2 ⟹ det A<sup>4</sup> = 16",
+     "cap": [
+      14,
+      15
+     ]
+    },
+    {
+     "testo": "Il rango (anche con un parametro)",
+     "formula": "numero di pivot; con parametro: det = 0 per i valori critici, poi sostituire",
+     "esempio": "( 1 1 k ; 1 k 1 ; k 1 1 ): rango 1 per k = 1, 2 per k = −2, 3 altrimenti",
+     "cap": [
+      11,
+      18
+     ],
+     "metodo": "rango"
+    },
+    {
+     "testo": "L'inversa",
+     "formula": "A<sup>−1</sup> = ᵗcof(A)/det A; 2 × 2: (1/(ad − bc))( d −b ; −c a )",
+     "esempio": "( 2 1 ; 5 3 )<sup>−1</sup> = ( 3 −1 ; −5 2 )",
+     "cap": [
+      15
+     ],
+     "metodo": "calcolo-inversa"
+    },
+    {
+     "testo": "Per quali valori del parametro è invertibile",
+     "formula": "invertibile ⟺ det A ≠ 0",
+     "esempio": "( 1 k ; k 4 ) invertibile ⟺ k ≠ ±2",
+     "cap": [
+      15
+     ]
+    },
+    {
+     "testo": "La traccia di un prodotto",
+     "formula": "tr(AB) = Σ<sub>i</sub>(AB)<sub>ii</sub> = tr(BA); tr(AᵗA) = somma dei quadrati delle entrate; tr(AB) ≠ tr A · tr B",
+     "esempio": "( 1 2 ; 3 4 )( 0 1 ; 1 1 ): traccia 2 + 7 = 9",
+     "cap": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sistemi",
+   "domanda": "Che tipo di sistema?",
+   "risposte": [
+    {
+     "testo": "Numerico, da risolvere",
+     "formula": "Gauss su (A | b), poi sostituzione all'indietro; S = x̄ + S<sub>0</sub>",
+     "esempio": "x + y + z = 6, x + 2y + 3z = 14, 2x + y + z = 7: (1, 2, 3)",
+     "cap": [
+      16,
+      17
+     ],
+     "metodo": "gauss"
+    },
+    {
+     "testo": "Con un parametro: discutere le soluzioni",
+     "formula": "det A = 0 per i valori critici; per ognuno confrontare rk A e rk(A | b)",
+     "esempio": "febbraio 2026: det = 3(1 − k<sup>2</sup>); k = 1 infinite, k = −1 nessuna",
+     "cap": [
+      18,
+      28
+     ],
+     "metodo": "sistema-parametro"
+    },
+    {
+     "testo": "Solo dire quante soluzioni ha",
+     "formula": "Rouché-Capelli: compatibile ⟺ rk A = rk(A | b); parametri = n° incognite − rk A",
+     "esempio": "matrice completa 3 × 5 di rango 3 (e rk A = 3): 4 incognite, 1 parametro",
+     "cap": [
+      18
+     ]
+    },
+    {
+     "testo": "Omogeneo",
+     "formula": "sempre compatibile; dim S<sub>0</sub> = n − rk A; soluzioni non nulle ⟺ rk A &lt; n",
+     "esempio": "3 equazioni in 4 incognite: almeno ∞<sup>1</sup> soluzioni",
+     "cap": [
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "applicazioni",
+   "domanda": "Che cosa chiede l'esercizio sull'applicazione?",
+   "risposte": [
+    {
+     "testo": "Se è lineare",
+     "formula": "f(v + w) = f(v) + f(w), f(λv) = λf(v); componenti omogenee di primo grado; f(0) ≠ 0 ⟹ non lineare",
+     "esempio": "(x + 1, y) non è lineare; (x + y, 3x − y) sì",
+     "cap": [
+      20
+     ]
+    },
+    {
+     "testo": "Nucleo e immagine",
+     "formula": "Ker = soluzioni di Ax = 0; Im = Span delle colonne; dim V = dim Ker + dim Im",
+     "esempio": "f : ℝ<sup>4</sup> → ℝ<sup>3</sup> di rango 2: dim Ker = 2",
+     "cap": [
+      21
+     ],
+     "metodo": "nucleo-immagine"
+    },
+    {
+     "testo": "Se è iniettiva o suriettiva",
+     "formula": "iniettiva ⟺ Ker = {0}; suriettiva ⟺ rk = dim W; dim V &gt; dim W ⟹ mai iniettiva",
+     "esempio": "f : ℝ<sup>4</sup> → ℝ<sup>2</sup> non è mai iniettiva",
+     "cap": [
+      21,
+      22
+     ]
+    },
+    {
+     "testo": "La matrice associata in basi date",
+     "formula": "colonna j = coordinate in C di f(v<sub>j</sub>)",
+     "esempio": "T(x, y) = (2x + y, x + 2y), B = {(0, 1), (1, 2)}: ( 0 −3 ; 1 4 )",
+     "cap": [
+      22,
+      23
+     ],
+     "metodo": "matrice-in-basi"
+    },
+    {
+     "testo": "Il cambio di base o le coordinate in un'altra base",
+     "formula": "[I]<sup>B</sup><sub>B′</sub> = ([I]<sup>B′</sup><sub>E</sub>)<sup>−1</sup>[I]<sup>B</sup><sub>E</sub>, [v]<sub>B′</sub> = [I]<sup>B</sup><sub>B′</sub>[v]<sub>B</sub>",
+     "esempio": "B = {(1, 1), (1, 2)}, B′ = {(0, 1), (−1, 3)}: ( 4 5 ; −1 −1 )",
+     "cap": [
+      24
+     ],
+     "metodo": "cambio-base"
+    },
+    {
+     "testo": "La matrice in un'altra base conoscendo quella in canonica",
+     "formula": "[f]<sup>B</sup><sub>B</sub> = M<sup>−1</sup>AM, M = vettori di B in colonna",
+     "esempio": "A = ( 1 2 ; 2 1 ), B = {(1, 1), (1, 2)}: ( 3 6 ; 0 −1 )",
+     "cap": [
+      26
+     ],
+     "metodo": "cambio-base"
+    }
+   ]
+  },
+  {
+   "id": "autovalori",
+   "domanda": "Che cosa chiede l'esercizio sugli autovalori?",
+   "risposte": [
+    {
+     "testo": "Gli autovalori e gli autospazi",
+     "formula": "radici di det(A − tI); V<sub>λ</sub> = Ker(A − λI)",
+     "esempio": "( −2 6 ; −2 5 ): t<sup>2</sup> − 3t + 2, autovalori 1 e 2",
+     "cap": [
+      31,
+      33
+     ],
+     "metodo": "diagonalizzazione"
+    },
+    {
+     "testo": "Se è diagonalizzabile (anche con parametro)",
+     "formula": "n radici in 𝕂 e m<sub>g</sub>(λ) = m<sub>a</sub>(λ) per ogni λ; n autovalori distinti bastano",
+     "esempio": "( 1 + k −k 0 ; 1 0 0 ; 0 0 2 ): diagonalizzabile ⟺ k ≠ 1",
+     "cap": [
+      35,
+      36
+     ],
+     "metodo": "diagonalizzazione"
+    },
+    {
+     "testo": "P e D con A = PDP⁻¹",
+     "formula": "P = autovettori in colonna, D = autovalori nello stesso ordine",
+     "esempio": "A = ( 3 0 0 ; −4 −1 −8 ; 0 0 3 ): P = ( −1 −2 0 ; 1 0 1 ; 0 1 0 ), D = diag(3, 3, −1)",
+     "cap": [
+      36
+     ],
+     "metodo": "diagonalizzazione"
+    },
+    {
+     "testo": "Una base ortonormale di autovettori (matrice simmetrica)",
+     "formula": "teorema spettrale: autovettori di autovalori distinti sono ortogonali; normalizzare (Gram-Schmidt dentro gli autospazi di dimensione ≥ 2)",
+     "esempio": "gennaio 2026, k = 1: (1, −1, 1)/√3, (−1, 0, 1)/√2, (1, 2, 1)/√6",
+     "cap": [
+      34
+     ],
+     "metodo": "gram-schmidt"
+    },
+    {
+     "testo": "Una potenza A^k",
+     "formula": "A<sup>k</sup> = PD<sup>k</sup>P<sup>−1</sup>",
+     "esempio": "( −2 6 ; −2 5 )<sup>10</sup> = P diag(1, 1024) P<sup>−1</sup>, P = ( 2 3 ; 1 2 )",
+     "cap": [
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prodotti",
+   "domanda": "Che cosa chiede l'esercizio sul prodotto scalare?",
+   "risposte": [
+    {
+     "testo": "Se è definito positivo, degenere o indefinito",
+     "formula": "segni degli autovalori di S; det S = 0 ⟺ degenere",
+     "esempio": "( 1 2 ; 2 3 ): det −1, indefinito",
+     "cap": [
+      40
+     ],
+     "metodo": "segnatura"
+    },
+    {
+     "testo": "La matrice di una forma quadratica",
+     "formula": "diagonale: coefficienti dei quadrati; fuori diagonale: metà del coefficiente di x<sub>i</sub>x<sub>j</sub>",
+     "esempio": "−x<sub>1</sub><sup>2</sup> + 2x<sub>1</sub>x<sub>2</sub> + 4x<sub>1</sub>x<sub>3</sub> − x<sub>3</sub><sup>2</sup>: ( −1 1 2 ; 1 0 0 ; 2 0 −1 )",
+     "cap": [
+      40
+     ]
+    },
+    {
+     "testo": "La matrice di Gram in un'altra base",
+     "formula": "S′ = ᵗMSM, M = nuovi vettori in colonna (non M<sup>−1</sup>SM)",
+     "esempio": "S = ( 1 2 ; 2 3 ), B′ = {(0, 1), (1, 1)}: ( 3 5 ; 5 8 )",
+     "cap": [
+      39
+     ]
+    },
+    {
+     "testo": "Norma o angolo tra due vettori",
+     "formula": "‖v‖ = √g(v, v), cos ϑ = g(v, w)/(‖v‖‖w‖), ϑ ∈ [0, π]",
+     "esempio": "luglio 2026: ‖u‖ = √3, ‖v‖ = √6, ϑ = π/4 con g<sub>S</sub>",
+     "cap": [
+      41,
+      42
+     ]
+    },
+    {
+     "testo": "Il complemento ortogonale",
+     "formula": "imporre g(v, u<sub>i</sub>) = 0 per i generatori u<sub>i</sub>; dim U<sup>⊥</sup> = n − dim U",
+     "esempio": "Span((1, 1, −1))<sup>⊥</sup> = {x + y − z = 0}",
+     "cap": [
+      43
+     ]
+    },
+    {
+     "testo": "Una base ortogonale o ortonormale",
+     "formula": "Gram-Schmidt: w<sub>k</sub> = v<sub>k</sub> − Σ (g(v<sub>k</sub>, w<sub>i</sub>)/g(w<sub>i</sub>, w<sub>i</sub>)) w<sub>i</sub>",
+     "esempio": "(1, 1, 0), (0, 1, 1), (1, 0, 1) → (1, 1, 0), (−1/2, 1/2, 1), (2/3, −2/3, 2/3)",
+     "cap": [
+      44
+     ],
+     "metodo": "gram-schmidt"
+    },
+    {
+     "testo": "Una proiezione ortogonale o la distanza da un sottospazio",
+     "formula": "pr<sub>U</sub>(v) = Σ (g(v, w<sub>i</sub>)/g(w<sub>i</sub>, w<sub>i</sub>)) w<sub>i</sub> con base ortogonale",
+     "esempio": "pr di (1, 1, 1) su Span((1, 1, 0), (0, 1, 1)) = (2/3, 4/3, 2/3)",
+     "cap": [
+      43
+     ],
+     "metodo": "proiezione"
+    },
+    {
+     "testo": "La soluzione ai minimi quadrati",
+     "formula": "ᵗAAx<sub>0</sub> = ᵗAb",
+     "esempio": "retta per (0, 1), (1, 2), (2, 2): y = 7/6 + t/2",
+     "cap": [
+      45
+     ]
+    },
+    {
+     "testo": "Se una matrice è ortogonale",
+     "formula": "ᵗAA = I: colonne ortonormali; det = ±1",
+     "esempio": "( 3/5 −4/5 ; 4/5 3/5 ) sì; ( 1 1 ; 1 −1 ) no (ᵗAA = 2I)",
+     "cap": [
+      47
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geometria",
+   "domanda": "Che cosa chiede l'esercizio di geometria?",
+   "risposte": [
+    {
+     "testo": "L'equazione di un piano (per tre punti, o punto e due direzioni)",
+     "formula": "n = v × w, d = ⟨n, P<sub>0</sub>⟩: ⟨n, X⟩ = d",
+     "esempio": "(1, 2, −3) + Span((1, 0, 1), (2, −1, 0)): x + 2y − z = 8",
+     "cap": [
+      50
+     ]
+    },
+    {
+     "testo": "La retta intersezione di due piani",
+     "formula": "direzione n<sub>1</sub> × n<sub>2</sub>, un punto fissando una coordinata",
+     "esempio": "x + 2y − z = 1, 2x − y + z = 3: (0, 4, 7) + t(1, −3, −5)",
+     "cap": [
+      51
+     ]
+    },
+    {
+     "testo": "Il punto d'intersezione tra una retta e un piano",
+     "formula": "sostituire la parametrica della retta nell'equazione del piano",
+     "esempio": "(1 + t, 2 − t, 3t) in x + 2y + z = 1: t = −2, punto (−1, 4, −6)",
+     "cap": [
+      51
+     ]
+    },
+    {
+     "testo": "La posizione reciproca",
+     "va_a": "geo-posizione"
+    },
+    {
+     "testo": "Un angolo",
+     "va_a": "geo-angolo"
+    },
+    {
+     "testo": "Una distanza",
+     "va_a": "geo-distanza"
+    }
+   ]
+  },
+  {
+   "id": "geo-posizione",
+   "domanda": "Posizione reciproca di che cosa?",
+   "risposte": [
+    {
+     "testo": "Due rette",
+     "formula": "direzioni proporzionali: parallele/coincidenti; altrimenti det(v<sub>1</sub> | v<sub>2</sub> | P<sub>2</sub> − P<sub>1</sub>) = 0 incidenti, ≠ 0 sghembe",
+     "esempio": "(3 + t, 1 + 3t, 2t) e (1 − u, 1, u): det −6, sghembe",
+     "cap": [
+      51
+     ],
+     "metodo": "posizione-rette"
+    },
+    {
+     "testo": "Una retta e un piano",
+     "formula": "⟨v, n⟩ ≠ 0: si incontrano in un punto; = 0: parallela (contenuta se P<sub>0</sub> ∈ π)",
+     "esempio": "v = (1, 1, 0), n = (1, −1, 2): ⟨v, n⟩ = 0, retta parallela al piano",
+     "cap": [
+      51
+     ]
+    },
+    {
+     "testo": "Due piani",
+     "formula": "normali proporzionali: paralleli (coincidenti se anche i d sono proporzionali); altrimenti una retta",
+     "esempio": "x + y + z = 1 e 2x + 2y + 2z = 1: paralleli distinti",
+     "cap": [
+      51
+     ]
+    },
+    {
+     "testo": "Tre piani",
+     "formula": "Rouché-Capelli: det ≠ 0 un punto; altrimenti confrontare rk A e rk(A | b)",
+     "esempio": "x + y + z = 2, x − y = 0, y − z = 0: punto (2/3, 2/3, 2/3)",
+     "cap": [
+      51
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geo-angolo",
+   "domanda": "Angolo tra che cosa?",
+   "risposte": [
+    {
+     "testo": "Due rette",
+     "formula": "cos ϑ = |⟨v<sub>1</sub>, v<sub>2</sub>⟩|/(‖v<sub>1</sub>‖‖v<sub>2</sub>‖), ϑ ∈ [0, π/2]",
+     "esempio": "direzioni (0, 1, 2), (1, −1, 0): arccos(1/√10)",
+     "cap": [
+      52
+     ],
+     "metodo": "angoli"
+    },
+    {
+     "testo": "Due piani",
+     "formula": "cos ϑ = |⟨n<sub>1</sub>, n<sub>2</sub>⟩|/(‖n<sub>1</sub>‖‖n<sub>2</sub>‖), ϑ ∈ [0, π/2]",
+     "esempio": "x + y − z = 3, x − y − z = 9: arccos(1/3)",
+     "cap": [
+      52
+     ],
+     "metodo": "angoli"
+    },
+    {
+     "testo": "Una retta e un piano",
+     "formula": "sen ϑ = |⟨v, n⟩|/(‖v‖‖n‖) (seno, non coseno)",
+     "esempio": "piano x + z = 3, direzione (2, 2, 0): sen ϑ = 1/2, ϑ = π/6",
+     "cap": [
+      52
+     ],
+     "metodo": "angoli"
+    },
+    {
+     "testo": "Due vettori (o l'angolo di un triangolo)",
+     "formula": "cos ϑ = ⟨v, w⟩/(‖v‖‖w‖), ϑ ∈ [0, π]; nel triangolo lati uscenti dallo stesso vertice",
+     "esempio": "triangolo e<sub>1</sub>, e<sub>2</sub>, e<sub>3</sub>: angoli di π/3",
+     "cap": [
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geo-distanza",
+   "domanda": "Distanza tra che cosa?",
+   "risposte": [
+    {
+     "testo": "Un punto e un piano",
+     "formula": "|ax<sub>0</sub> + by<sub>0</sub> + cz<sub>0</sub> − d|/√(a<sup>2</sup> + b<sup>2</sup> + c<sup>2</sup>)",
+     "esempio": "(0, 4, 3) e x + 2y + 2z = −1: 15/3 = 5",
+     "cap": [
+      53
+     ],
+     "metodo": "distanze"
+    },
+    {
+     "testo": "Un punto e una retta",
+     "formula": "‖v × (P − P<sub>0</sub>)‖/‖v‖",
+     "esempio": "(1, −2, 3) e (−1, 0, 1) + t(3, 2, 1): 2√133/7",
+     "cap": [
+      53
+     ],
+     "metodo": "distanze"
+    },
+    {
+     "testo": "Due rette sghembe",
+     "formula": "|⟨P<sub>2</sub> − P<sub>1</sub>, v<sub>1</sub> × v<sub>2</sub>⟩|/‖v<sub>1</sub> × v<sub>2</sub>‖",
+     "esempio": "(0, 1, 0) + t(1, 0, 1) e (0, 1, 1) + u(1, 1, 0): 1/√3",
+     "cap": [
+      53
+     ],
+     "metodo": "distanze"
+    },
+    {
+     "testo": "Due rette parallele",
+     "formula": "distanza di un punto di una retta dall'altra (punto-retta)",
+     "esempio": "t(1, 1, 0) e (1, 0, 0) + u(1, 1, 0): √2/2",
+     "cap": [
+      53
+     ],
+     "metodo": "distanze"
+    },
+    {
+     "testo": "Due rette incidenti",
+     "formula": "0",
+     "esempio": "si incontrano: la distanza è nulla",
+     "cap": [
+      53
+     ]
+    },
+    {
+     "testo": "Un punto e un sottospazio (con prodotto scalare)",
+     "formula": "‖v − pr<sub>U</sub>(v)‖",
+     "esempio": "(1, 1, 1) e Span((1, 1, 0), (0, 1, 1)): 1/√3",
+     "cap": [
+      43
+     ],
+     "metodo": "proiezione"
+    }
+   ]
+  }
+ ],
+ "metodi": [
+  {
+   "id": "complessi-polare",
+   "titolo": "Da forma algebrica a forma polare (e potenze)",
+   "passi": [
+    "Calcolare r = |z| = √(a<sup>2</sup> + b<sup>2</sup>).",
+    "Disegnare z per vedere il quadrante, poi θ = arctan(b/a) corretto: + π se a &lt; 0, + 2π se a &gt; 0 e b &lt; 0 (convenzione [0, 2π)); a = 0: π/2 o 3π/2.",
+    "Scrivere z = r e<sup>iθ</sup> e controllare: r cos θ = a, r sen θ = b.",
+    "Per z<sup>n</sup>: r<sup>n</sup>e<sup>inθ</sup>, togliere i multipli di 2π dall'argomento, tornare in forma algebrica con cos e sen.",
+    "Per prodotti e quozienti: moltiplicare/dividere i moduli, sommare/sottrarre gli argomenti."
+   ],
+   "esempio_svolto": "z = 1 − i√3: r = √(1 + 3) = 2; arctan(−√3) = −π/3, quarto quadrante, θ = 5π/3. z = 2e<sup>i5π/3</sup>. z<sup>5</sup> = 32e<sup>i25π/3</sup> = 32e<sup>iπ/3</sup> = 16 + 16√3 i. z<sup>18</sup> = 2<sup>18</sup>e<sup>i30π</sup> = 2<sup>18</sup>.",
+   "cap": [
+    3,
+    29
+   ]
+  },
+  {
+   "id": "radici-n",
+   "titolo": "Radici n-esime e equazioni zⁿ = w",
+   "passi": [
+    "Scrivere w in forma polare: w = r<sub>0</sub>e<sup>iθ<sub>0</sub></sup>.",
+    "Il modulo delle radici è ⁿ√r<sub>0</sub> (radice reale positiva).",
+    "Gli argomenti sono θ<sub>0</sub>/n + 2kπ/n per k = 0, …, n − 1: sono esattamente n radici.",
+    "Se richiesto, tornare in forma algebrica. Controllo: elevando alla n si ritrova w; le radici formano un poligono regolare."
+   ],
+   "esempio_svolto": "z<sup>4</sup> = −16 = 16e<sup>iπ</sup>: modulo ⁴√16 = 2, argomenti π/4, 3π/4, 5π/4, 7π/4. Radici ±√2 ± i√2 (quattro combinazioni di segni).",
+   "cap": [
+    3,
+    29
+   ]
+  },
+  {
+   "id": "gauss",
+   "titolo": "Risolvere un sistema con Gauss",
+   "passi": [
+    "Scrivere la matrice completa (A | b).",
+    "Ridurre a scalini con mosse per righe (scambi, R<sub>i</sub> · λ ≠ 0, R<sub>i</sub> + λR<sub>j</sub>).",
+    "Rouché-Capelli: se compare ( 0 … 0 | c ) con c ≠ 0, nessuna soluzione.",
+    "Le incognite senza pivot diventano parametri; risolvere dal basso verso l'alto.",
+    "Scrivere S = x̄ + Span(…) e verificare nelle equazioni di partenza."
+   ],
+   "esempio_svolto": "x + y + z = 6, x + 2y + 3z = 14, 2x + y + z = 7. R<sub>2</sub> − R<sub>1</sub>: y + 2z = 8; R<sub>3</sub> − 2R<sub>1</sub>: −y − z = −5; sommando: z = 3. Poi y = 8 − 6 = 2, x = 6 − 2 − 3 = 1. Soluzione (1, 2, 3): 2 + 2 + 3 = 7, giusto.",
+   "cap": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "rango",
+   "titolo": "Rango (anche con parametro) e indipendenza",
+   "passi": [
+    "Mettere i vettori in colonna (per l'indipendenza) o usare la matrice data.",
+    "Se è quadrata: calcolare det e fattorizzarlo; dove det ≠ 0 il rango è massimo.",
+    "Per i valori che annullano il det: sostituire nella matrice di partenza e ridurre a scalini.",
+    "Se non è quadrata: ridurre a scalini senza dividere per espressioni con il parametro (o studiare i minori di ordine massimo).",
+    "Lettura: rango = n° di vettori ⟺ indipendenti; rango = dimensione dello spazio ⟺ generano."
+   ],
+   "esempio_svolto": "A = ( 1 1 k ; 1 k 1 ; k 1 1 ): det A = −(k − 1)<sup>2</sup>(k + 2). Per k ≠ 1, −2: rango 3. k = 1: tutte le righe ( 1 1 1 ), rango 1. k = −2: ( 1 1 −2 ; 1 −2 1 ; −2 1 1 ), le prime due righe sono indipendenti e la terza è −(somma), rango 2.",
+   "cap": [
+    11,
+    18,
+    28
+   ]
+  },
+  {
+   "id": "sistema-parametro",
+   "titolo": "Sistema lineare con parametro",
+   "passi": [
+    "Scrivere A e (A | b). Se A è quadrata calcolare det A e trovare i valori critici (det = 0).",
+    "Fuori dai valori critici: rk A = rk(A | b) = n, una sola soluzione (Rouché-Capelli).",
+    "Per ogni valore critico: sostituire nella matrice completa <b>di partenza</b>, ridurre e confrontare rk A con rk(A | b).",
+    "Se A non è quadrata o il det è scomodo: ridurre (A | b) a scalini tenendo da parte i casi in cui un pivot con il parametro si annulla.",
+    "Scrivere la tabella finale dei casi e risolvere quelli richiesti; verificare la soluzione."
+   ],
+   "esempio_svolto": "Febbraio 2026: x + 2y + kz = 1, −x + y − kz = 2, kx + ky + z = k − 1. det A = 3(1 − k<sup>2</sup>). k ≠ ±1: una soluzione (per k = 2 è (−1/3, 1, −1/3)). k = −1: rk A = 2, rk(A | b) = 3, nessuna. k = 1: rk A = rk(A | b) = 2, ∞<sup>1</sup> soluzioni (−1 − t, 1, t).",
+   "cap": [
+    18,
+    28
+   ]
+  },
+  {
+   "id": "base-span",
+   "titolo": "Base e dimensione di uno Span",
+   "passi": [
+    "Mettere i generatori in colonna in una matrice.",
+    "Ridurre a scalini (solo righe) e individuare le colonne con pivot.",
+    "Una base è formata dai generatori <b>originali</b> nelle colonne pivot; la dimensione è il rango.",
+    "Le colonne senza pivot sono combinazioni delle precedenti (relazioni dal sistema omogeneo)."
+   ],
+   "esempio_svolto": "Span((1, 5, 3), (1, −1, 1), (3, 3, 5)): ( 1 1 3 ; 5 −1 3 ; 3 1 5 ) → ( 1 1 3 ; 0 −6 −12 ; 0 0 0 ). Pivot nelle colonne 1 e 2: base {(1, 5, 3), (1, −1, 1)}, dimensione 2; (3, 3, 5) = (1, 5, 3) + 2(1, −1, 1).",
+   "cap": [
+    19,
+    27
+   ]
+  },
+  {
+   "id": "base-equazioni",
+   "titolo": "Base di un sottospazio dato da equazioni",
+   "passi": [
+    "Tradurre le condizioni in equazioni lineari omogenee sulle coordinate (coefficienti di polinomi, entrate di matrici).",
+    "Risolvere il sistema: dim = n − rango delle condizioni.",
+    "Scrivere la soluzione generale raccogliendo i parametri: i vettori che moltiplicano i parametri sono una base.",
+    "Controllo: ogni vettore trovato soddisfa le condizioni ed è indipendente dagli altri."
+   ],
+   "esempio_svolto": "U = {p ∈ ℝ<sub>2</sub>[x] | p(1) = 2p(0)}, p = a + bx + cx<sup>2</sup>: a + b + c = 2a ⟹ a = b + c. p = (b + c) + bx + cx<sup>2</sup> = b(1 + x) + c(1 + x<sup>2</sup>): base {1 + x, 1 + x<sup>2</sup>}, dim U = 2. Anche {x − x<sup>2</sup>, 1 + x<sup>2</sup>} (simulazione 2023/24) è una base: le basi non sono uniche.",
+   "cap": [
+    10,
+    19,
+    27
+   ]
+  },
+  {
+   "id": "equazioni-span",
+   "titolo": "Equazioni cartesiane di uno Span",
+   "passi": [
+    "Mettere i generatori in colonna e aggiungere la colonna del vettore generico (x<sub>1</sub>, …, x<sub>n</sub>).",
+    "Ridurre a scalini: le righe in cui la parte dei generatori si annulla danno le condizioni (espressioni in x<sub>i</sub> = 0).",
+    "Il numero di equazioni indipendenti è n − dim Span.",
+    "In ℝ<sup>3</sup>, per un piano per l'origine basta la normale v × w."
+   ],
+   "esempio_svolto": "Span((1, 2, 0), (0, 1, 1)): ( 1 0 | x ; 2 1 | y ; 0 1 | z ) → R<sub>2</sub> − 2R<sub>1</sub>: ( 0 1 | y − 2x ), R<sub>3</sub> − R<sub>2</sub>: ( 0 0 | z − y + 2x ). Equazione: 2x − y + z = 0 (come la normale (1, 2, 0) × (0, 1, 1) = (2, −1, 1)). Controllo: (1, 3, 1) = (1, 2, 0) + (0, 1, 1) la soddisfa.",
+   "cap": [
+    19,
+    27
+   ]
+  },
+  {
+   "id": "grassmann",
+   "titolo": "Somma e intersezione di sottospazi (Grassmann)",
+   "passi": [
+    "U + W: unire i generatori e estrarre una base (rango).",
+    "U ∩ W: scrivere entrambi con equazioni cartesiane e risolvere il sistema unito; oppure imporre a<sub>1</sub>u<sub>1</sub> + … = b<sub>1</sub>w<sub>1</sub> + … e risolvere.",
+    "Controllo con Grassmann: dim(U ∩ W) = dim U + dim W − dim(U + W).",
+    "Verificare che il vettore trovato stia sia in U sia in W. Somma diretta ⟺ U ∩ W = {0}."
+   ],
+   "esempio_svolto": "U = Span((1, 1, 0), (1, 0, −1)), W = Span((1, 0, 1), (0, 1, −1)). I 4 generatori hanno rango 3: U + W = ℝ<sup>3</sup>, dim(U ∩ W) = 2 + 2 − 3 = 1. U : −x + y − z = 0 (normale (1, 1, 0) × (1, 0, −1)); in W: a(1, 0, 1) + b(0, 1, −1) = (a, b, a − b) ∈ U ⟺ −a + b − a + b = 0 ⟺ a = b: U ∩ W = Span((1, 1, 0)). Non nei riassunti né nelle dispense.",
+   "cap": [
+    34,
+    43
+   ]
+  },
+  {
+   "id": "calcolo-determinante",
+   "titolo": "Calcolare un determinante",
+   "passi": [
+    "2 × 2: ad − bc. 3 × 3: Sarrus o Laplace.",
+    "Prima guardare: righe/colonne nulle, uguali o proporzionali ⟹ 0; triangolare ⟹ prodotto della diagonale.",
+    "Laplace lungo la riga o colonna con più zeri, segni a scacchiera (−1)<sup>i+j</sup>.",
+    "Gauss: fare zeri con R<sub>i</sub> + λR<sub>j</sub> (non cambia det), contare gli scambi (segno) e i fattori raccolti.",
+    "Con parametro: fattorizzare il risultato e controllare sostituendo un valore semplice."
+   ],
+   "esempio_svolto": "( 1 3 7 ; 1 5 5 ; 1 4 10 ): R<sub>2</sub> − R<sub>1</sub>, R<sub>3</sub> − R<sub>1</sub> → ( 1 3 7 ; 0 2 −2 ; 0 1 3 ); Laplace sulla prima colonna: 1 · (2 · 3 − (−2) · 1) = 8.",
+   "cap": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "calcolo-inversa",
+   "titolo": "Calcolare l'inversa",
+   "passi": [
+    "Calcolare det A: se è 0, A non è invertibile.",
+    "2 × 2: scambiare la diagonale, cambiare segno agli altri, dividere per det.",
+    "Cofattori: cof<sub>ij</sub> = (−1)<sup>i+j</sup> det C<sub>ij</sub>; A<sup>−1</sup> = ᵗcof(A)/det A (attenzione alla trasposta).",
+    "In alternativa (A | I) → (I | A<sup>−1</sup>) con mosse per righe.",
+    "Verificare A · A<sup>−1</sup> = I almeno su una riga e una colonna."
+   ],
+   "esempio_svolto": "A = ( 1 0 1 ; 0 2 1 ; 3 0 0 ): det A = −6 (Laplace sulla terza riga: 3 · (0 − 2)). cof(A) = ( 0 3 −6 ; 0 −3 0 ; −2 −1 2 ). A<sup>−1</sup> = −(1/6) ᵗcof(A) = ( 0 0 1/3 ; −1/2 1/2 1/6 ; 1 0 −1/3 ). Controllo: riga 1 di A per colonna 1 di A<sup>−1</sup> = 0 + 0 + 1 = 1.",
+   "cap": [
+    15
+   ]
+  },
+  {
+   "id": "nucleo-immagine",
+   "titolo": "Nucleo e immagine di un'applicazione lineare",
+   "passi": [
+    "Scrivere la matrice A (nelle basi canoniche: le immagini dei vettori della base in colonna).",
+    "Ker: risolvere Ax = 0 con Gauss; i vettori che moltiplicano i parametri sono una base.",
+    "Im: le colonne di A corrispondenti ai pivot (colonne originali) sono una base; dim Im = rk A.",
+    "Controllo: dim Ker + dim Im = dim V. Iniettiva ⟺ Ker = {0}; suriettiva ⟺ rk A = dim W."
+   ],
+   "esempio_svolto": "f(x<sub>1</sub>, …, x<sub>4</sub>) = (x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub>, x<sub>2</sub> + x<sub>3</sub> + x<sub>4</sub>, x<sub>1</sub> − x<sub>4</sub>). Ridotta: ( 1 0 0 −1 ; 0 1 1 1 ; 0 0 0 0 ), rango 2. Ker: x<sub>1</sub> = x<sub>4</sub>, x<sub>2</sub> = −x<sub>3</sub> − x<sub>4</sub>: base (0, −1, 1, 0), (1, −1, 0, 1). Im = Span((1, 0, 1), (1, 1, 0)) (colonne 1 e 2). Controllo 4 = 2 + 2; f non è iniettiva (Ker ≠ {0}) né suriettiva (rk 2 &lt; 3).",
+   "cap": [
+    21
+   ]
+  },
+  {
+   "id": "matrice-in-basi",
+   "titolo": "Matrice associata in basi date",
+   "passi": [
+    "Calcolare l'immagine f(v<sub>j</sub>) di ogni vettore della base di partenza B.",
+    "Scrivere ogni f(v<sub>j</sub>) nella base di arrivo C (risolvere un sistema, o a occhio).",
+    "Mettere le coordinate trovate <b>in colonna</b>, nell'ordine dei v<sub>j</sub>: è [f]<sup>B</sup><sub>C</sub> (dim W righe, dim V colonne).",
+    "Controllo: [f]<sup>B</sup><sub>C</sub>[v]<sub>B</sub> = [f(v)]<sub>C</sub> su un vettore facile."
+   ],
+   "esempio_svolto": "Gennaio 2024: T(x, y) = (2x + y, x + 2y), B = {v<sub>1</sub> = (0, 1), v<sub>2</sub> = (1, 2)}. T(v<sub>1</sub>) = (1, 2) = v<sub>2</sub> → (0, 1); T(v<sub>2</sub>) = (4, 5) = αv<sub>1</sub> + βv<sub>2</sub>: β = 4, α + 2β = 5 ⟹ α = −3 → (−3, 4). [T]<sup>B</sup><sub>B</sub> = ( 0 −3 ; 1 4 ).",
+   "cap": [
+    22,
+    23
+   ]
+  },
+  {
+   "id": "cambio-base",
+   "titolo": "Cambio di base e matrice in un'altra base",
+   "passi": [
+    "[I]<sup>B</sup><sub>E</sub> = (vettori di B in colonna); [I]<sup>E</sup><sub>B</sub> = la sua inversa.",
+    "Tra due basi: [I]<sup>B</sup><sub>B′</sub> = ([I]<sup>B′</sup><sub>E</sub>)<sup>−1</sup>[I]<sup>B</sup><sub>E</sub>, oppure scrivere ogni vettore di B in B′ e metterlo in colonna.",
+    "Coordinate: [v]<sub>B′</sub> = [I]<sup>B</sup><sub>B′</sub>[v]<sub>B</sub>.",
+    "Endomorfismo con matrice A in canonica: [f]<sup>B</sup><sub>B</sub> = M<sup>−1</sup>AM con M = (vettori di B in colonna).",
+    "In generale [f]<sup>B′</sup><sub>C′</sub> = Q[f]<sup>B</sup><sub>C</sub>P<sup>−1</sup>, P = [I]<sup>B</sup><sub>B′</sub>, Q = [I]<sup>C</sup><sub>C′</sub>. Controllare quali vettori stanno in colonna."
+   ],
+   "esempio_svolto": "B = {(1, 1), (1, 2)}, B′ = {(0, 1), (−1, 3)}: ( 0 −1 ; 1 3 )<sup>−1</sup> = ( 3 1 ; −1 0 ), [I]<sup>B</sup><sub>B′</sub> = ( 3 1 ; −1 0 )( 1 1 ; 1 2 ) = ( 4 5 ; −1 −1 ). Con A = ( 1 2 ; 2 1 ) e M = ( 1 1 ; 1 2 ): M<sup>−1</sup>AM = ( 3 6 ; 0 −1 ) = [L<sub>A</sub>]<sup>B</sup><sub>B</sub>.",
+   "cap": [
+    24,
+    26,
+    54
+   ]
+  },
+  {
+   "id": "diagonalizzazione",
+   "titolo": "Autovalori, autospazi, diagonalizzabilità, P e D",
+   "passi": [
+    "p<sub>A</sub>(t) = det(A − tI): fattorizzare (cercare una riga o colonna con zeri; 2 × 2: t<sup>2</sup> − tr·t + det).",
+    "Autovalori = radici in 𝕂, con m<sub>a</sub>. Se non sono n (contate) in 𝕂: non diagonalizzabile.",
+    "Per ogni λ con m<sub>a</sub> ≥ 2: m<sub>g</sub> = n − rk(A − λI). Se m<sub>g</sub> &lt; m<sub>a</sub> per uno: non diagonalizzabile.",
+    "Base di ogni autospazio V<sub>λ</sub> = Ker(A − λI) e verifica Av = λv.",
+    "P = autovettori in colonna, D = autovalori nello stesso ordine: A = PDP<sup>−1</sup>.",
+    "Con parametro: studiare a parte i valori in cui due autovalori coincidono o diventano non reali."
+   ],
+   "esempio_svolto": "A = ( 3 0 0 ; −4 −1 −8 ; 0 0 3 ): sviluppando sulla prima riga p = (3 − t)[(−1 − t)(3 − t)] = −(t − 3)<sup>2</sup>(t + 1). λ = 3: A − 3I = ( 0 0 0 ; −4 −4 −8 ; 0 0 0 ), rango 1, m<sub>g</sub> = 2 = m<sub>a</sub>; V<sub>3</sub> : x + y + 2z = 0 = Span((−1, 1, 0), (−2, 0, 1)). λ = −1: V<sub>−1</sub> = Span((0, 1, 0)). P = ( −1 −2 0 ; 1 0 1 ; 0 1 0 ), D = diag(3, 3, −1).",
+   "cap": [
+    33,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "gram-schmidt",
+   "titolo": "Base ortogonale/ortonormale con Gram-Schmidt",
+   "passi": [
+    "Fissare il prodotto scalare (euclideo o g<sub>S</sub>) e una base v<sub>1</sub>, …, v<sub>k</sub>.",
+    "w<sub>1</sub> = v<sub>1</sub>.",
+    "w<sub>k</sub> = v<sub>k</sub> − Σ<sub>i&lt;k</sub> (g(v<sub>k</sub>, w<sub>i</sub>)/g(w<sub>i</sub>, w<sub>i</sub>)) w<sub>i</sub>; si può moltiplicare w<sub>k</sub> per una costante.",
+    "Controllare g(w<sub>i</sub>, w<sub>j</sub>) = 0; per l'ortonormale dividere ognuno per la sua norma."
+   ],
+   "esempio_svolto": "v<sub>1</sub> = (1, 1, 0), v<sub>2</sub> = (0, 1, 1), v<sub>3</sub> = (1, 0, 1). w<sub>1</sub> = (1, 1, 0). w<sub>2</sub> = v<sub>2</sub> − (1/2)w<sub>1</sub> = (−1/2, 1/2, 1). w<sub>3</sub> = v<sub>3</sub> − (1/2)w<sub>1</sub> − ((1/2)/(3/2))w<sub>2</sub> = (2/3, −2/3, 2/3). Ortonormale: w<sub>1</sub>/√2, w<sub>2</sub>/√(3/2), w<sub>3</sub>/(2/√3).",
+   "cap": [
+    44,
+    56
+   ]
+  },
+  {
+   "id": "proiezione",
+   "titolo": "Proiezione ortogonale e distanza da un sottospazio",
+   "passi": [
+    "Trovare una base ortogonale di U (Gram-Schmidt) rispetto al prodotto dato.",
+    "pr<sub>U</sub>(v) = Σ (g(v, w<sub>i</sub>)/g(w<sub>i</sub>, w<sub>i</sub>)) w<sub>i</sub>.",
+    "Alternativa: se U<sup>⊥</sup> = Span(n) ha dimensione 1, pr<sub>U</sub>(v) = v − pr<sub>n</sub>(v).",
+    "Controllo: v − pr<sub>U</sub>(v) è ortogonale ai generatori di U. Distanza d(v, U) = ‖v − pr<sub>U</sub>(v)‖."
+   ],
+   "esempio_svolto": "v = (1, 1, 1), U = Span((1, 1, 0), (0, 1, 1)), base ortogonale w<sub>1</sub> = (1, 1, 0), w<sub>2</sub> = (−1/2, 1/2, 1). pr = (2/2)w<sub>1</sub> + (1/(3/2))w<sub>2</sub> = (2/3, 4/3, 2/3). Resto (1/3, −1/3, 1/3), ortogonale a entrambi i generatori; d(v, U) = 1/√3. Con la normale: U<sup>⊥</sup> = Span((1, −1, 1)), pr<sub>n</sub>(v) = (1/3)(1, −1, 1), stesso risultato.",
+   "cap": [
+    43,
+    44
+   ]
+  },
+  {
+   "id": "segnatura",
+   "titolo": "Definito positivo, degenere o indefinito",
+   "passi": [
+    "Scrivere la matrice simmetrica S (fuori diagonale metà dei termini misti).",
+    "det S = 0 ⟹ degenere (radicale = Ker S).",
+    "Calcolare gli autovalori di S (S simmetrica reale: sono tutti reali) e contarne i segni: tutti &gt; 0 definito positivo, tutti &lt; 0 definito negativo, segni diversi indefinito.",
+    "Alternativa: completare i quadrati in q(x) = ᵗxSx; il numero di quadrati positivi e negativi è lo stesso (invarianza, cap. 40).",
+    "2 × 2: det &lt; 0 ⟹ indefinito; det &gt; 0 e S<sub>11</sub> &gt; 0 ⟹ definito positivo."
+   ],
+   "esempio_svolto": "q = x<sup>2</sup> + 4xy + 3y<sup>2</sup>, S = ( 1 2 ; 2 3 ), det −1: indefinito; infatti q = (x + 2y)<sup>2</sup> − y<sup>2</sup> (un quadrato positivo, uno negativo). S = ( 2 1 0 ; 1 2 1 ; 0 1 2 ): p = −(t − 2)(t<sup>2</sup> − 4t + 2), autovalori 2, 2 ± √2, tutti positivi: definito positivo. La parola «segnatura» non compare nei riassunti né nelle dispense; agli appelli 2024-2026 non è mai uscita.",
+   "cap": [
+    40
+   ]
+  },
+  {
+   "id": "posizione-rette",
+   "titolo": "Posizione reciproca di due rette nello spazio",
+   "passi": [
+    "Scrivere r = P<sub>1</sub> + tv<sub>1</sub> e s = P<sub>2</sub> + uv<sub>2</sub> (da cartesiana: risolvere il sistema; direzione = n<sub>1</sub> × n<sub>2</sub>).",
+    "v<sub>1</sub> e v<sub>2</sub> proporzionali? Sì: parallele (coincidenti se P<sub>2</sub> ∈ r).",
+    "No: calcolare det(v<sub>1</sub> | v<sub>2</sub> | P<sub>2</sub> − P<sub>1</sub>). = 0: incidenti, il punto si trova risolvendo P<sub>1</sub> + tv<sub>1</sub> = P<sub>2</sub> + uv<sub>2</sub>. ≠ 0: sghembe.",
+    "Per le sghembe di solito segue la distanza (metodo distanze)."
+   ],
+   "esempio_svolto": "r : (3 + t, 1 + 3t, 2t), s : (1 − u, 1, u). v<sub>1</sub> = (1, 3, 2), v<sub>2</sub> = (−1, 0, 1) non proporzionali; P<sub>2</sub> − P<sub>1</sub> = (−2, 0, 0); det( 1 −1 −2 ; 3 0 0 ; 2 1 0 ) = −6 ≠ 0: sghembe. Invece r = t(1, 0, 0) e s = (1, 0, 0) + u(0, 1, 0) hanno det = 0: incidenti in (1, 0, 0).",
+   "cap": [
+    51,
+    57
+   ]
+  },
+  {
+   "id": "distanze",
+   "titolo": "Distanze: punto-piano, punto-retta, tra rette",
+   "passi": [
+    "Punto-piano: |ax<sub>0</sub> + by<sub>0</sub> + cz<sub>0</sub> − d| / ‖(a, b, c)‖ (equazione portata nella forma ax + by + cz − d).",
+    "Punto-retta: ‖v × (P − P<sub>0</sub>)‖ / ‖v‖.",
+    "Rette: stabilire prima la posizione. Incidenti: 0. Parallele: distanza di un punto di una dall'altra. Sghembe: |⟨P<sub>2</sub> − P<sub>1</sub>, v<sub>1</sub> × v<sub>2</sub>⟩| / ‖v<sub>1</sub> × v<sub>2</sub>‖.",
+    "Retta parallela a un piano, o due piani paralleli: distanza punto-piano di un punto qualsiasi."
+   ],
+   "esempio_svolto": "P = (2, 1, −2), π : 2x − y + z = 4: |4 − 1 − 2 − 4|/√6 = √6/2. r = (0, 1, 0) + t(1, 0, 1), s = (0, 1, 1) + u(1, 1, 0): v<sub>1</sub> × v<sub>2</sub> = (−1, 1, 1), P<sub>2</sub> − P<sub>1</sub> = (0, 0, 1), d = 1/√3.",
+   "cap": [
+    53,
+    57
+   ]
+  },
+  {
+   "id": "angoli",
+   "titolo": "Angoli tra rette e piani",
+   "passi": [
+    "Rette: direzioni v<sub>1</sub>, v<sub>2</sub>, cos ϑ = |⟨v<sub>1</sub>, v<sub>2</sub>⟩|/(‖v<sub>1</sub>‖‖v<sub>2</sub>‖).",
+    "Piani: normali n<sub>1</sub>, n<sub>2</sub>, cos ϑ = |⟨n<sub>1</sub>, n<sub>2</sub>⟩|/(‖n<sub>1</sub>‖‖n<sub>2</sub>‖).",
+    "Retta-piano: sen ϑ = |⟨v, n⟩|/(‖v‖‖n‖) (seno, perché n è perpendicolare al piano).",
+    "Il risultato è sempre in [0, π/2]; scrivere arccos o arcsen se non è un angolo noto."
+   ],
+   "esempio_svolto": "π<sub>1</sub> : x + 2y − z = 1, π<sub>2</sub> : 2x − y + z = 3: |2 − 2 − 1|/(√6·√6) = 1/6, ϑ = arccos(1/6). La retta π<sub>1</sub> ∩ π<sub>2</sub> ha direzione (1, −3, −5); con il piano x + y + z = 0: sen ϑ = |1 − 3 − 5|/(√35·√3) = 7/√105.",
+   "cap": [
+    52,
+    57
+   ]
+  }
+ ]
+}
