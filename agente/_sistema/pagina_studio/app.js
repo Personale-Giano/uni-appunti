@@ -342,7 +342,8 @@ function renderExams() {
   const mats = Object.keys(DATA.materie);
   $('#exams').innerHTML = mats.map((m, i) => {
     const d = examOf(m);
-    if (!d) return `<button class="exam empty-d" data-m="${esc(m)}" style="--c:var(--s${i % 4})" aria-label="${esc(m)}: imposta la data d'esame"><span class="nm">${esc(m)}</span><span class="cd">${IC.cal}Imposta data</span></button>`;
+    const nota = (DATA.esamiNota || {})[m];
+    if (!d) return `<button class="exam empty-d" data-m="${esc(m)}" style="--c:var(--s${i % 4})" aria-label="${esc(m)}: ${nota ? esc(nota) + '. ' : ''}imposta la data d'esame"><span class="nm">${esc(m)}</span>${nota ? `<span class="dt">${esc(nota)}</span>` : ''}<span class="cd">${IC.cal}Imposta data</span></button>`;
     const left = daysTo(d);
     const cls = left < 0 ? '' : (left <= 14 ? 'soon' : (left <= 30 ? 'mid' : ''));
     const body = left >= 0 ? `<span class="cd"><b data-count="${left}">0</b><span>${left === 1 ? 'giorno' : 'giorni'}</span></span>` : '<span class="cd"><span class="pill bad">data passata</span></span>';

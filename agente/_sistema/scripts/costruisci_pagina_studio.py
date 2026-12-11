@@ -31,8 +31,10 @@ WORD = {
     "Fondamenti Info": ["Riassunto Fondamenti Informatica.docx", "Fondamenti Info/Fondamenti Informatica.docx"],
     "Programmazione": ["Riassunto Programmazione.docx", "Programmazione/Riassunto Programmazione.docx"],
 }
-# Date d'esame scelte (AAAA-MM-GG): quelle di tutor/stato/piano_sessione.md (11 dic 2026). Emanuele le può cambiare nella pagina.
-ESAMI = {"Matematica discreta": "2027-01-19", "Fondamenti Info": "2027-01-29", "Algebra lineare": "2027-02-05", "Programmazione": "2027-02-11"}
+# Date d'esame scelte (AAAA-MM-GG): quelle di tutor/stato/piano_sessione.md (11 dic 2026: tre esami, Algebra a giugno, data MDAG estiva non ancora uscita). Emanuele le può cambiare nella pagina.
+ESAMI = {"Matematica discreta": "2027-01-19", "Fondamenti Info": "2027-01-29", "Programmazione": "2027-02-11"}
+# Materie rimandate: nota al posto della data nella scheda Esami
+ESAMI_NOTA = {"Algebra lineare": "rimandato a giugno: data non ancora uscita"}
 # Tutti gli appelli della sessione invernale (bacheca Esse3 = MyUniTo, controllata il 10 dic 2026; copia in tutor/stato/scadenze.md).
 # m = materia come in MATERIE, d = data, h = ora, i = iscrizioni (da, a), dove, nota
 APPELLI = [
@@ -476,7 +478,7 @@ def main():
     mx = max(pesi.values()) or 1
     pesi = {k: round(v / mx, 3) for k, v in pesi.items()}
     data = dict(oggi=str(date.today()), quiz=quiz, problemi=probs, cards=cards, materie=avanz, freq=freq,
-                tagTema=TAG_TEMA, priorita=PRIORITA, temi=TEMI, temiCap=capitoli_per_tema(), pesi=pesi, piano=piano(), esami=ESAMI, appelli=APPELLI, nascoste=nascoste, coperti=coperti)
+                tagTema=TAG_TEMA, priorita=PRIORITA, temi=TEMI, temiCap=capitoli_per_tema(), pesi=pesi, piano=piano(), esami=ESAMI, esamiNota=ESAMI_NOTA, appelli=APPELLI, nascoste=nascoste, coperti=coperti)
     (PAG / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     head = (PAG / "template.html").read_text(encoding="utf-8").split('<div class="app">')[0]
