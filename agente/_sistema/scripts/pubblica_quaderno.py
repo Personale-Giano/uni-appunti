@@ -234,6 +234,11 @@ def main():
     print(r.stdout.strip())
     if r.returncode:
         print(r.stderr); return 1
+    # formulario interattivo di Matematica discreta (11 dic 2026): protected/formulario/matematica-discreta.html
+    r = subprocess.run([py, "-X", "utf8", "-W", "ignore", str(SCRIPTS / "formulario_html.py"), str(dest), "--subito"], capture_output=True, text=True, encoding="utf-8")
+    print(r.stdout.strip())
+    if r.returncode:
+        print(r.stderr); return 1
     tot = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file()) / 1048576
     print(f"protected/ pronta: {tot:.1f} MB")
     # Spazi separati (Quaderni di chi fa un altro corso): contenuti in spazi_contenuti/<nome>/ con spazio.json,

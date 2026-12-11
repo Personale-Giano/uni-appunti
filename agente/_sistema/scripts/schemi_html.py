@@ -394,7 +394,9 @@ def main(argv):
                f'<button class="ib" id="theme" type="button">{IC["tema"]}</button></div></header>')
         corpo = (f'<body style="--mcl:{cl};--mcd:{cd}">{top}<div class="wrap"><nav class="side" aria-label="Argomenti"><h4>Argomenti</h4>{side}</nav>'
                  f'<main><div class="hero"><h1>Ripasso lampo</h1><p>{nsch} concetti in {len(gruppi)} argomenti: definizione in breve, punti chiave, esempio ed errore tipico. '
-                 'Cerca una parola, oppure usa il pulsante accanto alla ricerca per vedere solo le definizioni. I numeri sulle schede riaprono il capitolo del riassunto.</p></div>'
+                 'Cerca una parola, oppure usa il pulsante accanto alla ricerca per vedere solo le definizioni. I numeri sulle schede riaprono il capitolo del riassunto.</p>'
+                 + ('<p><a href="../formulario/matematica-discreta.html"><b>Apri il formulario interattivo</b></a>: formule, metodi passo passo e calcolatrici con i passaggi.</p>' if slug == "matematica-discreta" else "")
+                 + '</div>'
                  f'{sez}<p class="vuoto" id="vuoto" hidden>Nessuna scheda trovata. Prova con un\'altra parola.</p></main></div>'
                  f'<div id="lb" role="dialog" aria-label="Figura ingrandita"><img alt=""></div><script>{JS}{JS_TEMA_BTN}</script></body>')
         (base / f"{slug}.html").write_text(pagina(f"Schemi · {nome}", corpo), encoding="utf-8")
@@ -410,7 +412,11 @@ def main(argv):
            '<div class="ttl"><small>Quaderno</small><b>Schemi</b></div><span style="flex:1"></span>'
            f'<button class="ib" id="theme" type="button">{IC["tema"]}</button></div></header>'
            '<div class="idx"><h1>Schemi</h1><p>Ripasso lampo: quando stai studiando un capitolo avanzato e non ricordi un concetto passato, cercalo qui e rinfrescalo in pochi secondi.</p>'
-           f'<div class="mgrid">{cards}</div><p style="margin-top:1.6rem;font-size:.85rem">Aggiornato il {datetime.now().strftime("%d/%m/%Y")}.</p></div>'
+           f'<div class="mgrid">{cards}</div>'
+           '<h2 style="margin:2rem 0 .4rem;font-family:var(--font-display)">Formulari interattivi</h2>'
+           '<p>Formule, metodi passo passo, trappole d\'esame e strumenti di calcolo che mostrano i passaggi.</p>'
+           '<div class="mgrid"><a class="mcard" href="../formulario/matematica-discreta.html" style="--mcl:#b8302c;--mcd:#ff9188"><b>Matematica discreta</b><span>formulario · calcolatrici · «quale formula uso?»</span></a></div>'
+           f'<p style="margin-top:1.6rem;font-size:.85rem">Aggiornato il {datetime.now().strftime("%d/%m/%Y")}.</p></div>'
            f'<script>{JS_TEMA_BTN}</script></body>')
     (base / "index.html").write_text(pagina("Schemi", idx), encoding="utf-8")
     return 0
