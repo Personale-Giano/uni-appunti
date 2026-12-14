@@ -1,0 +1,12 @@
+{"nota": "Correzioni ai blocchi di fondamenti.json dopo la registrazione 2026 della lezione 30 (10 dic 2026): della prima ora l'audio è vuoto (persa), la seconda ora (trascrizioni/fondamenti_L30b_2026.txt) e la prima ora della lezione 31 (fondamenti_L31_2026.txt) parlano del flip-flop SR. 'vecchio' è una sottostringa esatta (HTML) del campo h. Nessuna evidenziazione in Fondamenti cap. 43-44 (evid_export.json del 14 dic).",
+ "correzioni": [
+  {"blocco": "cap43.1",
+   "vecchio": "(Libro §12.1. Le spiegazioni del docente vengono dalla registrazione 2025 della stessa parte, quella del 2026 non c&#x27;è ancora.)",
+   "nuovo": "(Libro §12.1. Le spiegazioni del docente vengono dalla registrazione 2025 della stessa parte: della lezione 2026 (10 dic) la prima ora, dove c&#x27;erano addizionatore seriale e macchine a stati finiti, è persa perché l&#x27;audio è vuoto. Il quiz sul ritardo viene dalla lezione dell&#x27;11 dic 2026.)"},
+  {"blocco": "cap44.1",
+   "vecchio": "(Libro §12.1. Le parti segnate «registrazione 2025» vengono dalla registrazione della stessa parte dell&#x27;anno scorso, quella del 2026 non c&#x27;è ancora.)",
+   "nuovo": "(Libro §12.1. Le parti segnate «registrazione 2025» vengono dalla registrazione della stessa parte dell&#x27;anno scorso; quelle segnate «lezione 2026» dalla seconda ora della lezione del 10 dic 2026 e dalla prima ora di quella dell&#x27;11 dic, dedicate al flip-flop SR e ai quiz di ripasso.)"},
+  {"blocco": "cap44.32",
+   "vecchio": "il che è peggio di un messaggio di errore (registrazione 2025).",
+   "nuovo": "il che è peggio di un messaggio di errore (registrazione 2025). Il flip-flop SR del libro, dopo 11 e poi 00, oscilla: si veda più avanti (lezione 2026)."}
+ ]}
