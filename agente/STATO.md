@@ -14,7 +14,7 @@ I riassunti vivono nel sito (`quaderno-privato/contenuti/<materia>.json`, https:
 La colonna «Studiati» la aggiorna il piano serale da `_sistema/evid_export.json` (le evidenziazioni le fa solo Emanuele, dal sito).
 
 ## Da riassumere
-- **Per il controllo serale (14 dic 2026, da quando il controllo copre tutte le materie):**
+- **Per il controllo settimanale (domenica sera; 14 dic 2026, da quando copre tutte le materie):**
   - Laboratorio: Lab10 «Ricorsione (parte 2)» (Moodle 10 dic) con `codice_iniziale10.zip`.
   - Fondamenti: le registrazioni 2026-27 della pagina Moodle (aggiornata il 14 dic) da confrontare con `registrazioni_mappa.txt`, più le lezioni L31-L36 del programma (§12.2-12.5, ripassi), appena ci sono le registrazioni.
   - Algebra: teorema spettrale (dispense §25) e le videolezioni 2026 collegate nelle pagine di Moodle.
