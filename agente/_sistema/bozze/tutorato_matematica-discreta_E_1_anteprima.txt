@@ -1,0 +1,68 @@
+[cap52.1 h3] Gli esercizi
+[cap52.2 p] Sono gli esercizi del quarto tutorato del canale B, sui gruppi. Usano il gruppo prodotto (capitolo 39), gli esercizi «è un gruppo?» (capitolo 42) e gli omomorfismi (capitolo 45). Servono anche argomenti che non sono ancora nei riassunti: nucleo e immagine, isomorfismi, gruppi ciclici, ordine di un elemento. Dove servono, sono enunciati in breve. I conti sono ricontrollati al calcolatore.
+[cap52.3 h3] Esercizio 1: un omomorfismo da ℤ a ℤ12 × ℤ20
+[cap52.4 p] Testo. Sia f: ℤ → ℤ12 × ℤ20, f(n) = ([3n]12, [5n]20). a) Dimostrare che f è un omomorfismo. b) Determinare nucleo e immagine. c) Determinare la controimmagine di ([6]12, [10]20) e di ([6]12, [6]20).
+[cap52.5 p] In ℤ c'è la somma; in ℤ12 × ℤ20 la somma componente per componente (capitolo 39), con neutro ([0]12, [0]20).
+[cap52.6 p] a) Idea: si confrontano le due strade del capitolo 45, usando [x + y] = [x] + [y] (capitolo 31).
+[cap52.7 p] f(n + m) = ([3n + 3m]12, [5n + 5m]20) = ([3n]12 + [3m]12, [5n]20 + [5m]20) = ([3n]12, [5n]20) + ([3m]12, [5m]20) = f(n) + f(m).
+[cap52.8 p] b) Nucleo e immagine non sono ancora nei riassunti.
+[cap52.9 p] Definizione (nucleo e immagine). Sia f: G1 → G2 un omomorfismo. Il nucleo è Ker f = { x ∈ G1 : f(x) = e2 }; l'immagine è Im f = { f(x) : x ∈ G1 }.
+[cap52.10 p] Il nucleo sono gli elementi che f «schiaccia» sul neutro; l'immagine sono i valori che f prende davvero.
+[cap52.11 p] Sono sottogruppi di G1 e di G2 (proprietà 4 e 5 del capitolo 45, con H = G1 e K = {e2}). Un omomorfismo è iniettivo se e solo se Ker f = {e1}.
+[cap52.12 p] Nucleo: f(n) = ([0]12, [0]20) vuol dire 3n ≡ 0 (mod 12) e 5n ≡ 0 (mod 20).
+[cap52.13 li] 12 | 3n ⟺ 3n = 12k ⟺ n = 4k ⟺ 4 | n;
+[cap52.14 li] 20 | 5n ⟺ 5n = 20k ⟺ n = 4k ⟺ 4 | n.
+[cap52.15 p] Quindi Ker f = 4ℤ = { n ∈ ℤ : n ≡ 0 (mod 4) }. In particolare f non è iniettiva.
+[cap52.16 p] Immagine: si scrive n = 4k + t con 0 ≤ t ≤ 3 (divisione euclidea). Allora [3n]12 = [12k + 3t]12 = [3t]12 e [5n]20 = [20k + 5t]20 = [5t]20: f(n) dipende solo da t. Con t = 0, 1, 2, 3:
+[cap52.17 p] Im f = { ([0], [0]), ([3], [5]), ([6], [10]), ([9], [15]) },
+[cap52.18 p] 4 elementi sui 240 di ℤ12 × ℤ20: f non è suriettiva.
+[cap52.19 p] c) Si risolvono le due congruenze e si mettono insieme.
+[cap52.20 li] ([6]12, [10]20): 3n ≡ 6 (mod 12) ⟺ 12 | 3n − 6 ⟺ 4 | n − 2, cioè n ≡ 2 (mod 4); 5n ≡ 10 (mod 20) ⟺ 4 | n − 2, la stessa condizione. f−1 = { 2 + 4k : k ∈ ℤ }.
+[cap52.21 li] ([6]12, [6]20): la prima dà n = 2 + 4k; nella seconda 5(2 + 4k) = 10 + 20k ≡ 10 (mod 20), e 10 ≢ 6. f−1 = ∅. Si vede anche subito: 5n è multiplo di 5, e 5n − 6 non può essere multiplo di 20 (sarebbe multiplo di 5, quindi 5 | 6).
+[cap52.22 p] Il primo risultato era prevedibile: ([6], [10]) = f(2) sta nell'immagine (t = 2), e la controimmagine è 2 + Ker f. Il secondo elemento non sta nell'immagine, quindi la controimmagine è vuota.
+[cap52.23 p] Trappola d'esame: da 3n ≡ 6 (mod 12) non si ottiene n ≡ 2 (mod 12): dividendo per 3 si divide anche il modulo (capitolo 51, esercizio 3).
+[cap52.24 h3] Esercizio 2: quali coppie di gruppi sono isomorfe
+[cap52.25 p] Testo. Quali coppie sono formate da gruppi isomorfi (tutti con la somma)? a) ℤ20 e ℤ4 × ℤ5; b) ℤ7 e ℤ4 × ℤ3; c) ℤ12 e ℤ2 × ℤ6; d) ℤ12 e ℤ3 × ℤ4.
+[cap52.26 p] Isomorfismi e gruppi ciclici non sono ancora nei riassunti.
+[cap52.27 p] Definizione (isomorfismo). Un omomorfismo f: G1 → G2 biiettivo si dice isomorfismo; G1 e G2 si dicono isomorfi, G1 ≅ G2. Un omomorfismo iniettivo si dice monomorfismo, uno suriettivo epimorfismo.
+[cap52.28 p] Due gruppi isomorfi sono lo stesso gruppo con gli elementi chiamati in un altro modo: la biiezione traduce anche le operazioni.
+[cap52.29 p] Definizione (gruppo ciclico). Un gruppo G è ciclico se esiste g ∈ G tale che ogni elemento di G è una potenza gk, k ∈ ℤ (in notazione additiva, un multiplo kg). Si scrive G = ⟨g⟩ e g si dice generatore.
+[cap52.30 p] Partendo da un solo elemento e ripetendo l'operazione (e il suo inverso) si ottiene tutto il gruppo.
+[cap52.31 p] Un gruppo ciclico è abeliano, perché ga gb = ga+b = gb ga. ℤn è ciclico con generatore [1]: [1] + [1] + … + [1] (k volte) = [k]. Più in generale [a] genera ℤn se e solo se MCD(a, n) = 1.
+[cap52.32 p] Il risultato che si usa è questo.
+[cap52.33 p] Proposizione. ℤn × ℤm ≅ ℤnm se e solo se MCD(n, m) = 1.
+[cap52.34 p] Il prodotto di due ℤ è ancora un ℤ solo quando i due moduli sono coprimi.
+[cap52.35 p] Perché è vera, in breve:
+[cap52.36 li] Se MCD(n, m) = 1, la funzione [k]nm ↦ ([k]n, [k]m) del capitolo 35 è biiettiva e rispetta la somma (come il prodotto): è un isomorfismo.
+[cap52.37 li] Se d = MCD(n, m) > 1, sia L = nm/d, multiplo sia di n sia di m e minore di nm. Per ogni (a, b) ∈ ℤn × ℤm si ha L · (a, b) = ([La]n, [Lb]m) = (0, 0). In ℤnm invece L · [1] = [L] ≠ [0]. Se f fosse un isomorfismo, f([L]) = L · f([1]) = (0, 0) = f([0]) con [L] ≠ [0], contro l'iniettività.
+[cap52.38 p] Risposte:
+[cap52.39 li] a) MCD(4, 5) = 1: sì, ℤ20 ≅ ℤ4 × ℤ5.
+[cap52.40 li] b) No, ma per un motivo più semplice: ℤ7 ha 7 elementi e ℤ4 × ℤ3 ne ha 12. Non c'è nemmeno una biiezione. (ℤ4 × ℤ3 è isomorfo a ℤ12, non a ℤ7.)
+[cap52.41 li] c) MCD(2, 6) = 2: no. Concretamente, 6 · (a, b) = (0, 0) per ogni (a, b) ∈ ℤ2 × ℤ6, mentre in ℤ12 si ha 6 · [1] = [6] ≠ [0].
+[cap52.42 li] d) MCD(3, 4) = 1: sì, ℤ12 ≅ ℤ3 × ℤ4.
+[cap52.43 p] Trappola d'esame: in c) ℤ12 e ℤ2 × ℤ6 hanno lo stesso numero di elementi e sono entrambi abeliani, ma non sono isomorfi. Contare gli elementi serve solo a escludere (come in b), non a concludere.
+[cap52.44 p] Attenzione: negli appunti del tutorato anche b) è risolto con la proposizione; ma la proposizione confronta ℤn × ℤm con ℤnm, e qui 7 ≠ 4 · 3. Il motivo giusto è il numero di elementi.
+[cap52.45 h3] Esercizio 3: il gruppo ℝ× × ℝ con (a, b) * (c, d) = (ac, ad + b)
+[cap52.46 p] Testo. In G = ℝ× × ℝ (prima coordinata reale non nulla) si definisce (a, b) * (c, d) = (ac, ad + b). a) Calcolare ((1, 0) * (1/2, −3)) * (2, 6). b) Dimostrare che (G, *) è un gruppo non abeliano.
+[cap52.47 p] È la stessa operazione dell'esercizio d'esame su ℤ5× × ℤ5 (capitolo 42), ma sui reali; lì era dato che fosse un gruppo, qui va dimostrato con il metodo del capitolo 42.
+[cap52.48 p] a) (1, 0) * (1/2, −3) = (1/2, 1 · (−3) + 0) = (1/2, −3); poi (1/2, −3) * (2, 6) = (1, (1/2) · 6 − 3) = (1, 0). Si scoprirà in b) che (1, 0) è il neutro: il primo prodotto non cambia nulla, e (1/2, −3) e (2, 6) sono uno l'inverso dell'altro.
+[cap52.49 p] b) Le quattro condizioni.
+[cap52.50 li] Chiusura: se a ≠ 0 e c ≠ 0, allora ac ≠ 0, e ad + b ∈ ℝ. Quindi (ac, ad + b) ∈ ℝ× × ℝ.
+[cap52.51 li] Associatività: ((a, b) * (c, d)) * (e, f) = (ac, ad + b) * (e, f) = (ace, acf + ad + b); (a, b) * ((c, d) * (e, f)) = (a, b) * (ce, cf + d) = (ace, a(cf + d) + b) = (ace, acf + ad + b). Sono uguali.
+[cap52.52 li] Neutro (1, 0): (a, b) * (1, 0) = (a, a · 0 + b) = (a, b) e (1, 0) * (a, b) = (a, 1 · b + 0) = (a, b).
+[cap52.53 li] Inverso: da (a, b) * (c, d) = (ac, ad + b) = (1, 0) si ricava c = 1/a e d = −b/a, che esistono perché a ≠ 0. Controllo nell'altro ordine: (1/a, −b/a) * (a, b) = (1, b/a − b/a) = (1, 0). Quindi (a, b)−1 = (1/a, −b/a).
+[cap52.54 li] Non abeliano: basta una coppia che non commuta. (2, 0) * (1, 1) = (2, 2 · 1 + 0) = (2, 2), mentre (1, 1) * (2, 0) = (2, 1 · 0 + 1) = (2, 1).
+[cap52.55 p] Dunque (G, *) è un gruppo non abeliano.
+[cap52.56 p] Trappola d'esame: la chiusura qui dipende da a ≠ 0: in ℝ × ℝ la coppia (0, b) non ha inverso (servirebbe 0 · c = 1). Per lo stesso motivo il controesempio alla commutatività va scelto con prime coordinate diverse da 0.
+[cap52.57 p] Attenzione: negli appunti del tutorato la chiusura è scritta «∈ ℝ × ℝ» (va ℝ× × ℝ, con il motivo ac ≠ 0) e il controesempio usa (0, b) e (0, 0), che non stanno in G. Il controesempio corretto è quello sopra.
+[cap52.58 h3] Esercizio 4: g7 = g−5, quanti elementi ha ⟨g⟩?
+[cap52.59 p] Testo. Sia G un gruppo e g ∈ G con g7 = g−5. Solo uno di questi valori è possibile per |⟨g⟩|: 3, 15, 7, 18, 24. Quale?
+[cap52.60 p] L'ordine di un elemento non è ancora nei riassunti; è il periodo del capitolo 51 (esercizio 6), in un gruppo qualsiasi.
+[cap52.61 p] Definizione (ordine di un elemento). Sia g ∈ G. Se esiste m > 0 con gm = e, il minimo di questi m si dice ordine (o periodo) di g. ⟨g⟩ = { gk : k ∈ ℤ } è il sottogruppo generato da g.
+[cap52.62 p] L'ordine è dopo quanti passi g torna al neutro, come il periodo di una permutazione nel capitolo 18.
+[cap52.63 p] Due fatti, se g ha ordine m:
+[cap52.64 li] gk = e se e solo se m | k. Infatti, diviso k = qm + r con 0 ≤ r < m, gk = (gm)q gr = gr, e gr = e con r < m forza r = 0.
+[cap52.65 li] |⟨g⟩| = m: le potenze e, g, …, gm−1 sono distinte, e dopo si ripetono.
+[cap52.66 p] Idea: da g7 = g−5 si ricava una potenza di g uguale a e.
+[cap52.67 p] Moltiplicando per g5: g12 = g−5 g5 = e. Quindi l'ordine di g divide 12, e |⟨g⟩| ∈ {1, 2, 3, 4, 6, 12}. Tra 3, 15, 7, 18, 24 solo 3 divide 12. Esiste davvero: in ℤ3 con g = [1] la condizione 7 · [1] = −5 · [1] vale, perché 7 − (−5) = 12 ≡ 0 (mod 3).
+[cap52.68 p] Trappola d'esame: 24 è multiplo di 12, ma non va: se l'ordine fosse 24, g12 non sarebbe e. Conta che l'ordine divida 12, non il contrario.
