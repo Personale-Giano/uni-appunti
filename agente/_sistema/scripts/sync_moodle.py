@@ -167,7 +167,10 @@ def main():
                         for parte in (cont.get("filepath") or "/").strip("/").split("/"):
                             if parte:
                                 dest = dest / pulito(parte, 70)
-                        dest = dest / pulito(cont["filename"], 120)
+                        nome_file = cont["filename"]
+                        if "." not in nome_file[-6:] and cont.get("mimetype") == "application/pdf":
+                            nome_file += ".pdf"
+                        dest = dest / pulito(nome_file, 120)
                         riga = {"corso": c["fullname"], "sezione": sez.get("name", ""), "modulo": mod.get("name", ""),
                                 "file": cont["filename"], "mb": round((cont.get("filesize") or 0) / 1e6, 2),
                                 "percorso": str(dest.relative_to(AGENTE)).replace("\\", "/")}
