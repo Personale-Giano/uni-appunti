@@ -14,6 +14,11 @@ I riassunti vivono nel sito (`quaderno-privato/contenuti/<materia>.json`, https:
 La colonna «Studiati» la aggiorna il piano serale da `_sistema/evid_export.json` (le evidenziazioni le fa solo Emanuele, dal sito).
 
 ## Da riassumere
+- **Per il controllo serale (14 dic 2026, da quando il controllo copre tutte le materie):**
+  - Laboratorio: Lab10 «Ricorsione (parte 2)» (Moodle 10 dic) con `codice_iniziale10.zip`.
+  - Fondamenti: le registrazioni 2026-27 della pagina Moodle (aggiornata il 14 dic) da confrontare con `registrazioni_mappa.txt`, più le lezioni L31-L36 del programma (§12.2-12.5, ripassi), appena ci sono le registrazioni.
+  - Algebra: teorema spettrale (dispense §25) e le videolezioni 2026 collegate nelle pagine di Moodle.
+  - Programmazione: eventuali slide dopo la 12A e le registrazioni Webex, per integrare i capitoli scritti dalle sole slide.
 - **Mate L17 (19 nov)**: FATTA il 23 nov **solo dal libro** (Mori cap. 7, pp. 131-138 e 142-143; note in `fonti_testo/Matematica discreta/libro_Mori_congruenze_note.md`): cap. 56 congruenza come equivalenza e classi resto, 57 operazioni ben definite (tabelle ℤ₄, ℤ₅, ℤ₆), 58 classi invertibili e inverso con Bézout. Revisionati e pubblicati. Niente registrazione né appunti: quando arrivano gli appunti del docente (perm7?) confrontare e aggiungere con inserisci_blocchi_sito.py. Il libro chiede N ≥ 2 (il cap. 54 dice n > 0).
 - **Fondamenti L23 2026** (20 nov): FATTA il 23 nov. Registrazione `audio/fondamenti_L23_2026.mp4` confrontata con i cap. 45-48: 42 blocchi nuovi «(lezione 2026)» (relazione inversa, composizione con la convenzione RS del docente contro R₂∘R₁ del libro, esercizio sulla funzione caratteristica, taxi, ricorrenza e monotonia) e 13 correzioni alle frasi «solo registrazione 2025» (`bozze/fondamenti_integrazione_L23_2026.md`, `fondamenti_correzioni_L23_2026.json`), revisionati e pubblicati. Le stringhe (cap. 48), le sottosequenze e Σ/Π sono rimandate alla lezione 24: quando c'è la registrazione 2026, confrontare.
 - **Foto della lavagna citate negli appunti di Algebra** (9 nov 11:59 e 12:48/49, 16 nov 10:18, 18 nov 12:52): da chiedere a Emanuele; l'esempio finale del 18 nov è solo lì.
