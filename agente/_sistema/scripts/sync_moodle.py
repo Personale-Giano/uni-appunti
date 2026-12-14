@@ -183,6 +183,14 @@ def main():
                                 errori.append(f"{cont['filename']}: {e}"); continue
                             stato["file"][k] = {"firma": firma, "percorso": riga["percorso"], "quando": time.strftime("%Y-%m-%d %H:%M")}
                         (cambiati if prima else nuovi).append(riga)
+                        # pagine HTML (es. «Registrazione delle lezioni» di Fondamenti): estrai i link Webex nuovi
+                        if not solo_elenco and dest.suffix.lower() in (".html", ".htm") and dest.exists():
+                            testo_html = dest.read_text(encoding="utf-8", errors="ignore")
+                            for url in dict.fromkeys(re.findall(r'https://unito\.webex\.com/[^"\'<>\s]+', testo_html)):
+                                kw = f"{nome}|webex|{url}"
+                                if kw not in stato["link"]:
+                                    stato["link"][kw] = url
+                                    link_nuovi.append(f"[{c['fullname']}] {mod.get('name', '')} (dentro {cont['filename']}): {url}")
             # annunci e forum
             try:
                 forum = s.ws("mod_forum_get_forums_by_courses", courseids=[c["id"]])
