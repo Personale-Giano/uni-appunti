@@ -4,3 +4,8 @@
 /_sistema/video/cache_audio/
 /_sistema/video/qa/
 __pycache__/
+
+# Specchio automatico di Moodle e tutorato (sync_moodle.py): materiale dei corsi, mai nel repo pubblico
+/_sistema/fonti/_moodle/
+/_sistema/moodle_sync_stato.json
+/_sistema/moodle_sync_ultimo.md
