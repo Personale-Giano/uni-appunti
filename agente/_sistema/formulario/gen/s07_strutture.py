@@ -3,7 +3,7 @@ import sympy as sp
 from sympy.ntheory import n_order
 
 # ===================== 11. STRUTTURE ALGEBRICHE =====================
-S = sezione("strutture", "Strutture algebriche e gruppi", "∗", [36, 37, 38, 39, 40, 41, 42, 43, 44, 45])
+S = sezione("strutture", "Strutture algebriche e gruppi", "∗", [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 53, 54, 56])
 
 V(S, "str-struttura", "definizione", "Struttura algebrica e chiusura",
   "(X, ∗) con ∗ : X × X → X. Prima di tutto si controlla la <b>chiusura</b>: x, y ∈ X ⟹ x ∗ y ∈ X. Senza chiusura non è nemmeno una struttura.",
@@ -161,15 +161,15 @@ V(S, "str-sottogruppi-s3", "esempio", "Tutti i sottogruppi di S₃",
 check("generato", sorted({pow(3, k, 13) for k in range(12)}) == [1, 3, 9] and n_order(3, 13) == 3)
 V(S, "str-generato", "definizione", "Sottogruppo generato e periodo di un elemento",
   "⟨g⟩ = {g<sup>k</sup> : k ∈ ℤ} è il più piccolo sottogruppo che contiene g; se g ha periodo p, ⟨g⟩ = {e, g, …, g<sup>p−1</sup>} ha p elementi. "
-  "Un gruppo è <b>ciclico</b> se G = ⟨g⟩ per qualche g (un generatore). Il periodo di g divide |G|. (Nei riassunti c'è il caso dei cicli; il caso generale esce agli esami.)",
-  [44], 3, ["sottogruppi", "periodo"], formula="|⟨g⟩| = per(g)",
+  "Un gruppo è <b>ciclico</b> se G = ⟨g⟩ per qualche g (un generatore). Il periodo di g divide |G| (se G è finito).",
+  [54], 3, ["sottogruppi", "periodo"], formula="|⟨g⟩| = per(g)",
   esempio="⟨(1 2 3)⟩ = {id, (1 2 3), (1 3 2)}; ⟨[3]⟩ in ℤ<sub>13</sub><sup>×</sup> = {[1], [3], [9]}.")
 
 per_add = lambda a_, N: next(m for m in range(1, N + 1) if (m * a_) % N == 0)
 check("periodo additivo", per_add(35, 97) == 97 and per_add(4, 6) == 3 and all(per_add(a_, N) == N // gcd(a_, N) for N in range(2, 30) for a_ in range(1, N)))
 V(S, "str-periodo-additivo", "formula", "Periodo in (ℤ_N, +)",
-  "In notazione additiva il periodo di [a] è il minimo m &gt; 0 con m · [a] = [0]. [a] genera ℤ<sub>N</sub> ⟺ MCD(a, N) = 1. (Non nei riassunti; esce agli esami.)",
-  [37, 41], 2, ["periodo"], formula="per([a]) in (ℤ<sub>N</sub>, +) = N / MCD(a, N)",
+  "In notazione additiva il periodo di [a] è il minimo m &gt; 0 con m · [a] = [0]. [a] genera ℤ<sub>N</sub> ⟺ MCD(a, N) = 1.",
+  [54], 2, ["periodo"], formula="per([a]) in (ℤ<sub>N</sub>, +) = N / MCD(a, N)",
   esempio="[35] in ℤ<sub>97</sub>: periodo 97 (in ℤ<sub>97</sub><sup>×</sup> invece 3). [4] in ℤ<sub>6</sub>: 6/2 = 3.")
 
 pot2 = [pow(2, k, 11) for k in range(1, 11)]
@@ -177,7 +177,7 @@ gens = sorted(a_ for a_ in range(1, 11) if n_order(a_, 11) == 10)
 check("generatori Z11x", pot2 == [2, 4, 8, 5, 10, 9, 7, 3, 6, 1] and gens == [2, 6, 7, 8] == sorted(pow(2, k, 11) for k in (1, 3, 7, 9)))
 V(S, "str-generatori", "esempio", "Generatori di un gruppo ciclico",
   "Se G = ⟨g⟩ ha ordine n, i generatori sono le potenze g<sup>k</sup> con MCD(k, n) = 1: sono φ(n).",
-  [51], 2, ["periodo"],
+  [54], 2, ["periodo"],
   esempio="ℤ<sub>11</sub><sup>×</sup>: le potenze di 2 sono 2, 4, 8, 5, 10, 9, 7, 3, 6, 1, quindi [2] genera e il gruppo è ciclico; i generatori sono 2<sup>1</sup>, 2<sup>3</sup>, 2<sup>7</sup>, 2<sup>9</sup>, cioè [2], [8], [7], [6].")
 
 V(S, "str-omomorfismo", "definizione", "Omomorfismo",
@@ -198,8 +198,8 @@ check("nucleo immagine", ker30 == list(range(0, 30, 3)) and im30 == [1, 2, 4] an
       and all(pow(2, (a_ + b_) % 30, 7) == pow(2, a_, 7) * pow(2, b_, 7) % 7 for a_ in range(30) for b_ in range(30)))
 V(S, "str-nucleo", "teorema", "Nucleo e immagine",
   "ker f = {x ∈ G<sub>1</sub> : f(x) = e<sub>2</sub>} ≤ G<sub>1</sub>; Im f ≤ G<sub>2</sub>. f è iniettiva ⟺ ker f = {e<sub>1</sub>}. Se G<sub>1</sub> è finito, |G<sub>1</sub>| = |ker f| · |Im f|. "
-  "Ogni controimmagine f<sup>−1</sup>(y) è vuota oppure un laterale di ker f. (Non ancora nei riassunti; esce spesso nei problemi.)",
-  [45], 3, ["omomorfismi"], formula="|G<sub>1</sub>| = |ker f| · |Im f|",
+  "Ogni controimmagine f<sup>−1</sup>(y) è vuota oppure un laterale di ker f.",
+  [53], 3, ["omomorfismi"], formula="|G<sub>1</sub>| = |ker f| · |Im f|",
   esempio="f : ℤ<sub>30</sub> → ℤ<sub>7</sub><sup>×</sup>, [a] ↦ [2<sup>a</sup>]: ker f = {[0], [3], …, [27]} (10 elementi), Im f = {[1], [2], [4]}; 30 = 10 · 3. "
           "f : ℤ → ℤ<sub>12</sub> × ℤ<sub>20</sub>, n ↦ ([3n], [5n]): ker f = 4ℤ e Im f ha 4 elementi.")
 
@@ -211,10 +211,38 @@ V(S, "str-omo-ben-definito", "trappola", "Omomorfismi da ℤ_m: prima la buona d
   [45, 50], 3, ["omomorfismi", "ben definita"])
 
 V(S, "str-isomorfismo", "definizione", "Isomorfismo",
-  "Omomorfismo biiettivo. Gruppi isomorfi hanno la stessa struttura: stesso ordine, stessa commutatività, stessi periodi. Un gruppo ciclico di ordine n è isomorfo a ℤ<sub>n</sub> tramite [k] ↦ g<sup>k</sup>. "
-  "(Non nei riassunti; esce agli esami.)",
-  [39, 42], 2, ["omomorfismi"],
+  "Omomorfismo biiettivo. Gruppi isomorfi hanno la stessa struttura: stesso ordine, stessa commutatività, stessi periodi. Un gruppo ciclico di ordine n è isomorfo a ℤ<sub>n</sub> tramite [k] ↦ g<sup>k</sup>.",
+  [53, 54], 2, ["omomorfismi"],
   esempio="ℤ<sub>3</sub> → ⟨[3]⟩ ⊆ ℤ<sub>13</sub><sup>×</sup>, [k] ↦ [3]<sup>k</sup>. ℤ<sub>6</sub> ≅ ℤ<sub>2</sub> × ℤ<sub>3</sub>. Il prodotto diretto ℤ<sub>5</sub><sup>×</sup> × ℤ<sub>5</sub> non è isomorfo alla versione con (ac, ad + b): uno è abeliano, l'altro no.")
+
+check("periodo potenza", all(per_add(k, d) == d // gcd(d, k) for d in range(2, 30) for k in range(1, d)) and 10 // gcd(10, 4) == 5)
+V(S, "str-periodo-potenza", "formula", "Periodo di una potenza",
+  "Se x ha periodo d, x<sup>k</sup> ha periodo d / MCD(d, k). In un gruppo ciclico di ordine n i generatori sono le x<sup>k</sup> con MCD(n, k) = 1.",
+  [54], 3, ["periodo"], formula="per(x<sup>k</sup>) = per(x) / MCD(per(x), k)",
+  esempio="per(x) = 10: x<sup>4</sup> ha periodo 5; i generatori sono x, x<sup>3</sup>, x<sup>7</sup>, x<sup>9</sup>.")
+
+V(S, "str-ciclici", "teorema", "Classificazione dei gruppi ciclici",
+  "Un gruppo ciclico infinito è isomorfo a ℤ, uno con N elementi è isomorfo a ℤ<sub>N</sub> ([m] ↦ x<sup>m</sup>). Ogni ciclico è abeliano; ogni gruppo di ordine primo è ciclico.",
+  [54], 3, ["ciclico", "omomorfismi"], formula="G = ⟨x⟩, |G| = N ⟹ G ≅ ℤ<sub>N</sub>",
+  esempio="ℤ<sub>19</sub><sup>×</sup> ≅ ℤ<sub>18</sub> con [n] ↦ [2<sup>n</sup>].")
+
+check("Z8x non ciclico", all((a * a) % 8 == 1 for a in (1, 3, 5, 7)))
+V(S, "str-trap-non-ciclici", "trappola", "Abeliano non vuol dire ciclico",
+  "Non sono ciclici: ℤ × ℤ, (ℝ, +), ℤ<sub>2</sub> × ℤ<sub>2</sub>, ℤ<sub>8</sub><sup>×</sup> (ogni elemento ha quadrato [1]), S<sub>n</sub> per n ≥ 3.",
+  [54, 56], 2, ["ciclico"])
+
+check("prodotto ciclico", all((max(lcm(N // gcd(a_, N), M // gcd(b_, M)) for a_ in range(N) for b_ in range(M)) == N * M) == (gcd(N, M) == 1)
+                              for N in range(2, 9) for M in range(2, 9)))
+V(S, "str-prodotto-ciclico", "teorema", "Quando un prodotto è ciclico",
+  "ℤ<sub>N</sub> × ℤ<sub>M</sub> è ciclico ⟺ MCD(N, M) = 1, e allora è isomorfo a ℤ<sub>NM</sub> con [a] ↦ ([a], [a]). ℤ × ℤ e ℤ × ℤ<sub>N</sub> (N ≥ 2) non sono ciclici. "
+  "Il periodo di una coppia è il mcm dei periodi.",
+  [56], 3, ["ciclico", "periodo"], formula="per((a, b)) = mcm(per(a), per(b))",
+  esempio="ℤ<sub>3</sub> × ℤ<sub>5</sub> ≅ ℤ<sub>15</sub>; ℤ<sub>2</sub> × ℤ<sub>6</sub> non è isomorfo a ℤ<sub>12</sub>.")
+
+V(S, "str-omo-ciclico", "teorema", "Omomorfismi da un gruppo ciclico",
+  "f : ⟨x⟩ → H è determinato da h = f(x): f(x<sup>k</sup>) = h<sup>k</sup>. Se per(x) = N, serve h<sup>N</sup> = e; se per(x) = ∞ ogni h va bene.",
+  [54], 2, ["omomorfismi", "ciclico"],
+  esempio="ℤ<sub>4</sub> → ℤ: solo quello nullo. ℤ<sub>4</sub> → ℤ<sub>6</sub>: [1] va in [0] o in [3].")
 
 V(S, "str-centralizzatore", "esempio", "Dimostrare che è un sottogruppo: il centralizzatore",
   "G = {τ ∈ S<sub>n</sub> : τσ = στ} (esame del 18 gennaio 2024). i) id ∈ G. ii) Da τ<sub>2</sub>σ = στ<sub>2</sub> segue στ<sub>2</sub><sup>−1</sup> = τ<sub>2</sub><sup>−1</sup>σ, quindi "

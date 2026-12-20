@@ -2,12 +2,12 @@
 
 Fonte: video della registrazione Webex del 3 dic 2025 linkata su Moodle per L25, file `audio/algebra_L25_2025.mp4` (96 min 47 s, 1920×1080). Il video comincia con lo schermo nero (00:00); a 00:20 il titolo e il «Prev» sono già scritti nel pannello in alto a sinistra. Finisce a 96:47 subito dopo il quadratino di fine dimostrazione della Prop. «U T-invariante ⟹ U⊥ T-invariante», senza saluti visibili (a 96:45 il docente è davanti alla lavagna).
 **La pausa è tagliata dal video**: nel fotogramma di 51:42 il docente ha il maglione scuro e in alto a destra c'è ancora il pannello «D'altra parte, dato g …»; in quello di 51:44 ha una maglietta blu e i due pannelli di destra sono vuoti. Fotogrammi ogni 2 s da 51:40 a 52:00 per localizzare il taglio.
-**Trascrizione audio:** `trascrizioni/algebra_L25_2025.txt` **non disponibile** quando le lavagne sono state finite (14 dic 2026: per Algebra 2025 in `trascrizioni/` ci sono solo L5 – L21). Per questo nel file non ci sono note [a voce]: vanno aggiunte dopo, con la trascrizione.
+**Trascrizione audio:** `trascrizioni/algebra_L25_2025.txt`, non disponibile quando le lavagne sono state lette (14 dic 2026); le note [a voce] sono state aggiunte il 20 dic 2026, raccolte in fondo al file.
 Fotogrammi estratti ogni 20 s (**291**, da 00:00 a 96:40), in una cartella temporanea. **Sono stati letti tutti i 291 fotogrammi**, in 73 tavole di 4 fotogrammi consecutivi ridotti a 960×540 (l'ultima, 96:00 – 96:40, con 3), controllando per ogni pannello l'ultimo stato prima di cancellazioni e scorrimenti. Ritagli ingranditi a piena risoluzione per le scritte piccole ai fotogrammi (mm:ss) 02:20, 06:20 (due), 10:20, 18:20, 25:00, 30:40, 37:00, 40:40 (due), 45:00, 48:00, 49:00, 55:20, 58:00, 60:00, 61:00, 69:40, 70:00, 75:00, 76:00, 82:00, 90:20 e 96:40; fotogrammi aggiuntivi ogni 2 s da 51:40 a 52:00 (pausa) e a 96:45 (ultimo stato). **Inquadratura** larga e fissa per tutta la lezione (4 pannelli interi); il proiettore appeso copre sempre l'angolo in alto a destra del pannello in alto a sinistra (lì cadono la fine del titolo e la colonna «PRODOTTI SCALARI» del Prev, lette quando il pannello è stato fatto scorrere in basso).
 
 Convenzioni (come per L19 – L24):
 - I tempi senza altra indicazione sono quelli dei fotogrammi (mm:ss).
-- **[a voce]**: nessuna in questo file (trascrizione assente, vedi sopra).
+- **[a voce]**: detto e non scritto; sono nella sezione in fondo.
 - **[verifica]** indica un controllo fatto a posteriori con SymPy, non presente in lezione.
 - «( a b ; c d )» indica la matrice con righe (a b) e (c d), «( a ; b )» il vettore colonna. Il coniugato è scritto con la sopralineatura alla lavagna: qui z̄ per i singoli simboli e conj(…) per le espressioni lunghe. ᵗv è il trasposto.
 - Il prodotto hermitiano alla lavagna è **g(v, w)** (come i prodotti scalari in L21 – L23); il prodotto hermitiano euclideo è scritto **⟨u, v⟩**. Le basi ortonormali sono abbreviate «ON» o «B on».
@@ -222,5 +222,17 @@ g(Tv, u) = g(v, Tu) = 0   ▨
 - Le scritte piccole nei disegni dell'Es. 1 (( ½ ; ½ ) = T( 0 ; ½ )), lette nel ritaglio a 90:20.
 - In basso nel pannello dell'Es. 1 restano tracce di una scritta vecchia mal cancellata (≈ «10 giugn…»), estranea alla lezione.
 
-## Note sulla trascrizione audio
-Trascrizione non disponibile al momento della stesura (14 dic 2026): mancano tutte le note [a voce], in particolare per: il significato di «LEZIONE −1», il commento iniziale alla tabella delle corrispondenze (01:00 – 01:40), il «1 e ½» sotto SESQUILINEARE, l'eventuale risultato a voce dell'esempio ⟨u, v⟩ (4 − i), la parte parlata senza scrivere a 12:20 – 13:20 (gesti, dopo «sesquilineare»), la motivazione della Prop. «autoaggiunto ⟺ hermitiana in base ON» (non dimostrata alla lavagna), il senso del disegno dell'Es. 1 e la conferma dell'orario della pausa.
+## Note dalla trascrizione audio (aggiunte il 20 dic 2026)
+Da `trascrizioni/algebra_L25_2025.txt` (Whisper; i tempi sono quelli dell'audio, pausa tagliata).
+- **[a voce] 00:00** La lezione prepara il «grande finale del corso», il teorema spettrale: il «−1» del titolo indica la penultima lezione.
+- **[a voce] 11:48 – 14:15** Motivazione della proprietà ③: i prodotti scalari definiti positivi, su cui si basa la geometria, hanno senso perché ℝ è un campo ordinato; ℂ non lo è, quindi si vuole almeno g(v, v) reale.
+- **[a voce] 15:54** Con un prodotto hermitiano definito positivo restano valide (quasi) tutte le proprietà di norma e distanza del caso reale.
+- **[a voce] 11:13** Sesquilineare: «una volta e mezza».
+- **[a voce] 21:00 – 22:47** Il risultato di ⟨u, v⟩ non viene detto neppure a voce.
+- **[a voce] 52:23** Le due corrispondenze matrice hermitiana ⟷ prodotto sono una l'inversa dell'altra (solo enunciato).
+- **[a voce] 01:05:10** Gli endomorfismi autoaggiunti compaiono in fisica, chimica e compressione dati; «saranno il cuore» del teorema spettrale.
+- **[a voce] 01:08:46** «Autoaggiunto ⟺ hermitiana in base ON» non viene dimostrata.
+- **[a voce] 01:15:26** La base ortonormale è «essenziale».
+- **[a voce] 01:28:19 – 01:30:04** T(x, y) = (x + y, y) inclina il piano come una risma di carta; «si può verificare» che l'asse x è l'unico sottospazio invariante (si intende: l'unica retta).
+- **[a voce] 01:30:04** Altro esempio generale di sottospazi invarianti: gli autospazi.
+- **[a voce] 01:35:53** La Prop. «U⊥ è T-invariante» serve per dimostrare il teorema spettrale la volta dopo.

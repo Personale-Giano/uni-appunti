@@ -2066,10 +2066,11 @@
      "id": "cong-lineare",
      "tipo": "teorema",
      "titolo": "Congruenze lineari",
-     "testo": "ax ≡ b (mod N), d = MCD(a, N): ci sono soluzioni <b>se e solo se d | b</b>, e in tal caso sono <b>d classi</b> modulo N. Si divide tutto, <b>modulo compreso</b>, per d; si moltiplica per l'inverso di a/d modulo N/d; si riportano le soluzioni modulo N aggiungendo N/d. <i>Visto al tutorato</i>.",
+     "testo": "ax ≡ b (mod N), d = MCD(a, N): ci sono soluzioni <b>se e solo se d | b</b>, e in tal caso sono <b>d classi</b> modulo N. Si divide tutto, <b>modulo compreso</b>, per d; si moltiplica per l'inverso di a/d modulo N/d; si riportano le soluzioni modulo N aggiungendo N/d.",
      "formula": "x ≡ (a/d)<sup>−1</sup> · (b/d)  (mod N/d)",
      "esempio": "12x ≡ 16 (mod 500): d = 4, 3x ≡ 4 (mod 125), x ≡ 42 · 4 ≡ 43: x ∈ {43, 168, 293, 418}. 6x ≡ 3 (mod 500): 2 ∤ 3, nessuna. 18x ≡ 6 (mod 33): x ∈ {4, 15, 26}.",
      "cap": [
+      57,
       51
      ],
      "esame": 3,
@@ -2084,6 +2085,7 @@
      "titolo": "Dividere anche il modulo e contare le classi",
      "testo": "Dividendo per d si divide anche il modulo: altrimenti si trova una sola soluzione e se ne perdono d − 1. Tornando modulo N si aggiunge N/d: 12x ≡ 16 (mod 140) dà x ≡ 13 (mod 35), cioè 13, 48, 83, 118 (la tutor scrive 87 e 122).",
      "cap": [
+      57,
       51
      ],
      "esame": 3,
@@ -2097,10 +2099,11 @@
      "id": "cong-sistemi",
      "tipo": "metodo",
      "titolo": "Sistemi di congruenze",
-     "testo": "Si risolve ogni congruenza da sola (x ≡ r (mod m)); si scrive x = r + mk e si sostituisce nella successiva, ottenendo una congruenza in k. Se una congruenza è impossibile, il sistema è impossibile. Con moduli coprimi la soluzione esiste sempre ed è unica modulo il prodotto (teorema cinese del resto, non nei riassunti). <i>Visto al tutorato</i>.",
+     "testo": "Si risolve ogni congruenza da sola (x ≡ r (mod m)); si scrive x = r + mk e si sostituisce nella successiva, ottenendo una congruenza in k. Se una congruenza è impossibile, il sistema è impossibile. Con moduli coprimi la soluzione esiste sempre ed è unica modulo il prodotto (teorema cinese del resto, capitolo 56). <i>Visto al tutorato</i>.",
      "esempio": "6x ≡ 3 (mod 9) e 2x ≡ 10 (mod 15): x ≡ 2 (mod 3) e x ≡ 5 (mod 15); la prima è già contenuta nella seconda, soluzione x ≡ 5 (mod 15). Con 6x ≡ 2 (mod 9) al posto della prima il sistema è impossibile (3 ∤ 2).",
      "cap": [
-      51
+      51,
+      56
      ],
      "esame": 2,
      "tag": [
@@ -2238,6 +2241,7 @@
      "esempio": "φ(360) = φ(8)φ(9)φ(5) = 4 · 6 · 4 = 96; φ(90) = 1 · 6 · 4 = 24; φ(80) = φ(16)φ(5) = 8 · 4 = 32; φ(1000) = 4 · 100 = 400.",
      "cap": [
       35,
+      56,
       51
      ],
      "esame": 3,
@@ -2263,10 +2267,11 @@
      "id": "eul-teorema",
      "tipo": "teorema",
      "titolo": "Teorema di Eulero-Fermat",
-     "testo": "Segue da Lagrange applicato a ℤ<sub>N</sub><sup>×</sup>, che ha φ(N) elementi. Caso N = p primo (piccolo teorema di Fermat): p ∤ a ⟹ a<sup>p−1</sup> ≡ 1 (mod p), e a<sup>p</sup> ≡ a (mod p) per ogni a. <i>Visto al tutorato</i> (al tutorato lo chiamano anche «Fermat-Eulero»).",
+     "testo": "Segue da Lagrange applicato a ℤ<sub>N</sub><sup>×</sup>, che ha φ(N) elementi. Caso N = p primo (piccolo teorema di Fermat): p ∤ a ⟹ a<sup>p−1</sup> ≡ 1 (mod p), e a<sup>p</sup> ≡ a (mod p) per ogni a. Al tutorato lo chiamano anche «Fermat-Eulero».",
      "formula": "MCD(a, N) = 1 ⟹ a<sup>φ(N)</sup> ≡ 1 (mod N)",
      "esempio": "φ(10) = 4: 3<sup>4</sup> = 81 ≡ 1 (mod 10).",
      "cap": [
+      55,
       47,
       51
      ],
@@ -2284,6 +2289,7 @@
      "formula": "a<sup>k</sup> ≡ a<sup>r</sup> (mod N),  r = resto di k diviso φ(N),  se MCD(a, N) = 1",
      "esempio": "7<sup>344</sup> mod 18: φ(18) = 6, 344 = 6 · 57 + 2, quindi 7<sup>344</sup> ≡ 49 ≡ 13. 3<sup>100</sup> mod 7: 3<sup>6</sup> ≡ 1, 100 = 6 · 16 + 4, 3<sup>4</sup> = 81 ≡ 4.",
      "cap": [
+      55,
       47,
       51
      ],
@@ -2341,10 +2347,12 @@
      "id": "eul-periodo-classe",
      "tipo": "definizione",
      "titolo": "Periodo di una classe in ℤ_N^×",
-     "testo": "Il periodo di [a] ∈ ℤ<sub>N</sub><sup>×</sup> è il minimo m &gt; 0 con a<sup>m</sup> ≡ 1 (mod N). Vale a<sup>k</sup> ≡ 1 ⟺ m | k, e m divide φ(N): si cerca tra i divisori di φ(N), dal più piccolo. <i>Visto al tutorato</i>.",
+     "testo": "Il periodo di [a] ∈ ℤ<sub>N</sub><sup>×</sup> è il minimo m &gt; 0 con a<sup>m</sup> ≡ 1 (mod N). Vale a<sup>k</sup> ≡ 1 ⟺ m | k, e m divide φ(N): si cerca tra i divisori di φ(N), dal più piccolo.",
      "formula": "a<sup>k</sup> ≡ 1 ⟺ per([a]) | k;  per([a]) | φ(N)",
      "esempio": "35 mod 97: 35<sup>2</sup> ≡ 61, 35<sup>3</sup> ≡ 1: periodo 3, e 35<sup>7513</sup> ≡ 35 (7513 = 3 · 2504 + 1). 7 mod 32: periodo 4. 2 mod 11: periodo 10 = φ(11).",
      "cap": [
+      54,
+      55,
       51
      ],
      "esame": 3,
@@ -2425,7 +2433,10 @@
     42,
     43,
     44,
-    45
+    45,
+    53,
+    54,
+    56
    ],
    "voci": [
     {
@@ -2651,11 +2662,11 @@
      "id": "str-generato",
      "tipo": "definizione",
      "titolo": "Sottogruppo generato e periodo di un elemento",
-     "testo": "⟨g⟩ = {g<sup>k</sup> : k ∈ ℤ} è il più piccolo sottogruppo che contiene g; se g ha periodo p, ⟨g⟩ = {e, g, …, g<sup>p−1</sup>} ha p elementi. Un gruppo è <b>ciclico</b> se G = ⟨g⟩ per qualche g (un generatore). Il periodo di g divide |G|. (Nei riassunti c'è il caso dei cicli; il caso generale esce agli esami.)",
+     "testo": "⟨g⟩ = {g<sup>k</sup> : k ∈ ℤ} è il più piccolo sottogruppo che contiene g; se g ha periodo p, ⟨g⟩ = {e, g, …, g<sup>p−1</sup>} ha p elementi. Un gruppo è <b>ciclico</b> se G = ⟨g⟩ per qualche g (un generatore). Il periodo di g divide |G| (se G è finito).",
      "formula": "|⟨g⟩| = per(g)",
      "esempio": "⟨(1 2 3)⟩ = {id, (1 2 3), (1 3 2)}; ⟨[3]⟩ in ℤ<sub>13</sub><sup>×</sup> = {[1], [3], [9]}.",
      "cap": [
-      44
+      54
      ],
      "esame": 3,
      "tag": [
@@ -2667,12 +2678,11 @@
      "id": "str-periodo-additivo",
      "tipo": "formula",
      "titolo": "Periodo in (ℤ_N, +)",
-     "testo": "In notazione additiva il periodo di [a] è il minimo m &gt; 0 con m · [a] = [0]. [a] genera ℤ<sub>N</sub> ⟺ MCD(a, N) = 1. (Non nei riassunti; esce agli esami.)",
+     "testo": "In notazione additiva il periodo di [a] è il minimo m &gt; 0 con m · [a] = [0]. [a] genera ℤ<sub>N</sub> ⟺ MCD(a, N) = 1.",
      "formula": "per([a]) in (ℤ<sub>N</sub>, +) = N / MCD(a, N)",
      "esempio": "[35] in ℤ<sub>97</sub>: periodo 97 (in ℤ<sub>97</sub><sup>×</sup> invece 3). [4] in ℤ<sub>6</sub>: 6/2 = 3.",
      "cap": [
-      37,
-      41
+      54
      ],
      "esame": 2,
      "tag": [
@@ -2686,7 +2696,7 @@
      "testo": "Se G = ⟨g⟩ ha ordine n, i generatori sono le potenze g<sup>k</sup> con MCD(k, n) = 1: sono φ(n).",
      "esempio": "ℤ<sub>11</sub><sup>×</sup>: le potenze di 2 sono 2, 4, 8, 5, 10, 9, 7, 3, 6, 1, quindi [2] genera e il gruppo è ciclico; i generatori sono 2<sup>1</sup>, 2<sup>3</sup>, 2<sup>7</sup>, 2<sup>9</sup>, cioè [2], [8], [7], [6].",
      "cap": [
-      51
+      54
      ],
      "esame": 2,
      "tag": [
@@ -2724,11 +2734,11 @@
      "id": "str-nucleo",
      "tipo": "teorema",
      "titolo": "Nucleo e immagine",
-     "testo": "ker f = {x ∈ G<sub>1</sub> : f(x) = e<sub>2</sub>} ≤ G<sub>1</sub>; Im f ≤ G<sub>2</sub>. f è iniettiva ⟺ ker f = {e<sub>1</sub>}. Se G<sub>1</sub> è finito, |G<sub>1</sub>| = |ker f| · |Im f|. Ogni controimmagine f<sup>−1</sup>(y) è vuota oppure un laterale di ker f. (Non ancora nei riassunti; esce spesso nei problemi.)",
+     "testo": "ker f = {x ∈ G<sub>1</sub> : f(x) = e<sub>2</sub>} ≤ G<sub>1</sub>; Im f ≤ G<sub>2</sub>. f è iniettiva ⟺ ker f = {e<sub>1</sub>}. Se G<sub>1</sub> è finito, |G<sub>1</sub>| = |ker f| · |Im f|. Ogni controimmagine f<sup>−1</sup>(y) è vuota oppure un laterale di ker f.",
      "formula": "|G<sub>1</sub>| = |ker f| · |Im f|",
      "esempio": "f : ℤ<sub>30</sub> → ℤ<sub>7</sub><sup>×</sup>, [a] ↦ [2<sup>a</sup>]: ker f = {[0], [3], …, [27]} (10 elementi), Im f = {[1], [2], [4]}; 30 = 10 · 3. f : ℤ → ℤ<sub>12</sub> × ℤ<sub>20</sub>, n ↦ ([3n], [5n]): ker f = 4ℤ e Im f ha 4 elementi.",
      "cap": [
-      45
+      53
      ],
      "esame": 3,
      "tag": [
@@ -2754,15 +2764,91 @@
      "id": "str-isomorfismo",
      "tipo": "definizione",
      "titolo": "Isomorfismo",
-     "testo": "Omomorfismo biiettivo. Gruppi isomorfi hanno la stessa struttura: stesso ordine, stessa commutatività, stessi periodi. Un gruppo ciclico di ordine n è isomorfo a ℤ<sub>n</sub> tramite [k] ↦ g<sup>k</sup>. (Non nei riassunti; esce agli esami.)",
+     "testo": "Omomorfismo biiettivo. Gruppi isomorfi hanno la stessa struttura: stesso ordine, stessa commutatività, stessi periodi. Un gruppo ciclico di ordine n è isomorfo a ℤ<sub>n</sub> tramite [k] ↦ g<sup>k</sup>.",
      "esempio": "ℤ<sub>3</sub> → ⟨[3]⟩ ⊆ ℤ<sub>13</sub><sup>×</sup>, [k] ↦ [3]<sup>k</sup>. ℤ<sub>6</sub> ≅ ℤ<sub>2</sub> × ℤ<sub>3</sub>. Il prodotto diretto ℤ<sub>5</sub><sup>×</sup> × ℤ<sub>5</sub> non è isomorfo alla versione con (ac, ad + b): uno è abeliano, l'altro no.",
      "cap": [
-      39,
-      42
+      53,
+      54
      ],
      "esame": 2,
      "tag": [
       "omomorfismi"
+     ]
+    },
+    {
+     "id": "str-periodo-potenza",
+     "tipo": "formula",
+     "titolo": "Periodo di una potenza",
+     "testo": "Se x ha periodo d, x<sup>k</sup> ha periodo d / MCD(d, k). In un gruppo ciclico di ordine n i generatori sono le x<sup>k</sup> con MCD(n, k) = 1.",
+     "formula": "per(x<sup>k</sup>) = per(x) / MCD(per(x), k)",
+     "esempio": "per(x) = 10: x<sup>4</sup> ha periodo 5; i generatori sono x, x<sup>3</sup>, x<sup>7</sup>, x<sup>9</sup>.",
+     "cap": [
+      54
+     ],
+     "esame": 3,
+     "tag": [
+      "periodo"
+     ]
+    },
+    {
+     "id": "str-ciclici",
+     "tipo": "teorema",
+     "titolo": "Classificazione dei gruppi ciclici",
+     "testo": "Un gruppo ciclico infinito è isomorfo a ℤ, uno con N elementi è isomorfo a ℤ<sub>N</sub> ([m] ↦ x<sup>m</sup>). Ogni ciclico è abeliano; ogni gruppo di ordine primo è ciclico.",
+     "formula": "G = ⟨x⟩, |G| = N ⟹ G ≅ ℤ<sub>N</sub>",
+     "esempio": "ℤ<sub>19</sub><sup>×</sup> ≅ ℤ<sub>18</sub> con [n] ↦ [2<sup>n</sup>].",
+     "cap": [
+      54
+     ],
+     "esame": 3,
+     "tag": [
+      "ciclico",
+      "omomorfismi"
+     ]
+    },
+    {
+     "id": "str-trap-non-ciclici",
+     "tipo": "trappola",
+     "titolo": "Abeliano non vuol dire ciclico",
+     "testo": "Non sono ciclici: ℤ × ℤ, (ℝ, +), ℤ<sub>2</sub> × ℤ<sub>2</sub>, ℤ<sub>8</sub><sup>×</sup> (ogni elemento ha quadrato [1]), S<sub>n</sub> per n ≥ 3.",
+     "cap": [
+      54,
+      56
+     ],
+     "esame": 2,
+     "tag": [
+      "ciclico"
+     ]
+    },
+    {
+     "id": "str-prodotto-ciclico",
+     "tipo": "teorema",
+     "titolo": "Quando un prodotto è ciclico",
+     "testo": "ℤ<sub>N</sub> × ℤ<sub>M</sub> è ciclico ⟺ MCD(N, M) = 1, e allora è isomorfo a ℤ<sub>NM</sub> con [a] ↦ ([a], [a]). ℤ × ℤ e ℤ × ℤ<sub>N</sub> (N ≥ 2) non sono ciclici. Il periodo di una coppia è il mcm dei periodi.",
+     "formula": "per((a, b)) = mcm(per(a), per(b))",
+     "esempio": "ℤ<sub>3</sub> × ℤ<sub>5</sub> ≅ ℤ<sub>15</sub>; ℤ<sub>2</sub> × ℤ<sub>6</sub> non è isomorfo a ℤ<sub>12</sub>.",
+     "cap": [
+      56
+     ],
+     "esame": 3,
+     "tag": [
+      "ciclico",
+      "periodo"
+     ]
+    },
+    {
+     "id": "str-omo-ciclico",
+     "tipo": "teorema",
+     "titolo": "Omomorfismi da un gruppo ciclico",
+     "testo": "f : ⟨x⟩ → H è determinato da h = f(x): f(x<sup>k</sup>) = h<sup>k</sup>. Se per(x) = N, serve h<sup>N</sup> = e; se per(x) = ∞ ogni h va bene.",
+     "esempio": "ℤ<sub>4</sub> → ℤ: solo quello nullo. ℤ<sub>4</sub> → ℤ<sub>6</sub>: [1] va in [0] o in [3].",
+     "cap": [
+      54
+     ],
+     "esame": 2,
+     "tag": [
+      "omomorfismi",
+      "ciclico"
      ]
     },
     {
@@ -3236,7 +3322,7 @@
   },
   {
    "id": "omomorfismo-nucleo",
-   "titolo": "Omomorfismo: buona definizione, nucleo, immagine (non ancora nei riassunti)",
+   "titolo": "Omomorfismo: buona definizione, nucleo, immagine",
    "passi": [
     "Si scrivono le due operazioni (a sinistra quella del dominio, a destra quella del codominio).",
     "Se il dominio è ℤ<sub>m</sub> e la legge usa un rappresentante: si controlla che non dipenda da esso (per [n] ↦ g<sup>n</sup> serve per(g) | m).",
@@ -3247,6 +3333,7 @@
    ],
    "esempio_svolto": "φ : ℤ<sub>30</sub> → ℤ<sub>7</sub><sup>×</sup>, [a] ↦ [2<sup>a</sup>]. [2] ha periodo 3 in ℤ<sub>7</sub><sup>×</sup> (2, 4, 1) e 3 | 30: ben definita. φ([a] + [b]) = [2<sup>a+b</sup>] = [2<sup>a</sup>][2<sup>b</sup>]: omomorfismo. ker φ = {[a] : 3 | a} = {[0], [3], …, [27]}, 10 elementi; Im φ = {[1], [2], [4]}; 30 = 10 · 3, non iniettiva. φ({[2], [3], [5]}) = {[4], [1]}; φ<sup>−1</sup>({[2], [3]}) = {[1], [4], …, [28]} (a ≡ 1 mod 3).",
    "cap": [
+    53,
     45
    ]
   },

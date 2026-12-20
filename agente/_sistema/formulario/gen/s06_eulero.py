@@ -30,7 +30,7 @@ V(S, "phi-potenza-primo", "formula", "φ di un primo e di una potenza di primo",
 check("phi moltiplicativa", [int(phi(k)) for k in (360, 90, 80, 1000, 36, 60)] == [96, 24, 32, 400, 12, 16])
 V(S, "phi-moltiplicativa", "teorema", "φ è moltiplicativa sui coprimi",
   "Metodo: si fattorizza N = p<sub>1</sub><sup>e<sub>1</sub></sup> ⋯ p<sub>t</sub><sup>e<sub>t</sub></sup> e si moltiplicano i φ(p<sub>i</sub><sup>e<sub>i</sub></sup>).",
-  [35, 51], 3, ["φ"], formula="MCD(a, b) = 1 ⟹ φ(a · b) = φ(a) · φ(b)",
+  [35, 56, 51], 3, ["φ"], formula="MCD(a, b) = 1 ⟹ φ(a · b) = φ(a) · φ(b)",
   esempio="φ(360) = φ(8)φ(9)φ(5) = 4 · 6 · 4 = 96; φ(90) = 1 · 6 · 4 = 24; φ(80) = φ(16)φ(5) = 8 · 4 = 32; φ(1000) = 4 · 100 = 400.")
 
 check("phi trappola", phi(4) * phi(6) == 4 != phi(24) == 8 == phi(8) * phi(3) and phi(8) * phi(10) == 16 != phi(80))
@@ -41,14 +41,14 @@ V(S, "phi-trap", "trappola", "φ si spezza solo su fattori coprimi",
 check("Eulero esempio", pow(3, 4, 10) == 1 and all(pow(a, int(phi(N)), N) == 1 for N in range(2, 60) for a in range(1, N) if gcd(a, N) == 1))
 V(S, "eul-teorema", "teorema", "Teorema di Eulero-Fermat",
   "Segue da Lagrange applicato a ℤ<sub>N</sub><sup>×</sup>, che ha φ(N) elementi. Caso N = p primo (piccolo teorema di Fermat): p ∤ a ⟹ a<sup>p−1</sup> ≡ 1 (mod p), "
-  "e a<sup>p</sup> ≡ a (mod p) per ogni a. <i>Visto al tutorato</i> (al tutorato lo chiamano anche «Fermat-Eulero»).",
-  [47, 51], 3, ["visto al tutorato", "Eulero"], formula="MCD(a, N) = 1 ⟹ a<sup>φ(N)</sup> ≡ 1 (mod N)",
+  "e a<sup>p</sup> ≡ a (mod p) per ogni a. Al tutorato lo chiamano anche «Fermat-Eulero».",
+  [55, 47, 51], 3, ["visto al tutorato", "Eulero"], formula="MCD(a, N) = 1 ⟹ a<sup>φ(N)</sup> ≡ 1 (mod N)",
   esempio="φ(10) = 4: 3<sup>4</sup> = 81 ≡ 1 (mod 10).")
 
 check("riduzione", pow(7, 344, 18) == 13 == 49 % 18 and 344 % 6 == 2 and pow(3, 100, 7) == 4 == 81 % 7 and 100 % 6 == 4)
 V(S, "eul-riduzione", "metodo", "Ridurre base ed esponente",
   "La <b>base</b> si riduce modulo N; l'<b>esponente</b> si riduce modulo φ(N) (o modulo il periodo, se è noto), <b>solo se MCD(a, N) = 1</b>.",
-  [47, 51], 3, ["visto al tutorato", "Eulero"], formula="a<sup>k</sup> ≡ a<sup>r</sup> (mod N),  r = resto di k diviso φ(N),  se MCD(a, N) = 1",
+  [55, 47, 51], 3, ["visto al tutorato", "Eulero"], formula="a<sup>k</sup> ≡ a<sup>r</sup> (mod N),  r = resto di k diviso φ(N),  se MCD(a, N) = 1",
   esempio="7<sup>344</sup> mod 18: φ(18) = 6, 344 = 6 · 57 + 2, quindi 7<sup>344</sup> ≡ 49 ≡ 13. 3<sup>100</sup> mod 7: 3<sup>6</sup> ≡ 1, 100 = 6 · 16 + 4, 3<sup>4</sup> = 81 ≡ 4.")
 
 check("14^15", 14 ** 4 == 38416 and pow(14, 15, 10) == 4 and pow(7, 15, 10) == 3 and pow(2, 15, 10) == 8)
@@ -74,8 +74,8 @@ check("periodi classi", n_order(35, 97) == 3 and n_order(7, 32) == 4 and n_order
       and n_order(7, 18) == 3)
 V(S, "eul-periodo-classe", "definizione", "Periodo di una classe in ℤ_N^×",
   "Il periodo di [a] ∈ ℤ<sub>N</sub><sup>×</sup> è il minimo m &gt; 0 con a<sup>m</sup> ≡ 1 (mod N). Vale a<sup>k</sup> ≡ 1 ⟺ m | k, e m divide φ(N): "
-  "si cerca tra i divisori di φ(N), dal più piccolo. <i>Visto al tutorato</i>.",
-  [51], 3, ["visto al tutorato", "periodo"], formula="a<sup>k</sup> ≡ 1 ⟺ per([a]) | k;  per([a]) | φ(N)",
+  "si cerca tra i divisori di φ(N), dal più piccolo.",
+  [54, 55, 51], 3, ["visto al tutorato", "periodo"], formula="a<sup>k</sup> ≡ 1 ⟺ per([a]) | k;  per([a]) | φ(N)",
   esempio="35 mod 97: 35<sup>2</sup> ≡ 61, 35<sup>3</sup> ≡ 1: periodo 3, e 35<sup>7513</sup> ≡ 35 (7513 = 3 · 2504 + 1). 7 mod 32: periodo 4. 2 mod 11: periodo 10 = φ(11).")
 
 V(S, "eul-trap-periodo", "trappola", "φ(N) non è il minimo",

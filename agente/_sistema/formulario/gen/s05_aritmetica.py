@@ -205,24 +205,24 @@ check("congruenze lineari", solcong(12, 16, 500) == [43, 168, 293, 418] and solc
       and solcong(34, 6, 38) == [8, 27] and solcong(16, 8, 86) == [22, 65])
 V(S, "cong-lineare", "teorema", "Congruenze lineari",
   "ax ≡ b (mod N), d = MCD(a, N): ci sono soluzioni <b>se e solo se d | b</b>, e in tal caso sono <b>d classi</b> modulo N. Si divide tutto, <b>modulo compreso</b>, per d; "
-  "si moltiplica per l'inverso di a/d modulo N/d; si riportano le soluzioni modulo N aggiungendo N/d. <i>Visto al tutorato</i>.",
-  [51], 3, ["visto al tutorato", "congruenze lineari"], formula="x ≡ (a/d)<sup>−1</sup> · (b/d)  (mod N/d)",
+  "si moltiplica per l'inverso di a/d modulo N/d; si riportano le soluzioni modulo N aggiungendo N/d.",
+  [57, 51], 3, ["visto al tutorato", "congruenze lineari"], formula="x ≡ (a/d)<sup>−1</sup> · (b/d)  (mod N/d)",
   esempio="12x ≡ 16 (mod 500): d = 4, 3x ≡ 4 (mod 125), x ≡ 42 · 4 ≡ 43: x ∈ {43, 168, 293, 418}. 6x ≡ 3 (mod 500): 2 ∤ 3, nessuna. 18x ≡ 6 (mod 33): x ∈ {4, 15, 26}.")
 
 check("12x=16 mod 140", solcong(12, 16, 140) == [13, 48, 83, 118] and len(solcong(3, 4, 500)) == 1)
 V(S, "cong-trap-lineare", "trappola", "Dividere anche il modulo e contare le classi",
   "Dividendo per d si divide anche il modulo: altrimenti si trova una sola soluzione e se ne perdono d − 1. Tornando modulo N si aggiunge N/d: "
   "12x ≡ 16 (mod 140) dà x ≡ 13 (mod 35), cioè 13, 48, 83, 118 (la tutor scrive 87 e 122).",
-  [51], 3, ["visto al tutorato", "congruenze lineari", "tutor"])
+  [57, 51], 3, ["visto al tutorato", "congruenze lineari", "tutor"])
 
 sis1 = [x for x in range(45) if (6 * x - 3) % 9 == 0 and (2 * x - 10) % 15 == 0]
 sis2 = [x for x in range(45) if (6 * x - 2) % 9 == 0 and (2 * x - 10) % 15 == 0]
 check("sistemi tutorato", sis1 == [5, 20, 35] and sis2 == [])
 V(S, "cong-sistemi", "metodo", "Sistemi di congruenze",
   "Si risolve ogni congruenza da sola (x ≡ r (mod m)); si scrive x = r + mk e si sostituisce nella successiva, ottenendo una congruenza in k. "
-  "Se una congruenza è impossibile, il sistema è impossibile. Con moduli coprimi la soluzione esiste sempre ed è unica modulo il prodotto (teorema cinese del resto, non nei riassunti). "
+  "Se una congruenza è impossibile, il sistema è impossibile. Con moduli coprimi la soluzione esiste sempre ed è unica modulo il prodotto (teorema cinese del resto, capitolo 56). "
   "<i>Visto al tutorato</i>.",
-  [51], 2, ["visto al tutorato", "sistemi"],
+  [51, 56], 2, ["visto al tutorato", "sistemi"],
   esempio="6x ≡ 3 (mod 9) e 2x ≡ 10 (mod 15): x ≡ 2 (mod 3) e x ≡ 5 (mod 15); la prima è già contenuta nella seconda, soluzione x ≡ 5 (mod 15). "
           "Con 6x ≡ 2 (mod 9) al posto della prima il sistema è impossibile (3 ∤ 2).")
 

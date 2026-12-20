@@ -1,62 +1,97 @@
-# 53. Il Teorema Fondamentale dell'Aritmetica e l'Infinità dei Primi
-## L'enunciato
-Il cap. 52 si è chiuso con l'equivalenza tra primi e irriducibili. Con questo strumento si dimostra il risultato che fa dei numeri primi i «mattoni» degli interi (è un'immagine, non un termine tecnico): ogni intero diverso da zero si ottiene moltiplicando dei primi, e in un solo modo.
+# 53. Nucleo, immagine e isomorfismi
 
-**Teorema (fondamentale dell'aritmetica).** Ogni numero n ∈ ℤ con n ≠ 0 si fattorizza in modo unico come n = ± p_{1} · p_{2} · … · p_{s}, dove p_{1}, …, p_{s} sono numeri primi positivi. L'unicità va intesa a meno dell'ordine dei fattori.
+## Immagine e controimmagine di un sottogruppo
+Qui f: G_{1} → G_{2} è un omomorfismo di gruppi (capitolo 45), e_{1} ed e_{2} sono gli elementi neutri. Si usa la notazione moltiplicativa (capitolo 37).
 
-(In parole povere: ogni numero si smonta in un prodotto di primi, e il risultato dello smontaggio è sempre lo stesso, comunque lo si faccia: cambia al massimo l'ordine in cui si scrivono i pezzi. Per esempio 12 = 2 · 2 · 3, e qualunque strada si segua si trovano sempre due 2 e un 3.)
+Le tre proprietà di base si dimostrano in poche righe:
+- **f(e_{1}) = e_{2}**: da e_{1} = e_{1}e_{1} segue f(e_{1}) = f(e_{1})f(e_{1}); si cancella f(e_{1}) (capitolo 38) e resta e_{2} = f(e_{1});
+- **f(x^{−1}) = f(x)^{−1}**: f(x)f(x^{−1}) = f(x x^{−1}) = f(e_{1}) = e_{2};
+- **f(x^{n}) = f(x)^{n}** per ogni n ∈ ℤ: per n ≥ 0 si applica ripetutamente la definizione, per n negativo si usa il punto precedente.
 
-Qualche precisazione sull'enunciato. Il segno ± serve per i numeri negativi: −12 = −(2 · 2 · 3). I primi si prendono positivi perché altrimenti l'unicità sarebbe falsa per motivi banali: 6 = 2 · 3 = (−2) · (−3). L'ordine dei fattori non conta: 2 · 3 · 2 e 2 · 2 · 3 sono la stessa fattorizzazione. Infine per n = ±1 il prodotto è **vuoto**, cioè s = 0: per convenzione il prodotto di zero fattori vale 1.
+Per una funzione tra insiemi, l'immagine di Z ⊆ X è f(Z) = {f(x) : x ∈ Z} e la controimmagine di W ⊆ Y è f^{−1}(W) = {x ∈ X : f(x) ∈ W} (capitolo 7). La controimmagine esiste sempre, anche se f non ha inversa. In generale Z ⊆ f^{−1}(f(Z)), con uguaglianza se f è iniettiva, e f(f^{−1}(W)) ⊆ W, con uguaglianza se f è suriettiva.
 
-**Esempio.** Per fattorizzare 354 si divide ripetutamente per il più piccolo primo possibile, annotando i divisori in una colonna, come fa il docente:
-- 354 : 2 = 177;
-- 177 : 3 = 59;
-- 59 : 59 = 1.
+**Proposizione.** Se H ≤ G_{1}, allora f(H) ≤ G_{2}. Se K ≤ G_{2}, allora f^{−1}(K) ≤ G_{1}.
 
-Quindi 354 = 2 · 3 · 59 (e 59 è primo: i suoi divisori positivi sono solo 1 e 59). Quando un primo si ripete si raccolgono i fattori uguali in potenze: per esempio 360 = 2 · 2 · 2 · 3 · 3 · 5 = 2^{3} · 3^{2} · 5.
+**Dimostrazione.** Si usa il criterio dei sottogruppi (capitolo 40): insieme non vuoto e chiuso per x y^{−1}.
+- f(H) contiene f(e_{1}) = e_{2}. Se h = f(x) e k = f(y) con x, y ∈ H, allora h k^{−1} = f(x)f(y^{−1}) = f(x y^{−1}), e x y^{−1} ∈ H: quindi h k^{−1} ∈ f(H).
+- f^{−1}(K) contiene e_{1}, perché f(e_{1}) = e_{2} ∈ K. Se f(x), f(y) ∈ K, allora f(x y^{−1}) = f(x)f(y)^{−1} ∈ K: quindi x y^{−1} ∈ f^{−1}(K). ∎
 
-## Dimostrazione dell'esistenza
-Basta dimostrare il teorema per n > 0: se n < 0, si fattorizza −n, che è positivo, e si cambia il segno davanti.
+## Nucleo e immagine
+I due casi più importanti si ottengono con H = G_{1} e con K = {e_{2}}.
 
-**Dimostrazione (esistenza).** Si procede per assurdo.
-1. Si supponga che non tutti i numeri naturali n > 0 siano fattorizzabili. Allora l'insieme dei naturali positivi non fattorizzabili non è vuoto, e quindi ha un **minimo**: sia n il più piccolo naturale positivo che non si fattorizza.
-2. n > 1, perché 1 è il prodotto vuoto di primi, quindi è fattorizzabile.
-3. n non è primo: altrimenti sarebbe già fattorizzato, come prodotto di un solo primo, n = p_{1}.
-4. Siccome primo e irriducibile sono la stessa cosa (cap. 52), n non è irriducibile: quindi n = a · b con a, b non invertibili. Si possono prendere a e b positivi (n > 0, e se fossero entrambi negativi basta cambiare il segno a tutti e due); non essendo invertibili, sono a ≥ 2 e b ≥ 2, e quindi n = a · b ≥ 2a > a e allo stesso modo n > b. Dunque 1 < a < n e 1 < b < n.
-5. Per la minimalità di n, i numeri a e b, che sono più piccoli di n, si fattorizzano: a = p_{1} · … · p_{s} e b = q_{1} · … · q_{t}, con i p_{i} e i q_{j} primi.
-6. Ma allora n = a · b = p_{1} · … · p_{s} · q_{1} · … · q_{t} si fattorizza, contro l'ipotesi. ∎
+**Definizione.** L'**immagine** di f è Im f = f(G_{1}) = {f(x) : x ∈ G_{1}}. Il **nucleo** di f è Ker f = f^{−1}({e_{2}}) = {x ∈ G_{1} : f(x) = e_{2}}.
 
-Il passo 1 usa una proprietà dei numeri naturali: ogni sottoinsieme non vuoto di ℕ ha un minimo. È lo stesso ragionamento di un'induzione (cap. 5) raccontato al contrario: invece di salire da 1 in su, si suppone che esista un controesempio, si prende il più piccolo e si mostra che non può esistere, perché i numeri più piccoli di lui funzionano tutti.
+(In parole povere: l'immagine è quello che f riesce a produrre; il nucleo è tutto ciò che f schiaccia sull'elemento neutro.)
 
-## Dimostrazione dell'unicità
-**Dimostrazione (unicità).** Sia n > 0 (per n < 0 il segno è fissato dal segno di n, e si ragiona su −n; per n = 1 il prodotto è vuoto). Si supponga che n abbia due fattorizzazioni in primi positivi, n = p_{1} · … · p_{s} = q_{1} · … · q_{t}, e, a meno di scambiare i nomi, che t ≥ s.
-1. p_{1} divide n, cioè p_{1} | q_{1} · … · q_{t}. Siccome p_{1} è primo, divide almeno uno dei fattori (cap. 52, proprietà estesa a più fattori): esiste un indice i con p_{1} | q_{i}. Riordinando i q si può supporre i = 1, cioè p_{1} | q_{1}.
-2. Ma q_{1} è primo, quindi irriducibile: i suoi divisori sono solo ±1 e ±q_{1}. Poiché p_{1} ≠ ±1 ed entrambi sono positivi, p_{1} = q_{1}.
-3. Semplificando p_{1} = q_{1} da entrambi i lati (si può, perché è diverso da 0) si ottiene p_{2} · … · p_{s} = q_{2} · … · q_{t}.
-4. Ripetendo lo stesso ragionamento si trova p_{2} = q_{2}, p_{3} = q_{3}, …, p_{s} = q_{s}.
-5. A questo punto ci sono due casi. Se s = t, le due fattorizzazioni coincidono. Se s < t, dopo aver semplificato tutti i p rimane 1 = q_{s+1} · … · q_{t}, quindi q_{t} | 1: è assurdo, perché q_{t} è primo e quindi diverso da ±1.
+Per la proposizione precedente, **Ker f ≤ G_{1}** e **Im f ≤ G_{2}**. Tre esempi:
+- **Riduzione modulo N**, f: ℤ → ℤ_{N}, k ↦ [k]_{N}. È suriettiva, quindi Im f = ℤ_{N}. Il nucleo è {k : [k]_{N} = [0]_{N}} = {k : N | k} = Nℤ.
+- **Segno**, sg: S_{n} → {1, −1}. Per n ≥ 2 è Im sg = {1, −1}, e Ker sg = A_{n}, il gruppo alterno (capitolo 40).
+- **Esponenziale**, exp: (ℝ, +) → (ℝ^{×}, ·), x ↦ e^{x}. Im exp = {y ∈ ℝ : y > 0}; Ker exp = {x : e^{x} = 1} = {0}.
 
-Dunque s = t e i fattori sono gli stessi, al più in ordine diverso. ∎
+Trappola d'esame: il nucleo si calcola con il neutro del **codominio**. In (ℤ_{N}, +) è [0], in (ℝ^{×}, ·) è 1.
 
-Il docente barra con una grande croce la riga del caso s < t: indica che quel caso non può presentarsi, perché porta all'assurdo q_{t} | 1.
+## Quando un omomorfismo è iniettivo
+**Teorema (iniettività).** Un omomorfismo f è iniettivo se e solo se Ker f = {e_{1}}.
 
-**Attenzione.** Nell'unicità sono usate entrambe le facce dei primi. Al passo 1 serve la proprietà «se p divide un prodotto, divide un fattore» (la definizione di primo); al passo 2 serve «i soli divisori sono ±1 e ±p» (la definizione di irriducibile), che per un primo vale grazie all'implicazione primo ⟹ irriducibile del cap. 47. L'implicazione opposta, irriducibile ⟹ primo (cap. 52), serve invece nell'esistenza, al passo 4. Il teorema nel suo insieme usa quindi l'equivalenza completa.
+(In parole povere: per sapere se f confonde due elementi basta guardare quanti finiscono sul neutro.)
 
-## I numeri primi sono infiniti
-Il docente chiude la lezione con il teorema di Euclide. È un risultato antichissimo: compare già negli Elementi, l'opera di Euclide.
+**Dimostrazione.** «⟹»: f(e_{1}) = e_{2}; se f è iniettiva, nessun altro elemento va in e_{2}. «⟸»: sia f(x) = f(y). Allora f(x y^{−1}) = f(x)f(y)^{−1} = e_{2}, quindi x y^{−1} ∈ Ker f = {e_{1}}, cioè x = y. ∎
 
-**Teorema (Euclide).** I numeri primi sono infiniti.
+Negli esempi: la riduzione modulo N non è iniettiva se N ≠ 0, perché Nℤ ≠ {0}; sg non è iniettiva se n ≥ 3, perché |A_{n}| = n!/2 ≥ 3 (per n = 2 invece lo è); exp è iniettiva.
 
-(In parole povere: per quanti primi si siano già trovati, ce n'è sempre almeno un altro. Non esiste «il primo più grande».)
+Il nucleo dice anche **quali** elementi hanno la stessa immagine.
 
-**Dimostrazione.** Per assurdo, si supponga che i primi positivi siano solo un numero finito: p_{1} = 2, p_{2} = 3, …, p_{k}.
-1. Si considera il numero N = p_{1} · p_{2} · … · p_{k} + 1.
-2. N > 1, quindi per il teorema fondamentale dell'aritmetica (esistenza) N si fattorizza, e in particolare è divisibile per almeno un primo. Siccome i primi sono solo p_{1}, …, p_{k}, esiste un indice i con p_{i} | N.
-3. D'altra parte p_{i} divide anche il prodotto p_{1} · … · p_{k}, perché ne è uno dei fattori.
-4. Allora p_{i} divide la differenza N − p_{1} · … · p_{k} = 1 (cap. 44). Ma p_{i} | 1 è assurdo, perché un primo è diverso da ±1. ∎
+**Proposizione.** Per x, a ∈ G_{1} si ha f(x) = f(a) se e solo se x = ak con k ∈ Ker f.
 
-**Esempio.** Con i primi 2, 3, 5 si ottiene N = 2 · 3 · 5 + 1 = 31, che è primo; con 2, 3, 5, 7 si ottiene 211, anch'esso primo.
+**Dimostrazione.** f(x) = f(a) ⟺ f(a)^{−1}f(x) = e_{2} ⟺ f(a^{−1}x) = e_{2} ⟺ a^{−1}x ∈ Ker f ⟺ x ∈ a Ker f. ∎
 
-**Attenzione.** La dimostrazione **non** dice che N = p_{1} · … · p_{k} + 1 sia sempre primo. Dice soltanto che N non è divisibile per nessuno dei primi della lista, quindi i suoi fattori primi sono primi nuovi. Per esempio, con i primi fino a 13, N = 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30031 = 59 · 509 non è primo; ma 59 e 509 sono primi che non comparivano nella lista, ed è proprio questo che serve per l'assurdo.
+Quindi la controimmagine di u ∈ G_{2} è **vuota** se u ∉ Im f; altrimenti è il laterale a Ker f (capitolo 43), dove a è un elemento qualsiasi con f(a) = u. Esempio: per la riduzione f: ℤ → ℤ_{5}, f^{−1}({[2]}) = 2 + 5ℤ.
 
-Con il teorema fondamentale dell'aritmetica e l'infinità dei primi si completa il quadro della divisibilità in ℤ costruito a partire dal cap. 44: divisori e massimo comun divisore, divisione euclidea, algoritmo di Euclide e identità di Bézout, equazioni diofantine, e infine i primi, con cui si costruiscono per moltiplicazione, in un solo modo, tutti gli interi diversi da zero.
+## I nomi degli omomorfismi
+**Definizione.** Un omomorfismo f: G_{1} → G_{2} si dice:
+- **monomorfismo** se è iniettivo;
+- **epimorfismo** se è suriettivo;
+- **isomorfismo** se è biiettivo;
+- **endomorfismo** se G_{1} = G_{2};
+- **automorfismo** se è un endomorfismo biiettivo.
+
+(In parole povere: «mono» non schiaccia, «epi» copre tutto, «iso» fa le due cose insieme.)
+
+Esempio di automorfismo: fissato x ∈ G, il **coniugio** c_{x}(g) = x g x^{−1}. È un omomorfismo perché x g h x^{−1} = (x g x^{−1})(x h x^{−1}), ed è biiettivo perché ha per inversa c_{x^{−1}}. Invece k ↦ 3k su ℤ è un endomorfismo iniettivo ma non suriettivo.
+
+## Gruppi isomorfi
+**Definizione.** Due gruppi G_{1} e G_{2} si dicono **isomorfi**, e si scrive G_{1} ≅ G_{2}, se esiste un isomorfismo f: G_{1} → G_{2}.
+
+(In parole povere: sono lo stesso gruppo con i nomi degli elementi cambiati.)
+
+**Proposizione.** Se f è un isomorfismo, anche f^{−1}: G_{2} → G_{1} è un isomorfismo.
+
+**Dimostrazione.** f^{−1} è biiettiva. Dati u, v ∈ G_{2}, siano x = f^{−1}(u) e y = f^{−1}(v): allora f(xy) = uv, cioè f^{−1}(uv) = xy = f^{−1}(u)f^{−1}(v). ∎
+
+Due gruppi isomorfi hanno le stesse proprietà di gruppo: stesso numero di elementi (in particolare uno è finito se lo è l'altro), uno è abeliano se lo è l'altro, uno è ciclico se lo è l'altro (capitolo 54). Per dimostrare che due gruppi **non** sono isomorfi basta trovare una proprietà che uno ha e l'altro no.
+
+Esempio: exp è un isomorfismo tra (ℝ, +) e il gruppo moltiplicativo dei reali positivi, con inversa il logaritmo. Controesempio: S_{3} e ℤ_{6} hanno 6 elementi ma non sono isomorfi, perché ℤ_{6} è abeliano e S_{3} no.
+
+Trappola d'esame: avere lo stesso numero di elementi serve solo a non escludere l'isomorfismo, non basta a concluderlo.
+
+## L'esempio da sapere: da ℤ_{m} a ℤ_{n}
+Siano m, n ≥ 2 con **n | m** e sia f: ℤ_{m} → ℤ_{n}, [a]_{m} ↦ [a]_{n}.
+
+**Buona definizione.** Il risultato non deve dipendere dal rappresentante: se [a]_{m} = [a']_{m} allora m | a − a'; poiché n | m, anche n | a − a', cioè [a]_{n} = [a']_{n}.
+
+L'ipotesi n | m è necessaria. Con m = 5 e n = 3 si ha [0]_{5} = [5]_{5}, ma [0]_{3} ≠ [5]_{3} = [2]_{3}: la formula non definisce una funzione.
+
+**Proprietà.** f è un omomorfismo additivo, perché f([a] + [b]) = [a + b]_{n} = [a]_{n} + [b]_{n}. È sempre suriettiva. Se m = n è l'identità; se m > n non è iniettiva.
+
+Esempio: per f: ℤ_{45} → ℤ_{9} il nucleo è fatto dalle classi con 9 | a, cioè Ker f = {[0], [9], [18], [27], [36]}.
+
+## La versione con gli invertibili
+Sempre con n | m si considera g: ℤ_{m}^{×} → ℤ_{n}^{×}, [a]_{m} ↦ [a]_{n}, con il prodotto.
+- Arriva davvero in ℤ_{n}^{×}: se MCD(a, m) = 1 e n | m, allora MCD(a, n) = 1.
+- È ben definita per lo stesso motivo di f.
+- È un omomorfismo: g([a][b]) = [ab]_{n} = [a]_{n}[b]_{n}.
+- È suriettiva: il fatto non è banale e si accetta senza dimostrazione.
+
+Esempio: per g: ℤ_{45}^{×} → ℤ_{9}^{×} il nucleo è fatto dagli invertibili con a ≡ 1 (mod 9). Tra 1, 10, 19, 28, 37 si scarta 10, che non è coprimo con 45: **Ker g = {[1], [19], [28], [37]}**. Poiché Ker g ≠ {[1]}, g non è iniettiva. I conti tornano: φ(45) = 24, φ(9) = 6 e ogni immagine ha 4 controimmagini.
+
+Trappola d'esame: nel nucleo di g si cercano le classi congrue a 1, non a 0, e solo tra quelle invertibili.

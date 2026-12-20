@@ -205,7 +205,7 @@ M("iniettiva-suriettiva", "Iniettività e suriettività in pratica", [
 ker30 = [a for a in range(30) if pow(2, a, 7) == 1]
 check("M12", ker30 == list(range(0, 30, 3)) and sorted({pow(2, a, 7) for a in range(30)}) == [1, 2, 4]
       and sorted({pow(2, a, 7) for a in (2, 3, 5)}) == [1, 4] and [a for a in range(30) if pow(2, a, 7) in (2, 3)] == list(range(1, 30, 3)))
-M("omomorfismo-nucleo", "Omomorfismo: buona definizione, nucleo, immagine (non ancora nei riassunti)", [
+M("omomorfismo-nucleo", "Omomorfismo: buona definizione, nucleo, immagine", [
     "Si scrivono le due operazioni (a sinistra quella del dominio, a destra quella del codominio).",
     "Se il dominio è ℤ<sub>m</sub> e la legge usa un rappresentante: si controlla che non dipenda da esso (per [n] ↦ g<sup>n</sup> serve per(g) | m).",
     "Omomorfismo: f(x ∗ y) = f(x) ∗ f(y) con x, y generici.",
@@ -214,7 +214,7 @@ M("omomorfismo-nucleo", "Omomorfismo: buona definizione, nucleo, immagine (non a
     "Controimmagine di un elemento: vuota oppure un laterale del nucleo."],
   "φ : ℤ<sub>30</sub> → ℤ<sub>7</sub><sup>×</sup>, [a] ↦ [2<sup>a</sup>]. [2] ha periodo 3 in ℤ<sub>7</sub><sup>×</sup> (2, 4, 1) e 3 | 30: ben definita. φ([a] + [b]) = [2<sup>a+b</sup>] = [2<sup>a</sup>][2<sup>b</sup>]: omomorfismo. "
   "ker φ = {[a] : 3 | a} = {[0], [3], …, [27]}, 10 elementi; Im φ = {[1], [2], [4]}; 30 = 10 · 3, non iniettiva. φ({[2], [3], [5]}) = {[4], [1]}; φ<sup>−1</sup>({[2], [3]}) = {[1], [4], …, [28]} (a ≡ 1 mod 3).",
-  [45])
+  [53, 45])
 
 check("M13", comb(8, 3) * 2 * comb(5, 2) * comb(3, 2) // 2 == 1680 == formula_tipo(8, (3, 2, 2)))
 M("permutazioni-di-un-tipo", "Contare le permutazioni di un tipo (visto al tutorato)", [

@@ -2,12 +2,12 @@
 
 Fonte: video della registrazione Webex del 10 dic 2025 linkata su Moodle per L26, file `audio/algebra_L26_2025.mp4` (101 min 35 s, 1920×1080). Il video comincia con lo schermo nero (00:00); a 00:20 il titolo e il «Prev.» sono già scritti nel pannello in alto a sinistra. Finisce a 101:20 – 101:35 subito dopo «⟹ base on = {u₁, u₂, u₃}» dell'esempio finale, con il docente che parla davanti alla lavagna, senza saluti visibili.
 **La pausa è tagliata dal video, tra 51:50 e 51:52** (fotogrammi ogni 2 s da 51:40 a 52:00): a 51:50 ci sono ancora alla lavagna la dimostrazione estesa di ① e ② e la «Compressione dati»; a 51:52 i due pannelli di destra e il pannello in basso a sinistra sono già cancellati e sotto l'enunciato del teorema c'è il riassunto «DIM ① … ②». Il docente ha la stessa maglietta prima e dopo.
-**Trascrizione audio:** `trascrizioni/algebra_L26_2025.txt` **non disponibile** quando le lavagne sono state finite (14 dic 2026: nella cartella ci sono le trascrizioni di Algebra fino a L21 2025, nessuna di L22 – L26). Per questo nel file non ci sono note [a voce]: vanno aggiunte dopo, con la trascrizione.
+**Trascrizione audio:** `trascrizioni/algebra_L26_2025.txt`, non disponibile quando le lavagne sono state lette (14 dic 2026); le note [a voce] sono state aggiunte il 20 dic 2026, raccolte in fondo al file.
 Fotogrammi estratti ogni 20 s (**305**, da 00:00 a 101:20), in una cartella temporanea. **Sono stati letti tutti i 305 fotogrammi**, in 77 tavole di 4 fotogrammi consecutivi ridotti a 960×540 (l'ultima, 101:20, da sola), controllando per ogni pannello l'ultimo stato prima di cancellazioni e scorrimenti. Ritagli ingranditi a piena risoluzione ai fotogrammi (mm:ss) 00:20, 06:20 (tre ritagli: titolo, «Prev.», enunciato), 24:40 (due pannelli di destra), 25:20 (riga intera del «Prev.»), 33:00, 37:40, 40:40, 49:00, 51:40, 52:00, 56:20, 64:20 (due ritagli), 72:00, 74:20, 79:20, 84:00, 89:00, 93:40 (B₀), 97:00 (due ritagli), 101:20; fotogrammi aggiuntivi ogni 2 s da 51:40 a 52:00 (pausa). **Inquadratura**: larga e fissa per tutta la lezione (4 pannelli interi); il proiettore appeso copre la fine della prima riga del pannello in alto a sinistra (titolo, «Prev.», poi la fine della riga ① dell'esempio finale).
 
 Convenzioni (come per L23 e L24):
 - I tempi senza altra indicazione sono quelli dei fotogrammi (mm:ss).
-- **[a voce]**: nessuna in questo file (trascrizione assente, vedi sopra).
+- **[a voce]**: detto e non scritto; sono nella sezione in fondo.
 - **[verifica]** indica un controllo fatto a posteriori con SymPy, non presente in lezione.
 - «( a b ; c d )» indica la matrice con righe (a b) e (c d), «( a ; b ; c )» il vettore colonna. Prodotto scalare/hermitiano ⟨ , ⟩ (lineare nel primo argomento: ⟨λv, w⟩ = λ⟨v, w⟩, ⟨v, λw⟩ = λ̄⟨v, w⟩, come nella dispensa); «ON» / «on» = ortonormale; ᵗA = trasposta. La lavagna ha quattro pannelli (alto/basso, sinistra/destra) che scorrono in su e in giù; i due lati scorrono in modo indipendente.
 - Disegni descritti a parole.
@@ -208,8 +208,21 @@ Nessun errore di calcolo: p_A(t) = −t(t − 2)², autovalori 0 e 2, E₀ = Spa
 - Il simbolo davanti a (E₂ − E₁) nella frequenza (22:20): letto «m».
 - Fine della prima riga del titolo e del «Prev.» (dietro il proiettore): ricostruiti dal ritaglio a 25:20 («prodotto scal/Hermit… def pos») e dall'enunciato.
 
-## Note sulla trascrizione audio
-Trascrizione non disponibile al momento della stesura (14 dic 2026): mancano tutte le note [a voce], in particolare per: la storia di Newton, Hilbert e la meccanica quantistica (06:00 – 25:00, molte parti solo a voce e a gesti), il senso del disegno dell'ellissoide (31:20), il perché dei 10 autovalori nella compressione dati, la dimostrazione dell'autoaggiuntezza di S e dell'invarianza di U⊥, le eventuali indicazioni d'esame e la chiusura della lezione (il video finisce subito dopo «base on = {u₁, u₂, u₃}»).
+## Note dalla trascrizione audio (aggiunte il 20 dic 2026)
+Da `trascrizioni/algebra_L26_2025.txt` (Whisper; i tempi sono quelli dell'audio, pausa tagliata).
+- **[a voce] 04:12 – 05:20** «Il teorema che vi cambierà la vita»: la direzione più interessante è autoaggiunto ⟹ base ON di autovettori, autovalori reali.
+- **[a voce] 06:40 – 14:28** Storia del nome: spettro di Newton (dal latino, «immagine»), spettri di emissione come impronta digitale dei gas (spettroscopia), Hilbert chiama «spettro» l'insieme degli autovalori per somiglianza.
+- **[a voce] 29:45 – 30:54** Matrice del corpo rigido: gli autovettori sono le direzioni preferenziali di rotazione; il minimo e il massimo sforzo sono il più piccolo e il più grande autovalore, il terzo è un punto critico. Si può sostituire il corpo con un ellissoide con la stessa inerzia.
+- **[a voce] 34:54** Per la compressione si assume la matrice simmetrica («c'è sempre un modo» di renderla tale).
+- **[a voce] 36:36 – 38:23** La ridondanza dei dati si vede in pochi autovalori molto grandi e tanti piccoli, che si possono buttare.
+- **[a voce] 43:07** Davanti a una matrice simmetrica il primo pensiero deve essere: diagonalizzabile, autovalori reali, autovettori ortonormali.
+- **[a voce] 01:00:00 – 01:05:52** «S = T ristretto a U⊥ continua a essere autoaggiunto» è detto senza conti.
+- **[a voce] 01:11:10 – 01:13:41** Caso reale: «è solo l'idea», contano il concetto (si passa dai complessi per tornare ai reali) più dei dettagli.
+- **[a voce] 01:21:48** Gram-Schmidt un autospazio alla volta, altrimenti si rischia di perdere la proprietà di autovettore.
+- **[a voce] 01:25:50** Il polinomio caratteristico va tenuto scomposto in fattori: non aprire le parentesi.
+- **[a voce] 01:28:12 – 01:29:57** Controlli: autovalori reali (matrice simmetrica); dim E₀ = 1 e dim E₂ = 2, come le molteplicità algebriche.
+- **[a voce] 01:37:21 – 01:38:22** Un autospazio contiene sempre un vettore non nullo: se viene solo 0 c'è un errore nel sistema o nell'autovalore.
+- **[a voce] 01:40:38 – 01:41:21** Fine del corso; nessuna indicazione specifica sull'esame.
 
 ## Confronto con la dispensa §26
 - **In più alla lavagna:** la motivazione del nome «spettrale» (Newton 1666, spettro di emissione dei gas, Hilbert, meccanica quantistica: Hφ = Eφ con H autoaggiunto e livelli di energia = autovalori); l'esempio della matrice d'inerzia di un corpo rigido (assi principali, ellissoide); la compressione dati con Â = P̂ D̂ ᵗP̂ (la dispensa ha la stessa idea come PCA nel riquadro «Collegamento con l'informatica»); la ricetta in 4 passi «Come calcoliamo base on di autovettori» (Gram–Schmidt dentro ogni autospazio); la dimostrazione separata di ② (autospazi di autovalori diversi ortogonali), che nella dispensa è solo citata nell'esercizio 26.4.
