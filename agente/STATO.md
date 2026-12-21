@@ -1,4 +1,4 @@
-# Stato dei riassunti (aggiornato il 20 dic 2026)
+# Stato dei riassunti (aggiornato il 20 dic 2026; controllo del 21 dic: nessun capitolo nuovo)
 
 I riassunti vivono nel sito (`quaderno-privato/contenuti/<materia>.json`, https://quaderno-privato.vercel.app). Questa pagina dice solo **dove siamo** e **cosa manca**; la storia completa fino al 3 nov 2026 è in `_sistema/archivio/STATO_storico_fino_3nov2026.md` (fonti usate per ogni capitolo, decisioni, correzioni).
 
@@ -16,7 +16,7 @@ La colonna «Studiati» la aggiorna il piano serale da `_sistema/evid_export.jso
 ## Da riassumere
 - **Per il controllo settimanale (domenica sera):**
   - (fatti il 20 dic: Mate L23-L25 e tutorato MD 4, Fondamenti L33-L34, Algebra note L25-L26 e L8 2026; 10B di Programmazione confrontata: corregge solo un refuso, il cap. 29 era già giusto)
-  - Laboratorio: testi dei quiz Moodle Lab10-Es1/Es2 (ricerca binaria, somma di due) da confrontare con il cap. 20 (serve il login nel browser).
+  - Laboratorio: testi dei quiz Moodle Lab10-Es1/Es2 (ricerca binaria, somma di due) da confrontare con il cap. 20 (serve il login nel browser; il 21 dic il browser non era collegato).
   - Fondamenti: ripasso e simulazione dell'8 e 11 gennaio (lezioni del 21 dic e del 7, 14, 15 gen cancellate).
   - Algebra: in `fonti/Appunti/` due PDF di appunti ricevuti il 15 dic (provenienza non certa): confrontati il 20 dic, niente di importante che manchi.
 - **Mate L17 (19 nov)**: FATTA il 23 nov **solo dal libro** (Mori cap. 7, pp. 131-138 e 142-143; note in `fonti_testo/Matematica discreta/libro_Mori_congruenze_note.md`): cap. 56 congruenza come equivalenza e classi resto, 57 operazioni ben definite (tabelle ℤ₄, ℤ₅, ℤ₆), 58 classi invertibili e inverso con Bézout. Revisionati e pubblicati. Niente registrazione né appunti: quando arrivano gli appunti del docente (perm7?) confrontare e aggiungere con inserisci_blocchi_sito.py. Il libro chiede N ≥ 2 (il cap. 54 dice n > 0).
