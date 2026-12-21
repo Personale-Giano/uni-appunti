@@ -491,8 +491,10 @@ $('#pr-exam').addEventListener('click', () => startQuiz(false, { topic: '', n: S
 $('#pr-weak').addEventListener('click', () => startQuiz(true, { n: 10, mode: '1' }));
 $('#pr-gen').addEventListener('click', () => startQuiz(false, { topic: '__gen__', n: 10, mode: '1' }));
 const NOSHUF = /nessun|precedent|tutte le|entrambe|nessuna/i;
+// spiegazioni che citano le risposte per numero («la 2 è falsa», «la prima risposta»): mescolando, il numero indicherebbe un'altra risposta
+const CITA_NUM = /(^|[^\wà-ú])(l[ae]|alla|nella|della|dalla) ((risposte?|opzion[ei]) )?[1-5](?![\d.,]*\d| (ann|mes|giorn|settiman|or[ae]\b|punti|volte|fas[ei]|stad))|(opzion[ei]|rispost[ae]) [1-5]|(prima|seconda|terza|quarta|quinta|ultima) (risposta|opzione)/i;
 function prepare(q) { // mescola le opzioni (tranne "nessuna delle precedenti") così non si impara la posizione
-  if (q.gen || q.o.some(o => NOSHUF.test(o)) || /opzion|risposta [1-5]/i.test(q.q)) return Object.assign({}, q);
+  if (q.gen || q.o.some(o => NOSHUF.test(o)) || /opzion|risposta [1-5]/i.test(q.q) || CITA_NUM.test(q.s || '')) return Object.assign({}, q);
   const idx = shuffle([...q.o.keys()]);
   return Object.assign({}, q, { o: idx.map(i => q.o[i]), a: idx.indexOf(q.a - 1) + 1 });
 }
