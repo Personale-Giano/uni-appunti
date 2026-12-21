@@ -139,6 +139,22 @@ TESTI_SPAZIO = [
 ]
 
 
+def simulazione_esame(conf, sd):
+    """Simulazione dell'esame vero (pagina_studio/esame_spazio.js) con le quote scritte in spazio.json: si ferma se i conti non tornano."""
+    quiz = json.loads((sd / "data.json").read_text(encoding="utf-8"))["quiz"]
+    no, tot = set(conf.get("escludi", [])), 0
+    for g in conf["gruppi"]:
+        for cap in g["da"]:
+            n = sum(1 for q in quiz if q["args"][0] == cap and q["id"] not in no)
+            if n < g["per"]:
+                raise RuntimeError(f"simulazione: {cap} ha {n} domande, ne servono {g['per']}")
+            tot += g["per"]
+    if tot != conf["domande"]:
+        raise RuntimeError(f"simulazione: le quote danno {tot} domande invece di {conf['domande']}")
+    js = (PAG / "esame_spazio.js").read_text(encoding="utf-8")
+    return js.replace("/*ESAME_CONF*/null", json.dumps(conf, ensure_ascii=False).replace("</", "<\\/"))
+
+
 def homepage_spazio(sc, sd, py):
     r = subprocess.run([py, "-X", "utf8", str(SCRIPTS / "costruisci_quaderno_spazio.py"), str(sc), str(sd)], capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
@@ -156,6 +172,9 @@ def homepage_spazio(sc, sd, py):
     for a, b in TESTI_SPAZIO:
         html = sostituisci(html, a, b, "testo: " + a[:40])
     html = sostituisci(html, "</style>", "</style>" + CSS_SPAZIO, "stile dello spazio")
+    esame = json.loads((sc / "spazio.json").read_text(encoding="utf-8")).get("esame")
+    if esame:
+        html = sostituisci(html, "\nlet P = null;", "\n" + simulazione_esame(esame, sd) + "\nlet P = null;", "simulazione dell'esame")
     (sd / "index.html").write_text(html, encoding="utf-8")
     c = info["conti"]
     return f"homepage con {c['quiz']} quiz, {c['schede']} schede, {c['domande']} domande aperte"
