@@ -503,6 +503,14 @@ def minuti(htm):
     return max(1, round(len(re.sub(r"<[^>]+>", " ", htm).split()) / 190))
 
 
+def studio(htm):
+    """Tempo di studio al posto del tempo di lettura (testi visibili e script della pagina)."""
+    for a, b in (("lettura di circa ", "studio di circa "), (" min di lettura<", " min di studio<"), ("di lettura</div>", "di studio</div>"),
+                 ("+' di lettura'", "+' di studio'")):
+        htm = htm.replace(a, b)
+    return htm
+
+
 def durata(m):
     h, mm = divmod(m, 60)
     return f"{h} h {mm:02d} min" if h else f"{mm} min"
@@ -599,6 +607,10 @@ def main(argv):
     # Senza spazio.json è il Quaderno principale, con le materie e i colori di sempre.
     conf_f = cont / "spazio.json"
     spazio = json.loads(conf_f.read_text(encoding="utf-8")) if conf_f.exists() else None
+    # Uno spazio può chiedere il tempo di STUDIO (leggere, capire, riscrivere con parole proprie) al posto di quello di lettura:
+    # "tempo_studio": {"parole_al_minuto": 30} in spazio.json. Senza, si conta la lettura (190 parole al minuto).
+    ts = (spazio or {}).get("tempo_studio")
+    PAM = int(ts.get("parole_al_minuto", 30)) if ts else 190
     if spazio:
         chiari = ["#2744a8", "#b8302c", "#16703f", "#b25a0a", "#7a4fb5", "#0e7490"]
         scuri = ["#8fadff", "#ff9188", "#70dca2", "#ffb866", "#c3a6ff", "#67e8f9"]
@@ -629,7 +641,7 @@ def main(argv):
         nfig = sum(1 for c in caps for b in c["blocks"] if b.get("t") == "fig")
         for cp in caps:
             testi = [testo_semplice(b["h"]) for b in cp["blocks"] if b["t"] in ("p", "li", "pre", "h3", "h4", "h5")]
-            cp["min"] = max(1, round(sum(len(x.split()) for x in testi) / 190))
+            cp["min"] = max(1, round(sum(len(x.split()) for x in testi) / PAM))
             cp["tot"] = sum(1 for b in cp["blocks"] if b["t"] in ("p", "li", "pre"))
         tot_min = sum(cp["min"] for cp in caps)
         # "b": id dei blocchi di testo che esistono ancora: l'avanzamento online conta solo le evidenziazioni su questi
@@ -692,7 +704,10 @@ def main(argv):
                  '<button id="mnext" type="button" aria-label="Capitolo successivo">&rsaquo;</button></div>'
                  '<div id="toast" role="status"></div><div id="lb"><img alt=""></div>'
                  f'<script>{JS_PAGINA}</script></body>')
-        (base / f"{slug}.html").write_text(pagina(f"{nome} - Riassunto", "", corpo), encoding="utf-8")
+        pag = pagina(f"{nome} - Riassunto", "", corpo)
+        if ts:
+            pag = studio(pag)
+        (base / f"{slug}.html").write_text(pag, encoding="utf-8")
         schede.append((slug, nome, len(caps), nfig, tot_min))
         print(f"{nome}: {len(caps)} capitoli, {nfig} figure")
     (dest / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -723,7 +738,10 @@ def main(argv):
            f'<div id="resume"></div><div class="grid">{cards}</div>'
            f'<p class="foot">Aggiornato il {ora}. Nella pagina di lettura: <kbd>/</kbd> cerca, <kbd>j</kbd> e <kbd>k</kbd> cambiano capitolo, <kbd>h</kbd> mostra o nasconde le evidenziazioni.</p></div>'
            f'<script>{JS_INDICE}</script>{uscita}</body>')
-    (base / "index.html").write_text(pagina(spazio.get("titolo", "Il tuo Quaderno") if spazio else "Riassunti", "", idx), encoding="utf-8")
+    pag = pagina(spazio.get("titolo", "Il tuo Quaderno") if spazio else "Riassunti", "", idx)
+    if spazio and spazio.get("tempo_studio"):
+        pag = studio(pag)
+    (base / "index.html").write_text(pag, encoding="utf-8")
     return 0
 
 
