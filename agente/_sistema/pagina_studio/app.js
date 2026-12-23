@@ -240,7 +240,7 @@ function chapterHint(theme, mat) { // dove ripassare il tema: capitoli calcolati
   const t = ((DATA.temiCap || {})[m] || {})[theme];
   if (!t) return (m === 'Matematica discreta' && DATA.temi[theme]) ? '<p class="hint">Tema non ancora nei riassunti: arriva con le prossime lezioni.</p>' : '';
   const slug = typeof RSLUG !== 'undefined' ? RSLUG[m] : '';
-  const link = slug ? ` <a href="riassunti/${slug}.html#cap${t.n}">Apri ${t.v ? 'gli esercizi ' + t.v : 'il cap. ' + t.n} &rarr;</a>` : '';
+  const link = slug ? ` <a href="riassunti/${slug}.html#cap${t.n}">Apri ${t.e ? 'gli esercizi ' : 'il cap. '}${t.v ?? t.n} &rarr;</a>` : '';
   return `<p class="hint">Rivedi: ${esc(m)}, ${esc(t.cap)} del riassunto.${link}</p>`;
 }
 const subjIdx = m => Math.max(0, Object.keys(DATA.materie).indexOf(m));
@@ -394,9 +394,9 @@ function renderMaterie() {
   $('#materie').innerHTML = mats.map((m, i) => {
     const x = DATA.materie[m], pct = x.capitoli ? x.studiati / x.capitoli : 0, p = Math.round(100 * pct);
     const el = (x.elenco || []).slice().sort((a, b) => a.n - b.n);
-    // n è il numero interno (link e progressi), vn quello mostrato: gli esercizi ricominciano da 1
-    const vn = c => c.v || c.n, eti = c => c.v ? 'Esercizi ' + c.v : 'Cap. ' + c.n;
-    const one = (c, k) => `<button class="sq s${c.s}" style="--k:${k}" data-t="${esc(c.t)}" data-n="${c.n}" data-l="${eti(c)}" data-s="${c.s}" title="${eti(c)}: ${esc(c.t)}" aria-label="${c.v ? 'Esercizi ' + c.v : 'Capitolo ' + c.n}, ${c.s === 2 ? 'studiato' : (c.s === 1 ? 'studiato in parte' : 'da studiare')}: ${esc(c.t)}">${c.s === 2 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>' : vn(c)}</button>`;
+    // n è il numero interno (link e progressi), vn quello mostrato: teoria ed esercizi sono due elenchi, da 1
+    const vn = c => c.v ?? c.n, eti = c => (c.e ? 'Esercizi ' : 'Cap. ') + vn(c);
+    const one = (c, k) => `<button class="sq s${c.s}" style="--k:${k}" data-t="${esc(c.t)}" data-n="${c.n}" data-l="${eti(c)}" data-s="${c.s}" title="${eti(c)}: ${esc(c.t)}" aria-label="${c.e ? 'Esercizi' : 'Capitolo'} ${vn(c)}, ${c.s === 2 ? 'studiato' : (c.s === 1 ? 'studiato in parte' : 'da studiare')}: ${esc(c.t)}">${c.s === 2 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>' : vn(c)}</button>`;
     // capitoli studiati consecutivi (3 o più) raccolti in un'unica etichetta che si apre al tocco
     // prima la teoria (è quella che conta nella percentuale), poi, sotto una riga, i capitoli di soli esercizi
     const riga = el => { let sq = '', k = 0;

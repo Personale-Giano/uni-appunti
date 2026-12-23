@@ -23,7 +23,7 @@ UNI = BASE.parent.parent                                # cartella UNI
 PAG = BASE / "pagina_studio"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from anki_build import parse_cards  # noqa: E402
-from tipo_capitolo import elenco_mostrato, esercizi, mappa_esercizi, traduci_rimandi  # noqa: E402
+from tipo_capitolo import Numeri, elenco_mostrato, numeri_del_sito, traduci_rimandi, traduci_tutto  # noqa: E402
 
 # Percorsi dei Word: accetta sia i file sciolti in UNI\ sia le vecchie sottocartelle.
 WORD = {
@@ -126,7 +126,7 @@ def capitoli_per_tema():
         if not f.exists():
             continue
         caps = json.loads(f.read_text(encoding="utf-8"))["capitoli"]
-        mes = mappa_esercizi(caps)
+        numeri = Numeri(caps)
         testi = [(c["num"], c["titolo"] + "\n" + "\n".join(re.sub(r"<[^>]+>", "", b.get("h", "")) for b in c["blocks"])) for c in caps]
         for (m, tema), rx in COPERTURA_RX.items():
             if m != mat:
@@ -136,7 +136,7 @@ def capitoli_per_tema():
             # solo i capitoli dove il tema è denso (almeno il 35% del capitolo che ne parla di più): niente citazioni di passaggio
             nums = sorted(n for n, k in conta.items() if k >= max(2, 0.35 * mx))
             if nums:
-                out.setdefault(mat, {})[tema] = {"cap": elenco_mostrato(nums, mes), "n": (n := max(nums, key=lambda n: conta[n])), **({"v": mes[n]} if n in mes else {})}
+                out.setdefault(mat, {})[tema] = {"cap": elenco_mostrato(nums, numeri), "n": (n := max(nums, key=lambda n: conta[n])), "v": numeri.mostra(n), "e": int(n in numeri.es)}
     return out
 
 
@@ -165,13 +165,13 @@ def schede_dai_riassunti():
         if not f.exists():
             continue
         caps = json.loads(f.read_text(encoding="utf-8"))["capitoli"]
-        mes = mappa_esercizi(caps)
+        numeri = Numeri(caps)
         for c in caps:
             if not c["num"] or c["num"] < SCHEDE_AUTO_DA.get(mat, 10 ** 6):
                 continue
             titolo = re.sub(r"^\s*(?:Capitolo\s+)?\d+\s*[.:]?\s*", "", c["titolo"])
-            sezione, blocchi = titolo, [{**b, "h": traduci_rimandi(b["h"], mes)} if "h" in b and b["t"] != "pre" else b for b in c["blocks"]]
-            nc = f"esercizi {mes[c['num']]}" if c["num"] in mes else f"cap. {c['num']}"
+            sezione, blocchi = titolo, [{**b, "h": traduci_rimandi(b["h"], numeri)} if "h" in b else b for b in c["blocks"]]
+            nc = f"{'esercizi' if c['num'] in numeri.es else 'cap.'} {numeri.mostra(c['num'])}"
             for i, b in enumerate(blocchi):
                 if b["t"] in ("h3", "h4", "h5"):
                     sezione = _testo_scheda(b["h"]).replace("**", "")
@@ -193,7 +193,7 @@ def schede_dai_riassunti():
                 if tipo == "Definizione" and termine:
                     domanda = f"Definizione: che cos'è {termine.group(1).strip()}? ({nc}, {sezione})"
                 else:
-                    domanda = f"{tipo} {'degli' if c['num'] in mes else 'del'} {nc} «{titolo}», sezione «{sezione}»: enunciala."
+                    domanda = f"{tipo} {'degli' if c['num'] in numeri.es else 'del'} {nc} «{titolo}», sezione «{sezione}»: enunciala."
                 r = "\n".join(x for x in risposta if x)
                 out.append(dict(id="riass-" + b["b"].replace(".", "-") + "-" + slug[:4], m=mat, t=f"{nc[0].upper()}{nc[1:]} · {sezione}",
                                 d=domanda, r=r, lungo=len(r) > 400, da_quiz=False, auto=True))
@@ -362,8 +362,8 @@ def avanzamento():
             texts[mat] = text
             manuali = set((_manuale().get(mat) or []))   # capitoli che Emanuele ha chiesto di segnare come studiati senza evidenziarli
         res = [(n, t, 2 if n in manuali else s, hl, tot) for n, t, s, hl, tot in res]
-        teo = [r for r in res if not esercizi({"titolo": f"{r[0]}. {r[1]}"})]   # l'avanzamento conta solo la teoria
-        mes = mappa_esercizi([{"num": r[0], "titolo": f"{r[0]}. {r[1]}"} for r in res])   # gli esercizi mostrano numeri loro, da 1
+        numeri = Numeri([{"num": r[0], "titolo": f"{r[0]}. {r[1]}"} for r in res])   # numeri mostrati: due elenchi di fila, da 1
+        teo = [(numeri.mostra(r[0]), *r[1:]) for r in res if r[0] not in numeri.es]   # l'avanzamento conta solo la teoria
         done = [n for n, _, s, *_ in teo if s == 2]
         part = [n for n, _, s, *_ in teo if s == 1]
         todo = [n for n, _, s, *_ in teo if s == 0]
@@ -377,8 +377,8 @@ def avanzamento():
                     a = l[i + 1] if i + 1 < len(l) else None
             return ", ".join(parts)
         nota = f"Studiati: {rng(done)}." + (f" In parte: {rng(part)}." if part else "") + (f" Da studiare: {rng(todo)}." if todo else " Tutto studiato.")
-        out[mat] = dict(capitoli=len(teo), studiati=len(done), lezioni=(f"{len(teo)} capitoli di teoria (ultimo: {teo[-1][0]}. {teo[-1][1]})" + (f" e {len(mes)} di esercizi" if mes else "")) if teo else "nessun capitolo", prossimo=nota,
-                        elenco=[dict(n=n, t=t, s=s, hl=hl, tot=tot, e=int(n in mes), **({"v": mes[n]} if n in mes else {})) for n, t, s, hl, tot in res])
+        out[mat] = dict(capitoli=len(teo), studiati=len(done), lezioni=(f"{len(teo)} capitoli di teoria (ultimo: {teo[-1][0]}. {teo[-1][1]})" + (f" e {len(numeri.es)} di esercizi" if numeri.es else "")) if teo else "nessun capitolo", prossimo=nota,
+                        elenco=[dict(n=n, t=t, s=s, hl=hl, tot=tot, e=int(n in numeri.es), v=numeri.mostra(n)) for n, t, s, hl, tot in res])
     lab = capitoli_sito("laboratorio", evid, man_sito)   # il laboratorio fa parte di ciò che è stato trattato per Programmazione
     if lab is not None and "Programmazione" in texts:
         texts["Programmazione"] += "\n" + lab[1]
@@ -472,6 +472,9 @@ def main():
         pesi[tema] = sum(FREQ[i][1] / 150 + FREQ[i][2] / 30 for i in idx)
     mx = max(pesi.values()) or 1
     pesi = {k: round(v / mx, 3) for k, v in pesi.items()}
+    # domande, problemi e schede scritti a mano citano i numeri interni; quelle generate dai riassunti (auto) sono già tradotte
+    num = {m: numeri_del_sito(s) for m, s in SLUG.items()}
+    quiz, probs, cards = ([x if x.get("auto") else traduci_tutto(x, num.get(x.get("m") or "Matematica discreta", Numeri())) for x in l] for l in (quiz, probs, cards))
     data = dict(oggi=str(date.today()), quiz=quiz, problemi=probs, cards=cards, materie=avanz, freq=freq,
                 tagTema=TAG_TEMA, priorita=PRIORITA, temi=TEMI, temiCap=capitoli_per_tema(), pesi=pesi, piano=piano(), esami=ESAMI, esamiNota=ESAMI_NOTA, appelli=APPELLI, nascoste=nascoste, coperti=coperti)
     (PAG / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

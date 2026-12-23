@@ -27,7 +27,7 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
-from tipo_capitolo import elenco_mostrato, mappa_del_sito, traduci_rimandi  # noqa: E402
+from tipo_capitolo import elenco_mostrato, numeri_del_sito, traduci_tutto  # noqa: E402
 BASE = SCRIPTS.parent
 CARTELLA = BASE / "formulario"
 TIPI = {"definizione": "Definizione", "formula": "Formula", "teorema": "Teorema", "metodo": "Metodo",
@@ -82,15 +82,7 @@ def prova_a_leggere(m):
         mancano.append("decisore (o decisore_combinatoria)")
     if mancano:
         return None, f"in {jp.name} mancano (o sono vuote) le chiavi: {', '.join(mancano)}"
-    mes = mappa_del_sito(m["slug"])
-
-    def testi(x, chiave=None):   # «cap. 27» nei testi -> «cap. 1 degli Esercizi»; i campi cap e capitoli restano interni
-        if isinstance(x, dict):
-            return {k: testi(v, k) for k, v in x.items()}
-        if isinstance(x, list):
-            return [testi(v, chiave) for v in x]
-        return traduci_rimandi(x, mes) if isinstance(x, str) and chiave not in ("cap", "capitoli", "id") else x
-    dati = testi(dati)
+    dati = traduci_tutto(dati, numeri_del_sito(m["slug"]), salta=("cap", "capitoli", "id"))   # cap e capitoli restano interni
     dati["_decisore"] = dati[dec]
     return dati, None
 
@@ -298,18 +290,19 @@ def att(t):
     return html.escape(str(t), quote=True)
 
 
-_mappe = {}
+_numeri = {}
 
 
-def num_esercizi():
-    """Numeri mostrati dei capitoli di esercizi della materia (elenco a parte, da 1): {interno: mostrato}."""
-    return _mappe.setdefault(M["slug"], mappa_del_sito(M["slug"]))
+def numeri():
+    """Numeri di capitolo mostrati sul sito per la materia che si sta costruendo."""
+    if M["slug"] not in _numeri:
+        _numeri[M["slug"]] = numeri_del_sito(M["slug"])
+    return _numeri[M["slug"]]
 
 
 def link_cap(caps, classe="cap"):
-    es = num_esercizi()
-    return "".join(f'<a class="{classe}" href="{riassunto()}#cap{c}" title="Rileggi {f"gli esercizi {es[c]}" if c in es else f"il capitolo {c}"} nel riassunto">'
-                   f'{f"Es. {es[c]}" if c in es else f"Cap. {c}"}</a>' for c in caps)
+    n = numeri()
+    return "".join(f'<a class="{classe}" href="{riassunto()}#cap{c}" title="Rileggi {"gli esercizi" if c in n.es else "il capitolo"} {n.mostra(c)} nel riassunto">{n.corta(c)}</a>' for c in caps)
 
 
 IC = {
@@ -443,7 +436,7 @@ def sezione_html(s, i):
     caps = s["_cap"]
     capt = ""
     if caps:
-        capt = elenco_mostrato(caps, num_esercizi(), "–")
+        capt = elenco_mostrato(caps, numeri(), "–")
         capt = capt[0].upper() + capt[1:]
     nv = len(s["voci"])
     return (f'<section class="sez" id="sez-{s["_id"]}" data-sez="{s["_id"]}" aria-labelledby="h-{s["_id"]}">'
@@ -1311,9 +1304,9 @@ doc.addEventListener('keydown',function(e){
 (function(){
  var box=$('#dec-box');if(!box)return;var dati=JSON.parse($('#dati-decisore').textContent),nodi={},percorso=[];
  dati.forEach(function(n){nodi[n.id]=n});
- var RIASS=box.getAttribute('data-riass'),ES=JSON.parse(box.getAttribute('data-es')||'{}');
+ var RIASS=box.getAttribute('data-riass'),ETI=JSON.parse(box.getAttribute('data-eti')||'{}');
  function caps(c){if(c==null||c==='')return[];return(Array.isArray(c)?c:String(c).match(/\d+/g)||[]).map(String)}
- function capLink(c){return caps(c).map(function(n){return '<a class="cap" href="'+RIASS+'#cap'+n+'">'+(ES[n]?'Es. '+ES[n]:'Cap. '+n)+'</a>'}).join('')}
+ function capLink(c){return caps(c).map(function(n){return '<a class="cap" href="'+RIASS+'#cap'+n+'">'+(ETI[n]||'Cap. '+n)+'</a>'}).join('')}
  function disegna(focus){
   var h='',ult=percorso[percorso.length-1],nodo=ult&&ult.r?null:nodi[ult?ult.va:dati[0].id];
   if(percorso.length){h+='<ol class="perc" aria-label="Le tue risposte">';percorso.forEach(function(p,i){
@@ -1524,7 +1517,7 @@ def pagina(dati):
     decisore = (f'<section class="blocco" id="decisore" aria-labelledby="h-decisore" data-sez="{"combin" if mate else ""}" data-tipi="{"formula" if mate else "formula metodo"}">'
                 f'<header class="blk-h"><span class="sym" aria-hidden="true">{IC["bivio"]}</span>'
                 f'<div><h2 id="h-decisore">{M["dec_titolo"]}</h2><p>{M["dec_sotto"]}</p></div></header>'
-                f'<div class="dec" id="dec-box" data-riass="{riassunto()}" data-es="{html.escape(json.dumps(num_esercizi()), quote=True)}" aria-live="polite"><noscript>{M["dec_noscript"]}</noscript></div></section>')
+                f'<div class="dec" id="dec-box" data-riass="{riassunto()}" data-eti="{html.escape(json.dumps({n: numeri().corta(n) for n in {**numeri().es, **numeri().te} if numeri().cambia(n)}), quote=True)}" aria-live="polite"><noscript>{M["dec_noscript"]}</noscript></div></section>')
     metodi_html = (f'<section class="blocco" id="metodi" aria-labelledby="h-metodi"><header class="blk-h"><span class="sym" aria-hidden="true">{IC["passi"]}</span>'
                    '<div><h2 id="h-metodi">Metodi passo passo</h2><p>Le ricette degli esercizi d’esame, nell’ordine in cui si scrivono.</p></div></header>'
                    f'<div class="voci">{metodi}</div></section>')

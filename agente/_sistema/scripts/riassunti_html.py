@@ -5,7 +5,7 @@ Uso: python riassunti_html.py <cartella_uscita> [cartella_contenuti]
 Scrive: <uscita>/riassunti/*.html, <uscita>/riassunti/img/, <uscita>/meta.json
 """
 import hashlib
-from tipo_capitolo import esercizi, mappa_del_sito, mappa_esercizi, teoria_poi_esercizi, titolo_mostrato, traduci_rimandi
+from tipo_capitolo import Numeri, esercizi, numeri_del_sito, teoria_poi_esercizi, titolo_mostrato, traduci_rimandi
 from datetime import datetime
 import html
 import json
@@ -274,7 +274,7 @@ function buildRail(i){
   hs.forEach(function(h){var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;if(h.tagName==='H4')a.className='sub';if(h.tagName==='H5')a.className='sub sub2';if(h.closest('.imp'))a.classList.add('imp-l');if(h.closest('.imp-libro'))a.classList.add('imp-b');rail.appendChild(a);railLinks.push(a)});
   if(!hs.length)rail.innerHTML='';
 }
-/* gli esercizi hanno numeri loro, da 1: «Esercizi 3 / 12» */
+/* teoria ed esercizi hanno ciascuno il suo elenco, da 1: «Cap. 5 / 48», «Esercizi 3 / 12» */
 function etiCap(i){var es=!!caps[i].dataset.es,g=links.filter(function(a,k){return !!caps[k].dataset.es===es}),n=function(a){return a.querySelector('.num').textContent};return (es?'Esercizi ':'Cap. ')+(n(links[i])||(i+1))+' / '+(n(g[g.length-1])||caps.length)}
 function update(){
   ticking=false;var y=window.scrollY+110,i=0;
@@ -378,7 +378,7 @@ function refreshUI(){
   });
   var tx=$('#herotxt');if(tx)tx.innerHTML=nt+' capitoli'+(ne?' di teoria':'')+' &middot; '+fatti+' studiati'+(inz?', '+inz+' iniziati':'')+' &middot; lettura di circa '+tx.dataset.lett+(ne?' &middot; più '+ne+' di esercizi'+(fe?' ('+fe+' fatti)':''):'');
   var nx=-1;for(var k=0;k<caps.length;k++){if(st[k].s!==2){nx=k;break}}
-  var act=$('.hero .act');if(act){var c0=caps[0].id;act.innerHTML=nx<0?'<a class="btn" href="#'+c0+'">Ripassa dall&rsquo;inizio</a>':'<a class="btn" href="#'+caps[nx].id+'">'+(isNaN(st[nx].num)?'Continua a leggere':(caps[nx].dataset.es?'Continua dagli esercizi '+caps[nx].dataset.v:'Continua dal capitolo '+st[nx].num))+'</a><a class="btn ghost" href="#'+c0+'">Dall&rsquo;inizio</a>'}
+  var act=$('.hero .act');if(act){var c0=caps[0].id;act.innerHTML=nx<0?'<a class="btn" href="#'+c0+'">Ripassa dall&rsquo;inizio</a>':'<a class="btn" href="#'+caps[nx].id+'">'+(isNaN(st[nx].num)?'Continua a leggere':(caps[nx].dataset.es?'Continua dagli esercizi ':'Continua dal capitolo ')+caps[nx].dataset.v)+'</a><a class="btn ghost" href="#'+c0+'">Dall&rsquo;inizio</a>'}
 }
 function post(o){return fetch('/api/evid',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 function unisci(rs,r){var v=rs.concat([r]).sort(function(a,b){return a[0]-b[0]}),m=[];v.forEach(function(x){var u=m[m.length-1];if(u&&x[0]<=u[1])u[1]=Math.max(u[1],x[1]);else m.push([x[0],x[1]])});return m}
@@ -476,7 +476,7 @@ fetch('/api/avanzamento',{credentials:'same-origin'}).then(function(r){return r.
     c.querySelector('.mc-sub').innerHTML=fatti+' di '+tot+' capitoli'+(ne?' di teoria':'')+' studiati'+(inz?' &middot; '+inz+' iniziati':'')+' &middot; circa '+c.dataset.lett+' di lettura';
     var nx=null;for(var i=0;i<d.capitoli.length;i++){if(d.capitoli[i].s!==2){nx=d.capitoli[i];break}}
     var mn=c.querySelector('.mc-next'),go=c.querySelector('.mc-go');
-    if(nx){mn.innerHTML='Prossimo da studiare: <b>'+(nx.v?'Esercizi '+nx.v+' &middot; ':nx.num!=null?'Cap. '+nx.num+' &middot; ':'')+nx.titolo.replace(/^\s*(?:Capitolo\s+)?\d+\s*[.:]?\s*/,'').replace(/</g,'&lt;')+'</b>';go.innerHTML='Continua &rarr;';c.href=c.dataset.slug+'.html#'+nx.id}
+    if(nx){mn.innerHTML='Prossimo da studiare: <b>'+(nx.num!=null?(nx.es?'Esercizi ':'Cap. ')+(nx.v!=null?nx.v:nx.num)+' &middot; ':'')+nx.titolo.replace(/^\s*(?:Capitolo\s+)?\d+\s*[.:]?\s*/,'').replace(/</g,'&lt;')+'</b>';go.innerHTML='Continua &rarr;';c.href=c.dataset.slug+'.html#'+nx.id}
     else{mn.textContent='Hai studiato tutto: puoi ripassare dall\u2019inizio.';go.innerHTML='Apri &rarr;'}
   })}).catch(function(){});
 (function(){
@@ -657,15 +657,15 @@ def main(argv):
         caps = teoria_poi_esercizi(dati["capitoli"])   # i capitoli di soli esercizi in fondo, sotto una riga a parte
         teo = [c for c in caps if not esercizi(c)]
         nes = len(caps) - len(teo)
-        # gli esercizi mostrano numeri loro, da 1 (id e num interni non cambiano): titoli e rimandi nei testi si traducono qui
-        mes = mappa_esercizi(caps)
+        # teoria ed esercizi mostrano ciascuno numeri di fila, da 1 (id e num interni non cambiano): titoli e rimandi nei testi si traducono qui
+        numeri = Numeri(caps)
         for c in [{"blocks": dati.get("preambolo", [])}] + caps:
             for b in c["blocks"]:
                 for k in ("h", "cap"):
-                    if b.get(k) and b["t"] != "pre":
-                        b[k] = traduci_rimandi(b[k], mes, lambda s: mappa_del_sito(s, cont))
+                    if b.get(k):
+                        b[k] = traduci_rimandi(b[k], numeri, lambda s: numeri_del_sito(s, cont))
         for cp in caps:
-            cp["v"], cp["tv"] = mes.get(cp["num"]), titolo_mostrato(cp, mes)
+            cp["v"], cp["tv"] = numeri.mostra(cp["num"]), titolo_mostrato(cp, numeri)
         # figure: dalla cartella dei contenuti alla pagina
         for c in [{"blocks": dati.get("preambolo", [])}] + caps:
             for b in c["blocks"]:
@@ -681,11 +681,11 @@ def main(argv):
         tot_min = sum(cp["min"] for cp in teo)
         # "b": id dei blocchi di testo che esistono ancora: l'avanzamento online conta solo le evidenziazioni su questi
         # (stessa regola di capitoli_sito() nella build: un blocco tolto non deve più contare come studiato)
-        meta[slug] = {"nome": nome, "capitoli": [{"id": cp["id"], "num": cp["num"], "titolo": cp["titolo"], "min": cp["min"], "tot": cp["tot"], **({"es": 1, "v": cp["v"]} if esercizi(cp) else {}),
+        meta[slug] = {"nome": nome, "capitoli": [{"id": cp["id"], "num": cp["num"], "titolo": cp["titolo"], "min": cp["min"], "tot": cp["tot"], "v": cp["v"], **({"es": 1} if esercizi(cp) else {}),
                                                   "b": [b["b"] for b in cp["blocks"] if b["t"] in ("p", "li", "pre")]} for cp in caps]}
         voci, quadr = [], []
         for i, cp in enumerate(caps):
-            n = cp["v"] or cp["num"]
+            n = cp["v"]
             if nes and i == len(teo):
                 voci.append('<h4 class="sep">Esercizi</h4>')
                 quadr.append('<span class="sep">Esercizi</span>')
@@ -713,7 +713,7 @@ def main(argv):
             titolo = (f'<h2 id="{cp["id"]}-t">{html.escape(cp["tv"])}'
                       f'<a class="ha" href="#{cp["id"]}" aria-label="Copia il link a questa sezione"></a></h2>')
             meta_cap = f'<div class="capmeta"><span class="badge b0"><i></i>Da studiare</span><span>{cp["min"]} min di lettura</span></div>'
-            sezioni.append(f'<section class="cap" id="{cp["id"]}" data-num="{cp["num"] if cp["num"] is not None else ""}"{f" data-es=1 data-v={cp['v']}" if esercizi(cp) else ""}>'
+            sezioni.append(f'<section class="cap" id="{cp["id"]}" data-num="{cp["num"] if cp["num"] is not None else ""}" data-v="{cp["v"] if cp["v"] is not None else ""}"{" data-es=1" if esercizi(cp) else ""}>'
                            f'{titolo}{meta_cap}{render_blocchi(cp["blocks"])}{nav}</section>')
         top = ('<header class="top"><div class="top-in">'
                + indietro +

@@ -20,7 +20,7 @@ SCHEMI = BASE / "schemi"
 sys.path.insert(0, str(SCRIPTS))
 from aggiungi_capitolo_sito import parti_da_testo  # noqa: E402
 from migra_word import html_parti  # noqa: E402
-from tipo_capitolo import mappa_del_sito  # noqa: E402
+from tipo_capitolo import numeri_del_sito, traduci_rimandi  # noqa: E402
 
 MATERIE = [("programmazione", "Programmazione"), ("laboratorio", "Programmazione, Laboratorio"),
            ("algebra", "Algebra lineare"), ("matematica-discreta", "Matematica discreta"), ("fondamenti", "Fondamenti dell'Informatica")]
@@ -139,7 +139,13 @@ IC = {
 }
 
 
-_mappe = {}   # numeri mostrati dei capitoli di esercizi, per materia
+_numeri = {}
+
+
+def numeri(slug):   # numeri di capitolo mostrati sul sito, per materia
+    if slug not in _numeri:
+        _numeri[slug] = numeri_del_sito(slug)
+    return _numeri[slug]
 
 
 def scheda_html(s, slug, imgdir):
@@ -149,15 +155,15 @@ def scheda_html(s, slug, imgdir):
         lab = c.lower().startswith("lab")
         n = re.sub(r"\D", "", c)
         dest = "laboratorio" if (lab or slug == "laboratorio") else slug
-        k = _mappe.setdefault(dest, mappa_del_sito(dest)).get(int(n))   # gli esercizi mostrano numeri loro, da 1
-        chips += f'<a class="cap" href="../riassunti/{dest}.html#cap{n}" title="Rileggi nel riassunto">{f"Es. {k}" if k else ("Lab " if lab else "Cap. ") + n}</a>'
+        chips += f'<a class="cap" href="../riassunti/{dest}.html#cap{n}" title="Rileggi nel riassunto">{f"Lab {n}" if lab else numeri(dest).corta(int(n))}</a>'
     defn, corpo, lis = "", "", []
 
     def chiudi():
         nonlocal corpo, lis
         if lis:
             corpo += '<ul class="pts">' + "".join(f"<li>{x}</li>" for x in lis) + "</ul>"; lis = []
-    for p in s["parti"]:
+    parti = [(p[0], traduci_rimandi(p[1], numeri(slug)), *p[2:]) if p[0] in ("def", "li", "p", "warn", "fig") else p for p in s["parti"]]
+    for p in parti:
         if p[0] == "li":
             lis.append(p[1]); continue
         chiudi()

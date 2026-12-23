@@ -67,7 +67,7 @@ async function mergeAv(d) {
       const el = x.capitoli.map(c => ({ n: c.num, t: c.titolo.replace(/^\s*(?:Capitolo\s+)?\d+\s*[.:]?\s*/, ''), s: c.s, hl: c.hl, tot: c.tot, e: c.es ? 1 : 0, v: c.v })).sort((a, b) => a.n - b.n);
       const te = el.filter(c => !c.e), es = el.filter(c => c.e);   // l'avanzamento conta solo la teoria
       const mm = d.materie[m]; mm.capitoli = te.length; mm.studiati = te.filter(c => c.s === 2).length; mm.elenco = el;
-      const done = te.filter(c => c.s === 2).map(c => c.n), part = te.filter(c => c.s === 1).map(c => c.n), todo = te.filter(c => c.s === 0).map(c => c.n);
+      const vn = c => c.v ?? c.n, done = te.filter(c => c.s === 2).map(vn), part = te.filter(c => c.s === 1).map(vn), todo = te.filter(c => c.s === 0).map(vn);
       mm.prossimo = 'Studiati: ' + rng(done) + '.' + (part.length ? ' In parte: ' + rng(part) + '.' : '') + (todo.length ? ' Da studiare: ' + rng(todo) + '.' : ' Tutto studiato.');
     });
   } catch (e) {}
