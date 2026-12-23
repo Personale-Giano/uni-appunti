@@ -408,6 +408,41 @@ def piano():
     return m.group(1).strip() if m else ""
 
 
+def piano_studio():
+    """Il piano giorno per giorno, dalle tabelle di tutor/stato/piano_sessione.md (righe con una data «gg/m»).
+    Capitoli: numeri del sito, «veloce» = v. Se il file manca o una riga non si legge, si ferma: meglio che un piano a metà."""
+    p = BASE.parent / "tutor" / "stato" / "piano_sessione.md"
+    if not p.exists():
+        return []
+    MAT = {"Mate": "Matematica discreta", "Fondamenti": "Fondamenti Info", "Programmazione": "Programmazione"}
+    out, solo = [], ""
+    for r in p.read_text(encoding="utf-8").splitlines():
+        if r.startswith("## "):
+            s = re.search(r"Solo (\w+):", r)
+            solo = MAT[s.group(1)] if s else ""
+        c = [x.strip().replace("**", "") for x in r.strip().strip("|").split("|")]
+        g = re.match(r"(?:lun|mar|mer|gio|ven|sab|dom) (\d{1,2})/(\d{1,2})\b", c[0]) if r.startswith("|") else None
+        if not g:
+            continue
+        gg, mm = int(g.group(1)), int(g.group(2))
+        x = dict(d=date(2026 if mm > 8 else 2027, mm, gg).isoformat())
+        if solo:
+            x.update(k="esame" if c[1].startswith("Esame") else "ripasso", m=solo, x=c[1])
+        elif c[1] in MAT:
+            ore = re.match(r"([\d.]+) h", c[3])
+            x.update(k="studio", m=MAT[c[1]], min=round(float(ore.group(1)) * 60), cap=[])
+            for q in c[2].split(";"):
+                n = int(re.match(r"\s*(\d+)", q).group(1))
+                x["cap"].append(dict(v=n, r=1) if "veloce" in q else dict(v=n))
+        else:
+            assert c[1] in ("Libero", "Margine"), f"piano_sessione.md, riga non capita: {r}"
+            x.update(k=c[1].lower(), x=c[2])
+        out.append(x)
+    date_ = [x["d"] for x in out]
+    assert date_ == sorted(set(date_)), "piano_sessione.md: giorni ripetuti o fuori ordine"
+    return out
+
+
 def diff_evidenziazioni(avanz):
     """Confronta le evidenziazioni gialle di oggi con l'ultimo controllo (evidenziazioni.json) e scrive evidenziazioni_oggi.md."""
     import json as _j
@@ -476,7 +511,7 @@ def main():
     num = {m: numeri_del_sito(s) for m, s in SLUG.items()}
     quiz, probs, cards = ([x if x.get("auto") else traduci_tutto(x, num.get(x.get("m") or "Matematica discreta", Numeri())) for x in l] for l in (quiz, probs, cards))
     data = dict(oggi=str(date.today()), quiz=quiz, problemi=probs, cards=cards, materie=avanz, freq=freq,
-                tagTema=TAG_TEMA, priorita=PRIORITA, temi=TEMI, temiCap=capitoli_per_tema(), pesi=pesi, piano=piano(), esami=ESAMI, esamiNota=ESAMI_NOTA, appelli=APPELLI, nascoste=nascoste, coperti=coperti)
+                tagTema=TAG_TEMA, priorita=PRIORITA, temi=TEMI, temiCap=capitoli_per_tema(), pesi=pesi, piano=piano(), calendario=piano_studio(), esami=ESAMI, esamiNota=ESAMI_NOTA, appelli=APPELLI, nascoste=nascoste, coperti=coperti)
     (PAG / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     head = (PAG / "template.html").read_text(encoding="utf-8").split('<div class="app">')[0]

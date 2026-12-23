@@ -176,8 +176,8 @@ details[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
 .bento { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .b-hero, .b-streak, .b-exams, .b-subj, .b-side, .b-freq, .b-plan { min-width: 0; }
 @media (min-width: 960px) {
-  .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; grid-template-areas: "hero hero hero hero hero hero hero hero hero hero hero hero" "exams exams exams exams exams exams exams exams exams exams exams exams" "subj subj subj subj subj subj subj subj subj subj subj subj" "freq freq freq freq freq freq freq side side side side side" "plan plan plan plan plan plan plan plan plan plan plan plan"; }
-  .b-hero { grid-area: hero; } .b-streak { grid-area: streak; } .b-exams { grid-area: exams; } .b-subj { grid-area: subj; } .b-freq { grid-area: freq; } .b-side { grid-area: side; } .b-plan { grid-area: plan; }
+  .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; grid-template-areas: "hero hero hero hero hero hero hero hero hero hero hero hero" "cal cal cal cal cal cal cal cal cal cal cal cal" "exams exams exams exams exams exams exams exams exams exams exams exams" "subj subj subj subj subj subj subj subj subj subj subj subj" "freq freq freq freq freq freq freq side side side side side" "plan plan plan plan plan plan plan plan plan plan plan plan"; }
+  .b-hero { grid-area: hero; } .b-cal { grid-area: cal; } .b-streak { grid-area: streak; } .b-exams { grid-area: exams; } .b-subj { grid-area: subj; } .b-freq { grid-area: freq; } .b-side { grid-area: side; } .b-plan { grid-area: plan; }
 }
 .b-side { display: grid; gap: 16px; align-content: start; }
 
@@ -326,6 +326,33 @@ details[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
 .plan-body { padding-top: 12px; display: grid; gap: 4px; }
 .plan-body p { margin: 0 0 8px; max-width: 80ch; } .plan-body strong { color: var(--accent); }
 .plan-body ul { margin: 0 0 8px; padding-left: 20px; }
+
+/* piano di studio giorno per giorno */
+.b-cal { min-width: 0; display: grid; gap: 14px; }
+.cal-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+.cal-h h2 { margin: 0; }
+.cal-oggi { border-left: 5px solid var(--c, var(--accent)); background: var(--surface-2); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.cal-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; font: 700 1.12rem/1.25 var(--font-display); }
+.cal-t small { font: 600 .88rem var(--font-body); color: var(--muted); }
+.cal-caps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cal-caps a, .cal-caps span.riga { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 44px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.25; }
+.cal-caps a:hover { border-color: var(--c); }
+.cal-n { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; border: 1.5px solid var(--line); font: 700 .82rem var(--font-mono); color: var(--muted); }
+.fatto .cal-n { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.cal-n svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cal-nota { margin: 0; font-size: .92rem; line-height: 1.45; }
+.cal-nota.isc { font-weight: 700; color: var(--orange); }
+.cal-giorni { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
+.cal-f { margin: 14px 0 2px; font: 700 1rem var(--font-display); color: var(--c, var(--ink)); }
+.cal-g { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 8px 10px; border-left: 3px solid var(--c, var(--line)); font-size: .94rem; line-height: 1.4; }
+.cal-g .gg { font-weight: 700; white-space: nowrap; }
+.cal-g .st { font-size: .8rem; font-weight: 700; color: var(--muted); text-align: right; }
+.cal-g .st.ok { color: var(--green); } .cal-g .st.no { color: var(--orange); }
+.cal-g.ora { background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+.cal-g.passato .cosa { color: var(--muted); }
+.cal-g.esame .cosa { font-weight: 700; }
+.cal-tutti summary { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; cursor: pointer; font-weight: 700; color: var(--accent); }
+@media (max-width: 560px) { .cal-g { grid-template-columns: 74px minmax(0, 1fr); gap: 8px; } .cal-g .st { grid-column: 2; text-align: left; } }
 
 /* skeleton */
 .skel-wrap { display: grid; gap: 16px; }

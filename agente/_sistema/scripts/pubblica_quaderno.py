@@ -4,7 +4,7 @@ Vercel pubblica da solo ogni volta che il repo riceve un nuovo commit.
 
 Uso:  python pubblica_quaderno.py [--repo CARTELLA] [--push] [--no-build]
 """
-import argparse
+import argparse, time
 import json
 import re
 import shutil
@@ -176,7 +176,15 @@ def homepage_spazio(sc, sd, py):
     esame = json.loads((sc / "spazio.json").read_text(encoding="utf-8")).get("esame")
     if esame:
         html = sostituisci(html, "\nlet P = null;", "\n" + simulazione_esame(esame, sd) + "\nlet P = null;", "simulazione dell'esame")
-    (sd / "index.html").write_text(html, encoding="utf-8")
+    # riassunti_html.py ha appena scritto qui un index.html provvisorio: per qualche secondo l'antivirus può tenerlo aperto
+    # (Errno 22 o 13) e la scrittura fallisce. Si riprova fino a 20 secondi.
+    for giro in range(40):
+        try:
+            (sd / "index.html").write_text(html, encoding="utf-8"); break
+        except OSError:
+            if giro == 39:
+                raise
+            time.sleep(.5)
     c = info["conti"]
     return f"homepage con {c['quiz']} quiz, {c['schede']} schede, {c['domande']} domande aperte"
 
