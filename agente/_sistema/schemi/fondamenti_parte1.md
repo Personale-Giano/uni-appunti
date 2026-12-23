@@ -1,6 +1,6 @@
 # Memoria e circuiti
 
-## Circuiti sequenziali e flip-flop {1, 5}
+## Circuiti sequenziali e flip-flop {1, 2}
 = Un **circuito sequenziale** ricorda il passato: la sua uscita dipende dagli ingressi di adesso e dallo **stato** interno.
 - Nei **circuiti combinatori** conta solo l'ingresso del momento.
 - La memoria nasce dal **ciclo di retroazione** (feedback): il segnale gira in tondo e tiene dentro un bit.
@@ -10,7 +10,7 @@
 ! Gli ingressi 11 (scrivi 1 e scrivi 0 insieme) sono un comando non lecito: il flip-flop diventa instabile.
 > Vedi anche: Operazioni booleane e porte logiche, Memoria principale
 
-## Operazioni booleane e porte logiche {5, 13}
+## Operazioni booleane e porte logiche {2, 6}
 = Operazioni sui valori 0 (falso) e 1 (vero), realizzate in hardware dalle **porte logiche**, in cui 0 e 1 sono due livelli di tensione.
 ![Le porte AND, OR, XOR e NOT con le tavole](figure/fond/ch05_porte_logiche.png)
 - **AND**: 1 solo se entrambi gli ingressi sono 1 (interruttori in serie).
@@ -20,7 +20,7 @@
 - Collegando porte si ottengono i flip-flop, quindi la memoria.
 > Vedi anche: Circuiti sequenziali e flip-flop, Congiunzione disgiunzione e negazione
 
-## Memoria principale {5}
+## Memoria principale {2}
 = Una lunga fila di **celle** da un **byte** (8 bit), ciascuna con un **indirizzo** numerico che parte da 0.
 ![celle numerate e i bit della cella 3](figure/fond/ch05_celle_memoria.png)
 - **MSB** (bit più significativo) è il bit a sinistra, quello che pesa di più; **LSB** è quello a destra.
@@ -29,7 +29,7 @@
 ! In informatica 1 KB = 2^{10} = 1024 byte, non 1000 (e 1 MB = 1024 KB, 1 GB = 1024 MB).
 > Vedi anche: Notazione esadecimale, Dischi magnetici
 
-## Dischi magnetici {3}
+## Dischi magnetici {1}
 = La **memoria di massa** (o secondaria) è non volatile, capiente ed economica; l'**HDD** ha piatti rotanti con accesso diretto ai dati.
 ![Tracce concentriche, settori e testina](figure/fond/ch03_hdd_tracce_settori.png)
 - **Tracce** concentriche divise in **settori** (quantità fissa di dati); tracce alla stessa distanza su più piatti formano un **cilindro**.
@@ -38,7 +38,7 @@
 ! Le tracce dell'HDD sono cerchi concentrici, non una spirale: la spirale è dei CD e DVD.
 > Vedi anche: Dischi ottici e memorie flash, Memoria principale
 
-## Dischi ottici e memorie flash {3}
+## Dischi ottici e memorie flash {1}
 = I **dischi ottici** si leggono con un laser; le **memorie flash** (SSD, schede SD) non hanno parti meccaniche.
 ![In un CD i dati stanno su un'unica traccia a spirale](figure/fond/ch03_cd_spirale.png)
 - CD, DVD e Blu-ray hanno un'unica traccia a **spirale** dal centro verso l'esterno: ottimi per flussi continui, meno per l'accesso casuale.
@@ -49,7 +49,7 @@
 
 # Basi e conversioni
 
-## Notazione esadecimale {2, 4}
+## Notazione esadecimale {1, 2}
 = La base 16 è un'abbreviazione dei bit: ogni cifra esadecimale sta per un blocco di 4 bit (2^{4} = 16 combinazioni).
 ![10110101 diviso in due blocchi da 4 bit](figure/fond/ch02_blocchi_esadecimale.png)
 - Simboli 0-9 e A = 10, B = 11, C = 12, D = 13, E = 14, F = 15 (F = 1111, A = 1010).
@@ -59,7 +59,7 @@
 ! Dentro il calcolatore i dati restano sempre in binario: l'esadecimale è solo una scrittura comoda per chi programma.
 > Vedi anche: Da binario a decimale, Immagini bitmap e vettoriali
 
-## Da binario a decimale {7}
+## Da binario a decimale {3}
 = Nella **notazione posizionale** in base 2 ogni posizione verso sinistra pesa il doppio: 1, 2, 4, 8, 16, 32…
 - Il valore è la somma dei pesi delle posizioni che contengono 1.
 - Il peso della cifra più a destra è 2^{0} = 1.
@@ -69,7 +69,7 @@
 ```
 > Vedi anche: Da decimale a binario, Punto radice
 
-## Da decimale a binario {7}
+## Da decimale a binario {3}
 = **Divisioni successive** per 2: si annotano i resti finché il quoziente diventa 0, poi si leggono dal basso verso l'alto.
 ![13 diventa 1101](figure/fond/ch07_divisioni_successive.png)
 - Il primo resto è l'LSB, l'ultimo è l'MSB.
@@ -77,7 +77,7 @@
 ! Leggere i resti nell'ordine in cui escono dà il numero al contrario: si leggono dall'ultimo al primo.
 > Vedi anche: Da binario a decimale
 
-## Addizione binaria {7}
+## Addizione binaria {3}
 = Si somma colonna per colonna da destra, come in decimale, con quattro casi e il riporto.
 ![11010 + 11011 = 110101 con i riporti](figure/fond/ch07_somma_binaria.png)
 - 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1.
@@ -86,7 +86,7 @@
 - Controllo: 26 + 27 = 53.
 > Vedi anche: Somma e overflow in complemento a due
 
-## Punto radice {7}
+## Punto radice {3}
 = Il **punto radice** è la virgola del binario: a destra ci sono le potenze negative di 2.
 - Pesi dopo il punto: 2^{-1} = 1/2, 2^{-2} = 1/4, 2^{-3} = 1/8…
 - Per sommare numeri con il punto si incolonnano i punti radice.
@@ -97,7 +97,7 @@
 
 # Interi e complemento a due
 
-## Complemento a due {8}
+## Complemento a due {4}
 = Rappresentazione degli interi con segno su un numero **fisso** di bit; il bit di sinistra è il **bit di segno** (0 non negativo, 1 negativo).
 ![I 16 valori a 4 bit sul cerchio](figure/fond/ch08_complemento_a_due.png)
 - A 4 bit: da 0000 (0) a 0111 (+7); 1111 è −1 e si scende fino a 1000 = −8.
@@ -106,7 +106,7 @@
 ! A 4 bit +8 non esiste: il massimo è +7, mentre il minimo è −8.
 > Vedi anche: Copia e complementa, Somma e overflow in complemento a due
 
-## Copia e complementa {8}
+## Copia e complementa {4}
 = Per cambiare segno: da destra si copiano i bit fino al primo 1 compreso, poi si invertono tutti gli altri.
 ```
 +6 = 0110
@@ -118,7 +118,7 @@
 - Esempio: +5 = 0101 diventa −5 = 1011.
 > Vedi anche: Complemento a due
 
-## Somma e overflow in complemento a due {8}
+## Somma e overflow in complemento a due {4}
 = Si somma come in binario puro tenendo la lunghezza fissa; A − B diventa A + (−B).
 ```
  7 − 5:  0111 + 1011 = 1 0010 → 0010 = +2
@@ -131,7 +131,7 @@
 ! Il riporto che si butta via non è overflow: in 7 − 5 c'è un riporto ma il risultato +2 è giusto.
 > Vedi anche: Copia e complementa, Addizione binaria
 
-## Notazione in eccesso {8, 9}
+## Notazione in eccesso {4}
 = Si elencano le combinazioni in ordine crescente e lo zero è la prima che inizia con 1; sopra ci sono i positivi, sotto i negativi.
 - A 4 bit lo zero è 1000 (che in binario puro vale 8): **Excess-8**. A 3 bit lo zero è 100: **Excess-4**.
 - Valore vero = valore in binario puro − eccesso: in Excess-8, 1011 vale 11 − 8 = 3.
@@ -140,7 +140,7 @@
 
 # Virgola mobile
 
-## Virgola mobile a 8 bit {9}
+## Virgola mobile a 8 bit {4}
 = La **virgola mobile** è la notazione scientifica in binario: si salvano le cifre significative e la posizione del punto radice.
 - Modello del corso su un byte: 1 bit di **segno**, 3 bit di **esponente** in Excess-4, 4 bit di **mantissa**.
 - Il punto radice si intende all'estrema sinistra della mantissa; l'esponente dice di quante posizioni spostarlo.
@@ -150,20 +150,20 @@
 ```
 > Vedi anche: Notazione in eccesso, Errore di troncamento
 
-## Standard IEEE 754 {9}
+## Standard IEEE 754 {4}
 = Gli standard dei calcolatori reali per la virgola mobile.
 - **Singola precisione** (32 bit): 1 segno, 8 esponente (Excess-127), 23 mantissa; circa 7 cifre decimali, da 10^{−37} a 10^{38}.
 - **Doppia precisione** (64 bit): 1 segno, 11 esponente (Excess-1023), 52 mantissa; circa 15 cifre decimali.
 > Vedi anche: Virgola mobile a 8 bit
 
-## Errore di troncamento {9}
+## Errore di troncamento {4}
 = Se un numero richiede più cifre di quante ne stanno nella mantissa, quelle in eccesso vengono buttate (**errore di troncamento** o di arrotondamento).
 - 2 5/8 = 10.101 richiede 5 cifre: la mantissa tiene 1010 e si salva 01101010, cioè 2 1/2.
 - Molte frazioni decimali sono periodiche in binario: 0,1 non si rappresenta esattamente.
 - Per i soldi si lavora con interi in complemento a due (gli importi in centesimi).
 > Vedi anche: Somma in virgola mobile, Virgola mobile a 8 bit
 
-## Somma in virgola mobile {9}
+## Somma in virgola mobile {4}
 = Per i troncamenti l'addizione in virgola mobile non è associativa: (A + B) + C può essere diverso da A + (B + C).
 - Per allineare gli esponenti la mantissa del numero piccolo scorre a destra e le sue cifre possono uscire.
 - 2 1/2 + 1/8 = 2 5/8 non entra in 4 cifre di mantissa: resta 2 1/2.
@@ -176,7 +176,7 @@
 
 # Testo, immagini e suoni
 
-## Codifica del testo {4, 6}
+## Codifica del testo {2, 3}
 = Ogni simbolo diventa una sequenza di bit fissata da un codice: **ASCII**, estensioni ISO, **Unicode**.
 - ASCII: 7 bit, 2^{7} = 128 simboli dell'inglese; poi portato a 8 bit con uno 0 iniziale.
 - Le estensioni ISO aggiungono accenti e simboli europei, ma 256 combinazioni non bastano per cinese o giapponese né per testi multilingue.
@@ -184,13 +184,13 @@
 - **File di testo puro**: solo caratteri; un documento di **word processing** contiene anche codici per la formattazione.
 > Vedi anche: Numeri in binario o come testo
 
-## Numeri in binario o come testo {6}
+## Numeri in binario o come testo {3}
 = Salvare i numeri come caratteri spreca spazio: per questo i numeri si memorizzano in notazione binaria.
 - 25 come testo occupa 2 byte ('2' e '5'): con 16 bit di caratteri si arriva al massimo a 99.
 - Gli stessi 16 bit in binario rappresentano ogni intero da 0 a 65 535.
 > Vedi anche: Codifica del testo, Da binario a decimale
 
-## Immagini bitmap e vettoriali {4, 6}
+## Immagini bitmap e vettoriali {2, 3}
 = Una **bitmap** divide l'immagine in **pixel** e salva il colore di ognuno; la **grafica vettoriale** salva le forme geometriche da disegnare.
 - Bianco e nero: 1 bit per pixel (fax); scala di grigi: 1 byte, 256 sfumature.
 - **RGB**: 1 byte per rosso, verde e blu, 3 byte (24 bit) per pixel, oltre 16,7 milioni di colori; si scrive con 6 cifre esadecimali.
@@ -199,7 +199,7 @@
 ! Ingrandire una bitmap la rende sgranata (zoom digitale): i pixel diventano visibili.
 > Vedi anche: Notazione esadecimale, Formati multimediali compressi
 
-## Campionamento audio e MIDI {6}
+## Campionamento audio e MIDI {3}
 = Il **campionamento** misura l'ampiezza dell'onda sonora a intervalli regolari; il **MIDI** salva invece lo spartito.
 ![Misure dell'onda a intervalli costanti](figure/fond/ch06_campionamento.png)
 - Telefono: 8 000 campioni al secondo (8 kHz).
@@ -210,7 +210,7 @@
 
 # Compressione ed errori
 
-## Compressione lossless e lossy {10}
+## Compressione lossless e lossy {5}
 = Comprimere vuol dire riscrivere un file in modo più corto, per occupare meno spazio e trasmetterlo più in fretta.
 - **Lossless** (senza perdita): il file decompresso è identico all'originale; obbligatoria per testi, programmi, dati finanziari.
 - **Lossy** (con perdita): butta via dettagli poco percepibili e comprime molto di più; va bene per immagini, audio, video.
@@ -218,7 +218,7 @@
 ! La perdita del lossy è irreversibile: quello che si è buttato non si recupera.
 > Vedi anche: Tecniche di compressione generica
 
-## Tecniche di compressione generica {10}
+## Tecniche di compressione generica {5}
 = Metodi che sfruttano ripetizioni, frequenze o somiglianze nei dati.
 - **Run-length encoding**: una lunga serie di valori uguali diventa «quale valore e quante volte» (lossless).
 - **Codici di Huffman**: codice breve ai simboli frequenti, lungo a quelli rari (in inglese 'e' corta, 'z' lunga).
@@ -231,7 +231,7 @@ xyx xyx xyx xyx   con x = 1, y = 2, spazio = 3
 ```
 > Vedi anche: Compressione lossless e lossy, Formati multimediali compressi
 
-## Formati multimediali compressi {10}
+## Formati multimediali compressi {5}
 = Standard specifici per immagini, video e audio.
 - **GIF**: palette di al massimo 256 colori (24 bit ciascuno), 1 byte per pixel, più LZW; colore trasparente, animazioni semplici.
 - **JPEG**: standard per le fotografie (baseline, lossy); primo passo: media della crominanza su quadrati 2×2, perché l'occhio è più sensibile alla luminanza.
@@ -240,7 +240,7 @@ xyx xyx xyx xyx   con x = 1, y = 2, spazio = 3
 ! GIF è lossy sulle foto con sfumature fuori palette, ma lossless sulle grafiche semplici.
 > Vedi anche: Tecniche di compressione generica, Immagini bitmap e vettoriali
 
-## Bit di parità {11}
+## Bit di parità {5}
 = Un bit in più scelto in modo che il numero di 1 sia sempre dispari (**parità dispari**) o sempre pari (**parità pari**); se all'arrivo il conto non torna, c'è un errore.
 ```
 dati 1101 (tre 1)
@@ -252,7 +252,7 @@ parità pari    → aggiungo 1
 ! La parità non vede un numero pari di errori: con due bit invertiti il conteggio torna.
 > Vedi anche: Distanza di Hamming
 
-## Distanza di Hamming {11}
+## Distanza di Hamming {5}
 = La **distanza di Hamming** tra due stringhe di bit della stessa lunghezza è il numero di posizioni in cui differiscono.
 ![Con distanza minima 3 un errore si corregge e due si rilevano](figure/fond/ch11_distanza_hamming.png)
 - 1011 e 1001 hanno distanza 1; 1011 e 0100 hanno distanza 4.
@@ -263,14 +263,14 @@ parità pari    → aggiungo 1
 
 # Connettivi e tavole
 
-## Proposizione {12, 20}
+## Proposizione {6, 10}
 = Una **proposizione** è una frase vera oppure falsa, ma non entrambe; conta che il valore esista, anche se non lo conosciamo.
 - Le **proposizioni atomiche** sono i mattoncini: interessa solo il loro **valore di verità** (detto anche **valore booleano**).
 - Non sono proposizioni: domande, ordini (anche `x = 3` in un programma) e affermazioni con parametri come x + 4 = 6.
 - Si indicano con **variabili proposizionali** p, q, r; si scrive p: 1 + 1 = 3 (falsa).
 > Vedi anche: Congiunzione disgiunzione e negazione, Predicato e dominio
 
-## Congiunzione disgiunzione e negazione {13}
+## Congiunzione disgiunzione e negazione {6}
 = I **connettivi** combinano valori di verità; il valore della frase composta dipende solo da quelli delle parti.
 ![Tavole di and, or, xor, equivalenza e not](figure/fond/logica_connettivi.png)
 - **Congiunzione** p ∧ q («p e q»): vera solo se entrambe sono vere.
@@ -280,7 +280,7 @@ parità pari    → aggiungo 1
 ! In logica «or» è sempre inclusivo: con p e q entrambe vere, p ∨ q è vera.
 > Vedi anche: Xor ed equivalenza, Precedenza dei connettivi
 
-## Xor ed equivalenza {13, 18}
+## Xor ed equivalenza {6, 8}
 = L'**equivalenza** (test di uguaglianza, `==`) vale 1 quando i due valori sono uguali; lo **xor** (disgiunzione esclusiva, aut) è la sua negazione.
 ```
 p q | equiv  xor
@@ -293,7 +293,7 @@ p q | equiv  xor
 - L'equivalenza tra valori è il connettivo bicondizionale p ↔ q.
 > Vedi anche: Bicondizionale, Congiunzione disgiunzione e negazione
 
-## Precedenza dei connettivi {13, 16}
+## Precedenza dei connettivi {6, 7}
 = Senza parentesi si valuta prima ¬, poi ∧, poi ∨ e per ultima l'implicazione →.
 ```
 p = 0, q = 1, r = 0
@@ -304,7 +304,7 @@ p ∨ q → ¬r  significa  (p ∨ q) → (¬r)
 - Parentesi in più non sono mai sbagliate.
 > Vedi anche: Tavola di verità, Implicazione materiale
 
-## Tavola di verità {14, 15}
+## Tavola di verità {6, 7}
 = Elenco di tutte le combinazioni dei valori delle proposizioni atomiche, con il valore della formula per ciascuna.
 ![La tavola di (p ∨ q) ∧ ¬p a passi](figure/fond/logica_formula.png)
 - Con n proposizioni atomiche le righe sono 2^{n}: 2, 4, 8…
@@ -316,7 +316,7 @@ p ∨ q → ¬r  significa  (p ∨ q) → (¬r)
 
 # Equivalenze e leggi
 
-## Formule equivalenti {15, 18}
+## Formule equivalenti {7, 8}
 = Due formule sono **equivalenti** (P ≡ Q) se hanno la stessa tavola di verità: si possono scambiare l'una con l'altra.
 - P ≡ Q vale esattamente quando P ↔ Q è una tautologia.
 ```
@@ -330,7 +330,7 @@ p q | ¬p∨q  (p∧q)∨(¬p∨q)
 ! Prima di sostituire la condizione di un ciclo con una più leggibile bisogna essere sicuri che sia equivalente.
 > Vedi anche: Tavola di verità, Leggi di De Morgan
 
-## Tautologia e contraddizione {15, 16}
+## Tautologia e contraddizione {7}
 = Una **tautologia** è sempre vera (solo 1 nell'ultima colonna); una **contraddizione** è sempre falsa.
 - La negazione di una tautologia è una contraddizione, e viceversa.
 - **Terzo escluso**: p ∨ ¬p è una tautologia.
@@ -338,7 +338,7 @@ p q | ¬p∨q  (p∧q)∨(¬p∨q)
 - (p ∨ q) ∧ ¬p non è né l'una né l'altra: è vera in una sola riga.
 > Vedi anche: Formule equivalenti, Doppia negazione e proprietà della disgiunzione
 
-## Leggi di De Morgan {15, 18}
+## Leggi di De Morgan {7, 8}
 = Negare una congiunzione dà la disgiunzione delle negazioni, e viceversa.
 ![Le colonne di ¬(p ∨ q) e ¬p ∧ ¬q coincidono](figure/fond/logica_demorgan.png)
 - ¬(p ∧ q) ≡ ¬p ∨ ¬q.
@@ -348,7 +348,7 @@ p q | ¬p∨q  (p∧q)∨(¬p∨q)
 ! Portando dentro la negazione si scambiano anche ∧ e ∨: ¬(p ∧ q) non è ¬p ∧ ¬q.
 > Vedi anche: De Morgan per i quantificatori, Implicazione come disgiunzione
 
-## Doppia negazione e proprietà della disgiunzione {15, 18}
+## Doppia negazione e proprietà della disgiunzione {7, 8}
 = Leggi semplici che servono per riscrivere le formule passo per passo.
 - **Doppia negazione**: ¬¬p ≡ p.
 - **Commutatività**: p ∨ q ≡ q ∨ p.
@@ -363,7 +363,7 @@ p q | ¬p∨q  (p∧q)∨(¬p∨q)
 
 # Implicazione
 
-## Implicazione materiale {16}
+## Implicazione materiale {7}
 = p → q («p implica q») è falsa solo quando l'**ipotesi** p è vera e la **tesi** q è falsa.
 ![Unica riga falsa: ipotesi vera e tesi falsa](figure/fond/logica_implicazione.png)
 - È **materiale**: guarda solo i valori di verità, non c'è nessuna relazione di causa.
@@ -372,7 +372,7 @@ p q | ¬p∨q  (p∧q)∨(¬p∨q)
 ! x > 0 → x · x > 0 è vera anche per x = 0 e x = −1: l'ipotesi è falsa, quindi l'implicazione è vera per difetto.
 > Vedi anche: Conversa e contrapposta, Implicazione come disgiunzione
 
-## Conversa e contrapposta {17}
+## Conversa e contrapposta {8}
 = Data p → q, la **conversa** è q → p (ruoli scambiati), la **contrapposta** è ¬q → ¬p (scambiati e negati).
 ![p → q e ¬q → ¬p hanno la stessa tavola](figure/fond/logica_contrapposta.png)
 - La contrapposta è equivalente all'implicazione: p → q ≡ ¬q → ¬p.
@@ -381,7 +381,7 @@ p q | ¬p∨q  (p∧q)∨(¬p∨q)
 - Scambiare un'implicazione con la sua conversa è l'errore più frequente: vedi la scheda Affermazione della conclusione.
 > Vedi anche: Condizione necessaria e sufficiente, Affermazione della conclusione
 
-## Condizione necessaria e sufficiente {17}
+## Condizione necessaria e sufficiente {8}
 = «A è **sufficiente** per B» significa A → B; «A è **necessaria** per B» significa B → A.
 - Si legge p → q anche come: «q se p», «p solo se q», «p è sufficiente per q», «q è necessaria per p».
 - Se fallisce una condizione necessaria, fallisce ciò di cui è condizione.
@@ -389,14 +389,14 @@ p q | ¬p∨q  (p∧q)∨(¬p∨q)
 ! «p solo se q» è p → q, non q → p: il «solo se» introduce la tesi.
 > Vedi anche: Conversa e contrapposta, Bicondizionale
 
-## Bicondizionale {18}
+## Bicondizionale {8}
 = p ↔ q («p se e solo se») è vera quando p e q hanno lo stesso valore: è il test di uguaglianza.
 - p ↔ q ≡ (p → q) ∧ (q → p): due implicazioni opposte.
 - p è condizione necessaria e sufficiente per q.
 - Si prova con la tavola o con l'antisimmetria: p ≤ q e q ≤ p danno p = q.
 > Vedi anche: Xor ed equivalenza, Formule equivalenti
 
-## Implicazione come disgiunzione {18}
+## Implicazione come disgiunzione {8}
 = p → q ≡ ¬p ∨ q: un'implicazione è vera se l'ipotesi è falsa oppure la tesi è vera.
 ```
 ¬(p → q) ≡ p ∧ ¬q            unico caso falso
@@ -409,7 +409,7 @@ p → q ≡ ¬¬(p → q) ≡ ¬(p ∧ ¬q) ≡ ¬p ∨ q   De Morgan + doppia n
 
 # Regole di inferenza
 
-## Argomento valido {19, 24}
+## Argomento valido {9, 12}
 = Un **argomento** è una serie di **ipotesi** (premesse) seguita da una **conclusione**; è **valido** se, ogni volta che le ipotesi sono tutte vere, è vera anche la conclusione.
 - Si scrive p₁, p₂, …, p_{n} / ∴ q (∴ = «quindi»), oppure con ⊢ («allora si ricava»).
 - Valido significa che (p₁ ∧ … ∧ p_{n}) → q non è mai falsa.
@@ -418,7 +418,7 @@ p → q ≡ ¬¬(p → q) ≡ ¬(p ∧ ¬q) ≡ ¬p ∨ q   De Morgan + doppia n
 ! Valido non vuol dire che la conclusione è vera: dice solo che chi accetta le ipotesi deve accettare la conclusione.
 > Vedi anche: Regole di inferenza, Verificare una regola
 
-## Regole di inferenza {19}
+## Regole di inferenza {9}
 = Argomenti validi già noti, da usare come mattoni in un ragionamento più lungo.
 ![Le sette regole: premesse sopra la riga, conclusione sotto](figure/fond/logica_regole_inferenza.png)
 - **Modus ponens**: p → q, p ∴ q. **Modus tollens**: p → q, ¬q ∴ ¬p.
@@ -431,7 +431,7 @@ p ∨ q, ¬q  ∴ p        sillogismo disgiuntivo
 ```
 > Vedi anche: Argomento valido, Affermazione della conclusione
 
-## Affermazione della conclusione {19, 24}
+## Affermazione della conclusione {9, 12}
 = La fallacia p → q, q ∴ p: è lo stesso errore di scambiare un'implicazione con la sua conversa.
 ![Modus ponens valido a sinistra, fallacia a destra](figure/fond/logica_argomenti_tavole.png)
 - Controesempio: p falsa e q vera; le ipotesi sono vere e la conclusione è falsa.
@@ -439,7 +439,7 @@ p ∨ q, ¬q  ∴ p        sillogismo disgiuntivo
 ! Somiglia al modus ponens ma parte dalla tesi: da q non si torna a p.
 > Vedi anche: Conversa e contrapposta, Regole di inferenza
 
-## Verificare una regola {24}
+## Verificare una regola {12}
 = Quattro strade: tavola di verità, dimostrazione, ricerca di un controesempio, riscrittura in una forma nota.
 - **Tavola**: si guardano solo le righe con tutte le premesse vere; in ognuna la conclusione deve essere vera. Sicura, ma lunga.
 - **Dimostrazione**: catena di modus ponens; per ricavare un'implicazione se ne assume l'ipotesi.
@@ -451,7 +451,7 @@ assumo p: r (MP), q (MP), quindi r ∧ q
 ! Le righe con almeno una premessa falsa non contano: lì la regola non promette niente.
 > Vedi anche: Cercare un controesempio, Argomento valido
 
-## Cercare un controesempio {24}
+## Cercare un controesempio {12}
 = Per una regola non valida basta una scelta di valori con premesse tutte vere e conclusione falsa.
 ![Tavole di p→r, r→q ⊢ q e di ¬r→¬p, r ⊢ p: la riga rossa è il controesempio](figure/fond/regole_tavole.png)
 - Si ragiona all'indietro: si fissa la conclusione falsa e si sceglie il resto per rendere vere le premesse.
@@ -467,7 +467,7 @@ p = 1, r = 0, q = 1: premesse vere, conclusione falsa
 
 # Predicati e quantificatori
 
-## Predicato e dominio {20}
+## Predicato e dominio {10}
 = Un **predicato** (funzione proposizionale) P(x) diventa una proposizione per ogni x del **dominio del discorso** D.
 - «n è dispari» non è una proposizione: P(1) è vera, P(2) è falsa (dominio ℤ⁺).
 - **Variabile libera**: non ancora assegnata. **Variabile legata**: ha un valore o sta sotto un quantificatore.
@@ -476,7 +476,7 @@ p = 1, r = 0, q = 1: premesse vere, conclusione falsa
 ! Il dominio va sempre fissato: «π è un numero dispari» non ha senso, perché si parla di interi.
 > Vedi anche: Proposizione, Quantificatore universale
 
-## Quantificatore universale {21}
+## Quantificatore universale {10}
 = ∀x P(x) («per ogni x») è vero se P(x) è vera per ogni x del dominio, falso se è falsa anche per un solo x.
 ![∀ e ∃ con tutti veri, alcuni veri, tutti falsi](figure/fond/logica_quantificatori_dominio.png)
 - Un x che rende P(x) falsa è un **controesempio**; per smentire un ∀ ne basta uno.
@@ -485,7 +485,7 @@ p = 1, r = 0, q = 1: premesse vere, conclusione falsa
 ! Verificare P(x) per qualche valore particolare non dimostra ∀x P(x).
 > Vedi anche: Quantificatore esistenziale, Quantificatori su un dominio finito
 
-## Quantificatore esistenziale {22}
+## Quantificatore esistenziale {11}
 = ∃x P(x) («esiste x») è vero se P(x) è vera per almeno un x del dominio, falso se è falsa per ogni x.
 - Per dimostrarlo basta un esempio: ∃x (x/(x² + 1) = 2/5) su ℝ è vero con x = 2.
 - Non chiede unicità: va bene anche se P vale per molti x, o per tutti.
@@ -493,7 +493,7 @@ p = 1, r = 0, q = 1: premesse vere, conclusione falsa
 ! Un solo valore che rende P(x) falsa non smentisce un ∃.
 > Vedi anche: Quantificatore universale, De Morgan per i quantificatori
 
-## Quantificatori su un dominio finito {21, 22, 23}
+## Quantificatori su un dominio finito {10, 11, 12}
 = Su un dominio finito {d₁, …, d_{n}} un quantificatore si decide con un ciclo.
 ```
 // ∀x P(x)                // ∃x P(x)
@@ -507,7 +507,7 @@ return true               return false
 ! Per ∀: errore d'esame è un `else return true` o il `return true` dentro il ciclo; così si copia solo il valore di P(d₁). Il return finale va fuori dal for.
 > Vedi anche: Quantificatore universale, Quantificatore esistenziale
 
-## De Morgan per i quantificatori {22, 23}
+## De Morgan per i quantificatori {11, 12}
 = Portare la negazione dentro un quantificatore lo scambia con l'altro.
 - ¬∀x P(x) ≡ ∃x ¬P(x); ¬∃x P(x) ≡ ∀x ¬P(x).
 - ∀ e ∃ sono **duali** come ∧ e ∨: su D = {1, 2, 3, 4}, ∀x P(x) è P(1) ∧ P(2) ∧ P(3) ∧ P(4) e ∃x P(x) è P(1) ∨ … ∨ P(4).
@@ -516,7 +516,7 @@ return true               return false
 ! La negazione di «ogni x ha P» non è «nessun x ha P», ma «qualche x non ha P».
 > Vedi anche: Leggi di De Morgan, Quantificatore esistenziale
 
-## Quantificatori e insiemi annidati {23}
+## Quantificatori e insiemi annidati {12}
 = Se gli x con P sono un sottoinsieme di quelli con Q, allora ∀x (P(x) → Q(x)) è vero.
 ![P dentro Q dentro D](figure/fond/insiemi_annidati.png)
 - D: iscritti a un'università italiana; Q: iscritti a Torino; P: iscritti a Informatica a Torino.

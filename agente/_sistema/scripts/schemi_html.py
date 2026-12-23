@@ -20,6 +20,7 @@ SCHEMI = BASE / "schemi"
 sys.path.insert(0, str(SCRIPTS))
 from aggiungi_capitolo_sito import parti_da_testo  # noqa: E402
 from migra_word import html_parti  # noqa: E402
+from tipo_capitolo import mappa_del_sito  # noqa: E402
 
 MATERIE = [("programmazione", "Programmazione"), ("laboratorio", "Programmazione, Laboratorio"),
            ("algebra", "Algebra lineare"), ("matematica-discreta", "Matematica discreta"), ("fondamenti", "Fondamenti dell'Informatica")]
@@ -138,6 +139,9 @@ IC = {
 }
 
 
+_mappe = {}   # numeri mostrati dei capitoli di esercizi, per materia
+
+
 def scheda_html(s, slug, imgdir):
     sid = ident(s["titolo"])
     chips = ""
@@ -145,7 +149,8 @@ def scheda_html(s, slug, imgdir):
         lab = c.lower().startswith("lab")
         n = re.sub(r"\D", "", c)
         dest = "laboratorio" if (lab or slug == "laboratorio") else slug
-        chips += f'<a class="cap" href="../riassunti/{dest}.html#cap{n}" title="Rileggi nel riassunto">{"Lab " if lab else "Cap. "}{n}</a>'
+        k = _mappe.setdefault(dest, mappa_del_sito(dest)).get(int(n))   # gli esercizi mostrano numeri loro, da 1
+        chips += f'<a class="cap" href="../riassunti/{dest}.html#cap{n}" title="Rileggi nel riassunto">{f"Es. {k}" if k else ("Lab " if lab else "Cap. ") + n}</a>'
     defn, corpo, lis = "", "", []
 
     def chiudi():

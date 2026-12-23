@@ -1,6 +1,6 @@
 # Come funziona un calcolatore
 
-## Algoritmo {2}
+## Algoritmo {1}
 = Un **algoritmo** è una ricetta: passi chiari, uno dopo l'altro, che da un input danno un output e prima o poi finiscono.
 - **Correttezza**: dà l'output giusto per ogni input ammissibile.
 - **Terminazione**: si conclude dopo un numero finito di passi.
@@ -8,7 +8,7 @@
 ! Controlla la condizione prima di fare l'operazione: se sommi prima di controllare `i = n`, con n = 0 il ciclo non finisce più.
 > Vedi anche: Accumulatore e contatore, Programmazione strutturata
 
-## Programmazione strutturata {3, 19}
+## Programmazione strutturata {1, 8}
 = Scrivere il programma a blocchi annidati, resi chiari dall'indentazione, invece di saltare a numeri di riga.
 ![Sequenza, selezione e iterazione](figure/prog/ch03_tre_strutture.png)
 - Ogni algoritmo si scrive con tre sole strutture: **sequenza**, **selezione** (scelta), **iterazione** (ripetizione).
@@ -17,7 +17,7 @@
 - In C: selezione con `if`, iterazione con `while`, `for` e `do-while`.
 > Vedi anche: if e if-else, Il ciclo while
 
-## Bit e byte {4}
+## Bit e byte {2}
 = Il **bit** vale 0 o 1; 8 bit formano un **byte**; la **parola** è il blocco di byte su cui la CPU lavora in una volta.
 - Con N bit si hanno 2^{N} combinazioni: un byte ha 2^{8} = 256 valori (da 0 a 255).
 - Si usa il binario perché un circuito a due stati è facile, economico e stabile.
@@ -25,7 +25,7 @@
 - Una parola è di 16, 32 o 64 bit (2, 4 o 8 byte): una CPU a 64 bit lavora su 8 byte alla volta.
 > Vedi anche: Architettura di Von Neumann, Indirizzo e operatore &
 
-## Architettura di Von Neumann {4, 3}
+## Architettura di Von Neumann {2, 1}
 = Il modello dei calcolatori moderni: dati e istruzioni stanno nella stessa memoria e la CPU li elabora.
 - **Programma memorizzato**: le istruzioni sono caricate in memoria, non realizzate con i collegamenti elettrici.
 - **Memoria unificata** (istruzioni e dati nello stesso spazio) e **rappresentazione binaria** di tutto.
@@ -33,7 +33,7 @@
 - La RAM ha un'area del programma (dall'indirizzo 0) e un'area dei dati.
 > Vedi anche: CPU e ciclo fetch-decode-execute, Bit e byte
 
-## CPU e ciclo fetch-decode-execute {4}
+## CPU e ciclo fetch-decode-execute {2}
 = La CPU ripete all'infinito: preleva un'istruzione, la decodifica, la esegue.
 - **Unità di controllo** (coordina), **ALU** (calcoli e confronti), **registri** (piccole memorie velocissime).
 - **Program Counter (PC)**: indirizzo della prossima istruzione; **Instruction Register (IR)**: l'istruzione in esecuzione.
@@ -44,7 +44,7 @@
 
 # Dal sorgente all'eseguibile
 
-## Dal linguaggio macchina al C {5, 3}
+## Dal linguaggio macchina al C {2, 1}
 = Il **linguaggio macchina** è fatto di bit ed è l'unico che la CPU esegue; l'**assembly** gli dà nomi leggibili; il C è un linguaggio di alto livello.
 - Ogni famiglia di CPU ha la sua **ISA** (x86, ARM, RISC-V): il codice macchina non è portabile.
 - Ogni istruzione assembly corrisponde a una istruzione macchina; la traduce l'**assembler**.
@@ -58,7 +58,7 @@ STORE, R0, @A    // il risultato torna nella cella A
 ```
 > Vedi anche: Il linguaggio C, Assegnamento
 
-## Il linguaggio C {5, lab 3}
+## Il linguaggio C {2, lab 1}
 = Il C (Ritchie, 1972, per riscrivere Unix) è **compilato**, **imperativo**, **strutturato** e **fortemente tipizzato**.
 ![Il sorgente viene tradotto per intero prima dell'esecuzione](figure/prog/ch05_compilazione.png)
 - Compilato: tutto il sorgente viene tradotto in codice macchina prima di eseguirlo.
@@ -74,7 +74,7 @@ int main(void) {
 ```
 > Vedi anche: Le fasi della compilazione, Tipi primitivi
 
-## Le fasi della compilazione {lab 4}
+## Le fasi della compilazione {lab 1}
 = Dietro il comando `gcc` lavorano quattro programmi in fila: preprocessore, compilatore, assemblatore e linker.
 - **Preprocessore** (`cpp`): gestisce gli `#include`; **compilatore** (`cc`): traduce in assembly; **assemblatore** (`as`): produce codice macchina.
 - Il risultato è un **file oggetto** (`.o` o `.obj`): codice macchina ancora incompleto.
@@ -82,7 +82,7 @@ int main(void) {
 - Il **disassemblatore** (`objdump -d eseguibile`) mostra l'assembly del programma, non il C di partenza.
 > Vedi anche: I comandi di gcc, Il linguaggio C
 
-## I comandi di gcc {lab 4, lab 5, lab 9, 15}
+## I comandi di gcc {lab 1, lab 3, 6}
 = Con `gcc` si compila, si collega o si fa tutto in un passo; `-o` dà il nome al file prodotto.
 ```
 gcc -c sorgente.c -o oggetto.o      # solo compilazione
@@ -98,7 +98,7 @@ gcc programma.c -lm                 # se si usa math.h
 ! All'esame e su Coderunner si compila con `-Wall -Werror`: anche un semplice warning blocca la compilazione.
 > Vedi anche: Le fasi della compilazione, La libreria math.h
 
-## La riga di comando {lab 2, lab 11}
+## La riga di comando {lab 1, lab 4}
 = La **CLI** (shell, terminale, prompt dei comandi) è il modo di dare ordini al computer scrivendo righe di testo.
 - Sintassi: `nome_comando opzioni argomenti`; le opzioni iniziano con `-` in Unix e con `/` in Windows.
 - **Percorso assoluto**: dalla radice fino al file; **percorso relativo**: parte dalla cartella di lavoro. `.` è la cartella di lavoro, `..` quella che la contiene.
@@ -108,7 +108,7 @@ gcc programma.c -lm                 # se si usa math.h
 
 # Tipi e variabili
 
-## Tipi primitivi {6, lab 7}
+## Tipi primitivi {3, lab 2}
 = Il **tipo** dice come interpretare i bit: quanto spazio occupano, quali valori e quali operazioni sono ammessi.
 - Un tipo ha nome, dimensione, dominio di valori, operazioni, rappresentazione interna e regole di conversione.
 - Interi: `short` (2 byte), `int` (4), `long` (4 o 8), `long long` (8); `unsigned` toglie il segno e raddoppia i positivi.
@@ -117,7 +117,7 @@ gcc programma.c -lm                 # se si usa math.h
 - `sizeof` dà i byte di un tipo (si stampa con `%zu`); è garantito solo che `char ≤ short ≤ int ≤ long ≤ long long`.
 > Vedi anche: Overflow e troncamento, printf e specificatori
 
-## Overflow e troncamento {6}
+## Overflow e troncamento {3}
 = I tipi del C sono modelli **finiti** di ℤ e ℝ: hanno un numero fisso di bit.
 ```c
 int x = 2147483647;  // massimo int a 32 bit
@@ -130,7 +130,7 @@ int y = 8.89;        // TRONCAMENTO: y vale 8
 ! Il troncamento non arrotonda: 8.89 diventa 8, non 9.
 > Vedi anche: Conversioni implicite e promozione, Tipi primitivi
 
-## Variabile {6}
+## Variabile {3}
 = Una **variabile** è una porzione di memoria con un nome; ha quattro attributi: nome, tipo, indirizzo e valore.
 ![Nome, tipo, indirizzo e valore](figure/prog/ch06_variabile_quaterna.png)
 - L'indirizzo lo sceglie il compilatore; il valore può cambiare durante l'esecuzione.
@@ -139,7 +139,7 @@ int y = 8.89;        // TRONCAMENTO: y vale 8
 - Il nome deve essere unico nel suo ambito di visibilità (scope).
 > Vedi anche: Dichiarazione e inizializzazione, Indirizzo e operatore &
 
-## Dichiarazione e inizializzazione {6, 7, 10}
+## Dichiarazione e inizializzazione {3, 4}
 = **Dichiarare** riserva lo spazio sullo stack; **inizializzare** è dare un valore nel momento della dichiarazione.
 ```c
 int x;            // dichiarazione: valore indeterminato (?)
@@ -154,7 +154,7 @@ float y = 3.14f;  // inizializzazione contestuale
 
 # Memoria, stack e assegnamento
 
-## Stack con FP e SP {7}
+## Stack con FP e SP {3}
 = Lo **stack** (pila) è la parte dell'area dati che contiene le variabili locali, una dopo l'altra in ordine di dichiarazione.
 ![Lo stack dopo tre dichiarazioni](figure/prog/ch07_stack_fp_sp.png)
 - Memoria del programma: **area codice** (istruzioni, dimensione fissa, il PC parte da `main`) e **area dati**.
@@ -164,7 +164,7 @@ float y = 3.14f;  // inizializzazione contestuale
 - Lo stack ha una capienza massima: se la si supera si ha lo **stack overflow** e il programma si interrompe.
 > Vedi anche: Scope e lifetime, Dichiarazione e inizializzazione
 
-## Scope e lifetime {7, 19, 20, 21}
+## Scope e lifetime {3, 8, 9}
 = **Scope**: dove il nome di una variabile si può usare. **Lifetime**: quando la variabile esiste davvero in memoria.
 ![y esiste solo dentro il blocco del ciclo](figure/prog/ch20_scope_stack.png)
 - Una variabile locale è visibile solo dentro le graffe `{ }` del blocco in cui è dichiarata, anche nei blocchi annidati.
@@ -174,7 +174,7 @@ float y = 3.14f;  // inizializzazione contestuale
 ! Usare dopo il ciclo una variabile dichiarata dentro il ciclo è un errore: va dichiarata fuori.
 > Vedi anche: Stack con FP e SP, Il ciclo for
 
-## Assegnamento {8}
+## Assegnamento {4}
 = `variabile = espressione;` calcola prima il lato destro (**rvalue**) e poi copia il risultato nella cella del lato sinistro (**lvalue**).
 ![z = x + y diventa due LOAD, una ADD e una STORE](figure/prog/ch08_esecuzione_z.png)
 - A sinistra serve una cella modificabile: `5 = x` non ha senso.
@@ -188,7 +188,7 @@ x++;      // 3
 ```
 > Vedi anche: Precedenza degli operatori, Scambio con variabile temporanea
 
-## Precedenza degli operatori {lab 6}
+## Precedenza degli operatori {lab 2}
 = Come in matematica: prima `*`, `/` e `%`, poi `+` e `-`; a parità di precedenza si va da sinistra a destra.
 - Le parentesi si valutano per prime, partendo dalle più interne.
 - Nel dubbio, le parentesi tolgono ogni ambiguità.
@@ -199,7 +199,7 @@ int z = 2 % 2 + 2 * 2 - 2 / 2;  // 0 + 4 - 1 = 3
 ! a·x^{3} + 7 si scrive `a * x * x * x + 7`; `a * x * x * (x + 7)` somma 7 prima di moltiplicare e dà un'altra cosa.
 > Vedi anche: Assegnamento, Divisione tra interi e cast
 
-## Scambio con variabile temporanea {13, lab 7, lab 12}
+## Scambio con variabile temporanea {6, lab 2, lab 5}
 = Per scambiare due variabili serve una terza variabile d'appoggio che conservi un valore prima che venga sovrascritto.
 ![Il 5 resta al sicuro in temp](figure/prog/ch13_swap_temp.png)
 ```c
@@ -215,7 +215,7 @@ y = temp;   // recupero il valore salvato
 
 # Input e output
 
-## printf e specificatori {8, 14, 17, 24, lab 7}
+## printf e specificatori {4, 6, 7, 10, lab 2}
 = `printf` stampa una stringa di formato in cui gli **specificatori** `%…` vengono sostituiti dai valori.
 - `%c` char, `%hd` short, `%d` int, `%ld` long, `%lld` long long, `%u` unsigned int.
 - `%zu` size_t, `%td` ptrdiff_t, `%p` indirizzi, `%f` float e double.
@@ -228,7 +228,7 @@ printf("[%6d] [%06d]\n", x, x);   // [     5] [000005]
 ```
 > Vedi anche: float e double, scanf
 
-## scanf {8, 10, 11, 14}
+## scanf {4, 5, 6}
 = `scanf` legge da tastiera, converte nel tipo indicato e scrive il valore nella variabile di cui riceve l'**indirizzo**.
 ```c
 int x, y;
@@ -242,7 +242,7 @@ scanf("%d%d", &x, &y);  // due valori, separati da spazi
 ! Dimenticare `&` (`scanf("%d", y)`): `scanf` scrive all'indirizzo contenuto in `y` e il programma probabilmente si blocca.
 > Vedi anche: Il valore restituito da scanf, Puntatore
 
-## Il valore restituito da scanf {10, 18, lab 10, lab 11}
+## Il valore restituito da scanf {4, 8, lab 3, lab 4}
 = `scanf` restituisce quanti valori è riuscita a leggere: può essere meno di quelli richiesti.
 - Con `%d` e input `1234.56`: legge 1234, restituisce 1, «.56» resta da leggere.
 - Con input `A`: restituisce 0 e la variabile non viene modificata.
@@ -257,7 +257,7 @@ while (1 == scanf("%d", &number) && number != 0) {
 ! Se `scanf` fallisce su una variabile non inizializzata, il suo valore resta indeterminato: non usarla.
 > Vedi anche: scanf, Cortocircuitazione
 
-## Errori tipici di compilazione {lab 6, lab 5, 11}
+## Errori tipici di compilazione {lab 2, lab 1, 5}
 = Imparare a leggere i messaggi del compilatore (con `-Wall -Werror`) fa parte dell'imparare a programmare.
 - Manca il `;` a fine istruzione: errore di compilazione.
 - Variabile usata senza dichiararla: errore («'z' undeclared»).
@@ -266,7 +266,7 @@ while (1 == scanf("%d", &number) && number != 0) {
 
 # Indirizzi e puntatori
 
-## Indirizzo e operatore & {9}
+## Indirizzo e operatore & {4}
 = L'**indirizzo** di una variabile è il numero (senza segno) del primo byte che occupa, come un numero civico; `&x` lo restituisce.
 ![Gli indirizzi di x, y e z sullo stack](figure/prog/ch09_indirizzi_xyz.png)
 ```c
@@ -279,7 +279,7 @@ printf("x all'indirizzo %p vale %d\n", &x, x);
 ! `&` vuole qualcosa che sta in memoria: `&5` e `&(x + 1)` sono errori.
 > Vedi anche: Puntatore, Stack con FP e SP
 
-## Puntatore {11, 12, lab 7}
+## Puntatore {5, lab 2}
 = Un **puntatore** è una variabile che contiene l'indirizzo di un'altra variabile (la variabile **puntata**).
 ![pX contiene l'indirizzo di x](figure/prog/ch11_puntatore.png)
 ```c
@@ -294,7 +294,7 @@ scanf("%d", pX);  // come scanf("%d", &x)
 ! `float f; int *p = &f;` mescola tipi incompatibili: warning, errore in GCC 14.
 > Vedi anche: Dereferenziamento, NULL e puntatori non inizializzati
 
-## Dereferenziamento {12}
+## Dereferenziamento {5}
 = `*p` è la variabile puntata da `p`: si usa l'indirizzo per leggerla o modificarla.
 ```c
 int x = 5;
@@ -308,7 +308,7 @@ printf("%d\n", *pX);  // 5, come x
 ! In `int *pX = &x;` l'asterisco dichiara il puntatore: l'indirizzo va in `pX`, non in `*pX`.
 > Vedi anche: Aliasing, Puntatore
 
-## Aliasing {12}
+## Aliasing {5}
 = **Aliasing**: la stessa variabile è raggiungibile da più nomi, il suo e quello di ogni puntatore che ne contiene l'indirizzo.
 ![Due puntatori alla stessa variabile](figure/prog/ch12_aliasing.png)
 ```c
@@ -322,7 +322,7 @@ int *pXbis = pX;  // stesso indirizzo
 - `scanf("%d", &x)`, `scanf("%d", pX)` e `scanf("%d", pXbis)` sono equivalenti.
 > Vedi anche: Dereferenziamento
 
-## NULL e puntatori non inizializzati {12}
+## NULL e puntatori non inizializzati {5}
 = `NULL` è il valore che significa «questo puntatore non punta a niente».
 ```c
 int *p = NULL;   // inizializzazione sicura
@@ -337,7 +337,7 @@ int *q;          // valore indeterminato
 
 # Numeri reali e conversioni
 
-## float e double {14, lab 7}
+## float e double {6, lab 2}
 = Tipi in virgola mobile (IEEE 754): `float` a 32 bit (circa 7 cifre giuste), `double` a 64 bit (circa 15-16 cifre).
 - Intervalli: `float` da circa 10^{-38} a 10^{38}, `double` da circa 10^{-308} a 10^{308}. Sono approssimazioni.
 - Operazioni `+ - * /`; il modulo `%` esiste solo per gli interi. Nel codice i decimali hanno il punto (`1.50`).
@@ -351,7 +351,7 @@ printf("%.2f\n", prezzo);    // in printf %f va bene per entrambi
 ! `scanf("%f", ...)` con un `double` scrive solo una parte degli 8 byte: il valore letto è sbagliato.
 > Vedi anche: Divisione tra interi e cast, printf e specificatori
 
-## La libreria math.h {15, lab 6, lab 10}
+## La libreria math.h {6, lab 2, lab 3}
 = `math.h` contiene le funzioni matematiche: `sqrt` (radice), `pow` (potenza), `sin`, `cos`…
 ```c
 #include <math.h>
@@ -364,7 +364,7 @@ double q = pow(9.0, 2);   // 81.0
 ! Su Unix serve `-lm` in fondo al comando (`gcc programma.c -lm`), altrimenti il collegamento fallisce con «undefined reference».
 > Vedi anche: I comandi di gcc
 
-## Conversioni implicite e promozione {16}
+## Conversioni implicite e promozione {7}
 = Quando si mescolano tipi diversi il compilatore converte da solo (**casting implicito**), anche perdendo informazione senza avvisare.
 ```c
 float f = 3.7;
@@ -378,7 +378,7 @@ int k = c;      // 65, il codice ASCII
 - Conversioni non compatibili (`int *p = x;` con `x` intero) sono segnalate dal compilatore.
 > Vedi anche: Divisione tra interi e cast, Overflow e troncamento
 
-## Divisione tra interi e cast {16, lab 6, lab 9}
+## Divisione tra interi e cast {7, lab 2, lab 3}
 = Se entrambi gli operandi sono interi, `/` fa la **divisione intera**; il **cast** `(tipo)espressione` forza una conversione.
 ![Dove si perde la parte frazionaria](figure/prog/ch16_conversioni_divisione.png)
 ```c
@@ -394,7 +394,7 @@ float b = x / (float)y;  // 2.5: x viene promosso a float
 
 # Espressioni booleane
 
-## Operatori relazionali e logici {17, 18, lab 8}
+## Operatori relazionali e logici {7, 8, lab 2}
 = Gli operatori **relazionali** confrontano due valori, quelli **logici** combinano condizioni; il risultato è 1 (vero) o 0 (falso).
 ![Tavole di verità di AND, OR e NOT](figure/prog/ch17_tavole_booleane.png)
 - Relazionali: `==`, `!=`, `<`, `>`, `<=`, `>=`.
@@ -404,7 +404,7 @@ float b = x / (float)y;  // 2.5: x viene promosso a float
 ! `=` assegna, `==` confronta: `if (x = y)` copia `y` in `x` ed è vero ogni volta che `y` non è 0.
 > Vedi anche: Il tipo bool, Intervalli
 
-## Il tipo bool {17}
+## Il tipo bool {7}
 = `bool` (da `<stdbool.h>`, C99) è il tipo delle variabili che valgono solo vero o falso, con le costanti `true` e `false`.
 ```c
 #include <stdbool.h>
@@ -417,7 +417,7 @@ printf("%d\n", superato);   // stampa 1
 - Si stampa con `%d` (0 o 1); negli schemi di memoria occupa un bit.
 > Vedi anche: Operatori relazionali e logici, Sentinelle e uscita dai cicli
 
-## Intervalli {18, lab 8}
+## Intervalli {8, lab 2}
 = In C «x sta tra min e max» si scrive con due confronti uniti da `&&`.
 ![I quattro tipi di intervallo in C](figure/prog/ch18_intervalli.png)
 - Chiuso [min, max]: `min <= x && x <= max`.
@@ -426,7 +426,7 @@ printf("%d\n", superato);   // stampa 1
 ! `min <= x <= max` compila ma vale `(min <= x) <= max`: con min = 0, x = 20, max = 10 è vera; e `4 > 3 > 2` è falsa.
 > Vedi anche: Operatori relazionali e logici, Il ciclo for
 
-## Cortocircuitazione {18}
+## Cortocircuitazione {8}
 = Con `&&` e `||` il C smette di valutare appena il risultato è deciso (**short-circuit evaluation**, garantita dallo standard).
 - `&&`: se la prima condizione è falsa, la seconda non viene valutata.
 - `||`: se la prima condizione è vera, la seconda non viene valutata.
@@ -441,7 +441,7 @@ bool ok = (divisore != 0) && (numeratore / divisore > 5);
 
 # Scelte con if
 
-## if e if-else {19, 18}
+## if e if-else {8}
 = L'`if` esegue un blocco solo se la condizione è vera; con `else` si esegue un blocco diverso quando è falsa.
 ![Il flusso di if, if-else e if-else if-else](figure/prog/ch19_flusso_if.png)
 ```c
@@ -457,7 +457,7 @@ if (batteria < 20) {
 - **Operatore ternario** per casi semplici: `int y = (x % 2 == 0) ? 100 : 200;`.
 > Vedi anche: if-else if-else, Errori con if
 
-## if-else if-else {19, lab 9}
+## if-else if-else {8, lab 3}
 = Generalizza l'`if-else` a più alternative: vince la prima condizione vera.
 ```c
 char colore = 'G';   // R = rosso, G = giallo, V = verde
@@ -471,7 +471,7 @@ else { printf("Colore non valido!\n"); }
 - Con intervalli semiaperti (`ora >= 6 && ora < 12`, poi `ora >= 12 && ora < 18`…) ogni valore cade in un solo ramo.
 > Vedi anche: if e if-else, Intervalli
 
-## Errori con if {lab 8}
+## Errori con if {lab 2}
 = Due errori che di solito compilano senza errori (con `-Wall` un compilatore recente può avvisare dell'indentazione ingannevole) ma fanno eseguire istruzioni sempre.
 ```c
 int voto = 10;
@@ -484,7 +484,7 @@ printf("Esame passato.\n");   // eseguita SEMPRE
 ! Un `else` senza graffe seguito da due `printf`: la seconda viene eseguita sempre, anche per chi ha passato l'esame.
 > Vedi anche: if e if-else
 
-## Emersione del massimo {lab 8, lab 9}
+## Emersione del massimo {lab 2, lab 3}
 = Per trovare il massimo si parte da un candidato e lo si sostituisce ogni volta che se ne trova uno più grande.
 ```c
 int a = 3, b = 7, c = 5;
@@ -500,7 +500,7 @@ printf("%d\n", max);
 
 # Cicli
 
-## Il ciclo while {20}
+## Il ciclo while {9}
 = `while (condizione) { … }` ripete il blocco finché la condizione è vera, controllandola prima di ogni giro.
 ![Il while che stampa i numeri da 0 a 9](figure/prog/ch20_flow_while.png)
 ```c
@@ -516,7 +516,7 @@ while (i < 10) {       // condizione
 ! Senza aggiornamento la condizione resta sempre vera: **ciclo infinito** (si interrompe con Ctrl+C).
 > Vedi anche: Il ciclo for, Accumulatore e contatore
 
-## Accumulatore e contatore {20, 2, lab 11}
+## Accumulatore e contatore {9, 1, lab 4}
 = L'**accumulatore** costruisce un risultato giro dopo giro; il **contatore** conta quanti giri o quanti dati.
 ```c
 int n = 5, i = 1, somma = 0;
@@ -531,7 +531,7 @@ while (i <= n) {
 ! Un accumulatore non inizializzato prima del ciclo falsa il risultato.
 > Vedi anche: Il ciclo while, Somma e conteggio in un array
 
-## Il ciclo for {21, lab 11}
+## Il ciclo for {9, lab 4}
 = `for (inizializzazione; condizione; aggiornamento)` è un `while` compatto, adatto quando il numero di giri è noto.
 ```c
 int n = 10;
@@ -546,7 +546,7 @@ for (int i = n; i >= 0; i--)     { }  // da n a 0
 ! **Off-by-one**: `for (int i = 0; i <= 10; i++)` fa 11 giri, non 10.
 > Vedi anche: Il ciclo while, Cicli annidati, Scope e lifetime
 
-## Cicli annidati {21, lab 12}
+## Cicli annidati {9, lab 5}
 = Un ciclo dentro il blocco di un altro ciclo: per ogni giro dell'esterno, l'interno ricomincia da capo.
 ![L'ordine di visita delle 9 coppie](figure/prog/ch21_griglia.png)
 ```c
@@ -562,7 +562,7 @@ for (int r = 0; r < 3; r++) {
 - Nei pattern a righe l'esterno sceglie la riga, l'interno i caratteri di quella riga.
 > Vedi anche: Il ciclo for
 
-## Sentinelle e uscita dai cicli {22, 20, lab 11}
+## Sentinelle e uscita dai cicli {9, lab 4}
 = Il **valore sentinella** è un input speciale che segnala la fine (−1, 0, un'altezza negativa); la **variabile sentinella** è un `bool` che controlla il ciclo.
 ```c
 int sum = 0;
@@ -580,7 +580,7 @@ while (continua) {
 ! Il valore sentinella non è un dato: non va sommato né contato.
 > Vedi anche: Il ciclo do-while, Quantificatori su una sequenza
 
-## Il ciclo do-while {22}
+## Il ciclo do-while {9}
 = `do { … } while (condizione);` esegue il blocco almeno una volta e controlla la condizione dopo.
 ![while controlla prima, do-while dopo](figure/prog/ch22_while_dowhile.png)
 ```c
@@ -596,7 +596,7 @@ do {
 ! Scrivere `!(1 <= x || x <= 10)` non controlla nulla: `1 <= x || x <= 10` è vera per ogni numero (prova con 15).
 > Vedi anche: Il ciclo while, Il valore restituito da scanf
 
-## Quantificatori su una sequenza {lab 12}
+## Quantificatori su una sequenza {lab 5}
 = «Tutti soddisfano la condizione?» e «Ne esiste almeno uno?» si risolvono con una variabile booleana aggiornata nel ciclo.
 ```c
 bool tutti = true, esiste = false;
@@ -613,7 +613,7 @@ while (1 == scanf("%d", &n) && n != 0) {
 
 # Array statici
 
-## Array statico {23}
+## Array statico {10}
 = Un **array** è una fila di elementi dello stesso tipo in celle contigue, raggiunti con un **indice**; nell'**array statico** la lunghezza è decisa alla compilazione.
 ![Un array di 4 int in memoria](figure/prog/array_memoria.png)
 ```c
@@ -632,7 +632,7 @@ int zeri[N] = {0}; // tutti a zero
 ! In un array di 5 elementi la posizione 5 non esiste: l'ultima è 4 (in matematica si conta da 1, in C da 0).
 > Vedi anche: Scansione di un array, Intervalli
 
-## Scansione di un array {24, 23, lab 11}
+## Scansione di un array {10, lab 4}
 = La **scansione** è un ciclo che visita tutti gli indici validi dell'array, in avanti o all'indietro.
 ```c
 #include <stddef.h>   // size_t e ptrdiff_t
@@ -647,7 +647,7 @@ for (ptrdiff_t i = N - 1; i >= 0; i--) { /* v[i] */ }
 ! `size_t` è senza segno, non diventa mai negativo: con `size_t i` la condizione `i >= 0` è sempre vera e il ciclo non finisce.
 > Vedi anche: Array statico, Somma e conteggio in un array
 
-## Somma e conteggio in un array {24}
+## Somma e conteggio in un array {10}
 = Si scorre l'array aggiornando un accumulatore (per la somma) o un contatore (per gli elementi che soddisfano una condizione).
 ```c
 #define N 5
@@ -664,7 +664,7 @@ printf("Media: %f\n", somma / (float)N);
 ! Senza il cast, `somma / N` è una divisione fra interi e perde i decimali.
 > Vedi anche: Accumulatore e contatore, Divisione tra interi e cast
 
-## Massimo di un array {24}
+## Massimo di un array {10}
 = Si prende il primo elemento come candidato e lo si aggiorna ogni volta che se ne trova uno più grande.
 ```c
 #define N 6

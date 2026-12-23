@@ -1,6 +1,6 @@
 # Quantificatori annidati
 
-## Quantificatori annidati {25, 28, 29}
+## Quantificatori annidati {13, 14, 15}
 = Più quantificatori in fila, uno dentro la zona d'azione dell'altro: il significato di y può dipendere dal valore scelto per x. Con due variabili le forme sono quattro.
 ![tre versioni di «x ama y»](figure/fond/amore_quantificatori.png)
 - due quantificatori **uguali** consecutivi dicono solo «per ogni coppia» (∀x ∀y) o «esiste una coppia» (∃x ∃y)
@@ -17,7 +17,7 @@
 ! Trabocchetto: i quantificatori diversi non commutano: sugli interi ∀x ∃y (y > x) è vera, ∃y ∀x (y > x) è falsa (basta x = y).
 > Vedi anche: Il dominio decide la verità, Negare i quantificatori annidati, Predicato e dominio
 
-## Il dominio decide la verità {25, 27, 29}
+## Il dominio decide la verità {13, 14, 15}
 = La stessa formula può essere vera su un dominio e falsa su un altro: queste formule descrivono proprietà di un insieme di numeri.
 - ∀m ∃n (m < n), «non c'è un massimo»: vera su ℤ, ℤ⁺ e ℝ; falsa su {1, …, 10}, perché sopra 10 non c'è niente
 - ∃x ∀y (x ≤ y), «c'è un minimo»: vera su ℤ⁺ con x = 1, falsa su ℝ con y = x − 1
@@ -26,7 +26,7 @@
 ! Trabocchetto: ∃x ∀y (xy < 1) è vera su ℝ (x = 0) ma falsa sui reali non nulli: la negazione ∀x ∃y (xy ≥ 1) vale con y = 1/x.
 > Vedi anche: Quantificatori annidati, Negare i quantificatori annidati
 
-## Negare i quantificatori annidati {27, 28, 29}
+## Negare i quantificatori annidati {14, 15}
 = Si applica De Morgan un quantificatore per volta, dall'esterno verso l'interno: ogni ∀ diventa ∃ e viceversa, e alla fine si nega il predicato.
 - si continua finché i ¬ stanno solo davanti ai predicati; davanti a un'implicazione si usa ¬(p → q) ≡ p ∧ ¬q
 - confronti: ¬(a < b) è a ≥ b, ¬(a > b) è a ≤ b, ¬(a ≤ b) è a > b, ¬(a ≥ b) è a < b
@@ -39,7 +39,7 @@
 ! Trabocchetto: negando «minore» compare l'uguale: ¬(a < b) è a ≥ b, non a > b.
 > Vedi anche: Quantificatori annidati, De Morgan per i quantificatori
 
-## Dimostrare o confutare un annidato {28, 29}
+## Dimostrare o confutare un annidato {14, 15}
 = Ogni forma ha la sua ricetta: solo due casi su otto si chiudono esibendo due valori, negli altri serve un ragionamento su valori arbitrari.
 - **∀∀ falsa** o **∃∃ vera**: bastano due valori; **∀∀ vera** o **∃∃ falsa**: x e y arbitrari e un ragionamento
 - **∀x ∃y vera**: x arbitrario e una y, che può dipendere da x, con P vera; **∀x ∃y falsa**: una sola x e P falsa con y arbitraria
@@ -49,7 +49,7 @@
 ! Trabocchetto: un esempio favorevole non dimostra un ∀: su un dominio infinito i casi non si possono controllare tutti.
 > Vedi anche: Quantificatori annidati, Controesempio
 
-## Decidere i quantificatori con un programma {26}
+## Decidere i quantificatori con un programma {13}
 = Su un dominio finito D = {d_{1}, …, d_{n}} una formula con due quantificatori si decide con due cicli annidati.
 - ∀x ∀y P: doppio for, `return false` appena P è falsa, `return true` solo fuori dai due cicli
 - ∀x ∃y P si scompone in ∀x Q(x), con Q(x) = ∃y P(x, y): in Q la y è **legata**, la x è **libera**
@@ -67,7 +67,7 @@ return true;
 ! Trabocchetto: con `return true` appena P è vera, dentro il doppio for, si decide ∃x ∃y e non ∀x ∃y: il return esce da tutto.
 > Vedi anche: Quantificatori annidati, Quantificatori su un dominio finito
 
-## Mondo di Tarski e insieme vuoto {30}
+## Mondo di Tarski e insieme vuoto {15}
 = Un **mondo di Tarski** è un dominio finito costruito a piacere, una scacchiera 8 × 8 con cubi, tetraedri e dodecaedri, in cui una macchina controlla se una formula descrive la scena.
 - ∀x (Cubo(x) → ∃y (Tet(y) ∧ LeftOf(x, y))): ogni cubo ha una piramide alla sua destra, non per forza la stessa
 - aggiungendo ∧ FrontOf(x, y) la formula diventa più forte: se è falsa quella con il solo LeftOf, lo è anche l'altra
@@ -79,7 +79,7 @@ return true;
 
 # Dimostrazione diretta e insiemi
 
-## Dimostrazione diretta {31}
+## Dimostrazione diretta {16}
 = Per «per ogni x, se p allora q» si prendono elementi **arbitrari**, si suppone p vera e si deduce q con assiomi, definizioni, teoremi e regole di inferenza.
 - **sistema matematico**: **assiomi** (veri senza dimostrazione), **definizioni** e **termini non definiti** (come punto e retta); **teorema** è una proposizione dimostrata, **lemma** un teorema che serve per altri, **corollario** uno che si ricava facilmente
 - basta il caso p vera: se p è falsa l'implicazione è vera per difetto
@@ -93,7 +93,7 @@ Tesi:    con k = k₁ + k₂, intero, m + n = 2k + 1 è dispari
 ! Trabocchetto: con la stessa k, m = 2k + 1 e n = 2k dice che m e n sono consecutivi: valori diversi vogliono nomi diversi.
 > Vedi anche: Errori comuni nelle dimostrazioni, Regole di inferenza, Implicazione materiale
 
-## Doppia inclusione {32, 34}
+## Doppia inclusione {16, 17}
 = Due insiemi sono uguali se ogni elemento del primo sta nel secondo e viceversa; si **espandono le definizioni** (~unfolding~) fino ad avere solo logica.
 - x ∈ A ∩ B: x ∈ A e x ∈ B; x ∈ A ∪ B: x ∈ A oppure x ∈ B; x ∈ A − B: x ∈ A e x ∉ B
 - esempio: X ∩ (Y − Z) = (X ∩ Y) − (X ∩ Z), con De Morgan e il **sillogismo disgiuntivo** (da p ∨ q e ¬p segue q)
@@ -102,7 +102,7 @@ Tesi:    con k = k₁ + k₂, intero, m + n = 2k + 1 è dispari
 ! Trabocchetto: contare gli elementi non basta: {1, 2, 3} e {4, 5, 6} hanno tre elementi ciascuno ma sono diversi.
 > Vedi anche: Insieme delle parti, Controesempio, Leggi di De Morgan
 
-## Sottodimostrazione {32}
+## Sottodimostrazione {16}
 = Una **sottodimostrazione** dimostra a parte un risultato intermedio dentro una prova più grande, come una funzione ausiliaria di un programma.
 - enunciato: se d = min{d_{1}, d_{2}} e x ≤ d, allora x ≤ d_{1} e x ≤ d_{2}
 - manca il collegamento tra d e d_{1}, d_{2}: la sottodimostrazione prova d ≤ d_{1} e d ≤ d_{2}, per casi sulla definizione di minimo
@@ -115,7 +115,7 @@ Principale: x ≤ d ≤ d₁ e x ≤ d ≤ d₂   (transitività)
 ```
 > Vedi anche: Dimostrazione diretta
 
-## Controesempio {33, 34}
+## Controesempio {17}
 = Per confutare ∀x P(x) basta un elemento che renda P falsa; va mostrato e va spiegato perché la smentisce.
 - 2^{n} + 1 è sempre primo? n = 1 e n = 2 danno 3 e 5, ma n = 3 dà 9 = 3 · 3
 - se non si sa se è vero, si prova a dimostrare: il punto in cui ci si blocca indica dove cercare il controesempio
@@ -124,7 +124,7 @@ Principale: x ≤ d ≤ d₁ e x ≤ d ≤ d₂   (transitività)
 ! Trabocchetto: dopo un controesempio, altri esempi favorevoli (n = 4 dà 17, primo) non salvano il ∀.
 > Vedi anche: Errori comuni nelle dimostrazioni, Doppia inclusione, Cercare un controesempio
 
-## Errori comuni nelle dimostrazioni {33}
+## Errori comuni nelle dimostrazioni {17}
 = Tre errori tipici: lo stesso simbolo per quantità diverse, i casi particolari al posto della prova, la tesi data per vera.
 - «m = 2k e n = 2k, quindi mn = (2k)² è un quadrato» è sbagliato: servono k_{1} e k_{2}, e infatti 2 · 4 = 8 non è un quadrato
 - verificare che 11 + 4 = 15 è dispari prova l'enunciato solo per quei due valori
@@ -133,7 +133,7 @@ Principale: x ≤ d ≤ d₁ e x ≤ d ≤ d₂   (transitività)
 ! Trabocchetto: nel ragionamento circolare i conti tornano lo stesso, ma non provano niente.
 > Vedi anche: Dimostrazione diretta, Controesempio
 
-## Paradosso del bevitore {33}
+## Paradosso del bevitore {17}
 = In un dominio non vuoto, per ogni proprietà P, vale ∃x (P(x) → ∀y P(y)): in ogni pub c'è uno tale che, se beve lui, bevono tutti.
 - si dimostra per casi, secondo che ∀y P(y) sia vera o falsa
 - se tutti hanno P, va bene qualunque x: la tesi dell'implicazione è vera
@@ -142,7 +142,7 @@ Principale: x ≤ d ≤ d₁ e x ≤ d ≤ d₂   (transitività)
 ! Trabocchetto: non dice che c'è un capo che trascina gli altri: l'implicazione non chiede nessun legame tra x e gli altri.
 > Vedi anche: Dimostrazione per casi
 
-## Insieme delle parti {34, 38}
+## Insieme delle parti {17, 21}
 = L'**insieme delle parti** P(X) contiene tutti i sottoinsiemi di X, compresi ∅ e X: per X = {1, 2} è {∅, {1}, {2}, {1, 2}}.
 - P(X ∪ Y) ⊆ P(X) ∪ P(Y) è falsa: con X = {2} e Y = {3}, Z = {2, 3} sta a sinistra ma non a destra
 - P(X) ∪ P(Y) ⊆ P(X ∪ Y) è vera, con il lemma X ⊆ X ∪ Y e Y ⊆ X ∪ Y
@@ -152,7 +152,7 @@ Principale: x ≤ d ≤ d₁ e x ≤ d ≤ d₂   (transitività)
 ! Trabocchetto: una catena dimostra un'uguaglianza solo se **tutti** i passaggi sono equivalenze; con un passo a senso unico si ha al più un'inclusione.
 > Vedi anche: Doppia inclusione, Principio di induzione
 
-## Differenza simmetrica {34}
+## Differenza simmetrica {17}
 = A Δ B = (A − B) ∪ (B − A): gli elementi che stanno in uno solo dei due insiemi, la controparte insiemistica dello **xor**.
 - vale A Δ B = (A ∪ B) − (A ∩ B), per doppia inclusione
 - x ∈ (A Δ B) Δ C se e solo se x sta in un numero dispari tra A, B e C
@@ -163,7 +163,7 @@ Principale: x ≤ d ≤ d₁ e x ≤ d ≤ d₂   (transitività)
 
 # Assurdo, contrapposizione e casi
 
-## Dimostrazione per assurdo {35}
+## Dimostrazione per assurdo {18}
 = Per provare p → q si suppongono p vera e q falsa e si deduce una **contraddizione** r ∧ ¬r, che è sempre falsa.
 - funziona perché p → q è falsa solo con p vera e q falsa: se quel caso porta all'assurdo, non può capitare; in breve, per provare A basta provare ¬A → falso
 - ¬q non si assume perché lo si crede vero, ma per escluderlo
@@ -179,7 +179,7 @@ Contraddizione: n² è pari e non pari
 ! Trabocchetto: una prova per assurdo di «esiste un x» dice che x non può mancare, ma non come trovarlo.
 > Vedi anche: Dimostrazione per contrapposizione, Leggi di De Morgan, De Morgan per i quantificatori
 
-## Dimostrazione per contrapposizione {35, 36}
+## Dimostrazione per contrapposizione {18, 19}
 = Per provare p → q si dimostra la **contrapposta** ¬q → ¬p: si suppone falsa la tesi e si deduce che è falsa l'ipotesi.
 - funziona perché p → q e ¬q → ¬p hanno la stessa tavola di verità
 - per assurdo si cerca una contraddizione qualsiasi; per contrapposizione il traguardo è fissato, ¬p
@@ -193,7 +193,7 @@ x = p/q con q ≠ 0  →  x² = p²/q², con q² ≠ 0
 ! Trabocchetto: non confonderla con la **conversa** q → p, che non è equivalente: la contrapposta scambia **e** nega.
 > Vedi anche: Dimostrazione per assurdo, Conversa e contrapposta
 
-## Dimostrazione per casi {36}
+## Dimostrazione per casi {19}
 = Se l'ipotesi si spezza in p_{1} ∨ … ∨ p_{n}, si dimostrano una per una p_{1} → q, …, p_{n} → q.
 - vale (p_{1} ∨ … ∨ p_{n}) → q ≡ (p_{1} → q) ∧ … ∧ (p_{n} → q)
 - un «oppure», anche nascosto in una definizione come quella di |x|, suggerisce i casi
@@ -207,7 +207,7 @@ Caso x < 0:  |x| = −x > 0, quindi x < 0 < |x|
 ! Trabocchetto: i casi vanno dimostrati **tutti**, perché non si sa in anticipo in quale si cadrà.
 > Vedi anche: Paradosso del bevitore
 
-## Dimostrazione di equivalenza {36}
+## Dimostrazione di equivalenza {19}
 = Per «p se e solo se q» si dimostrano le due implicazioni p → q e q → p, perché p ↔ q ≡ (p → q) ∧ (q → p).
 - le due direzioni si annunciano: da sinistra a destra, poi da destra a sinistra
 - si può scrivere come catena: n dispari ⟺ n = 2k + 1 ⟺ n − 1 = 2k ⟺ n − 1 pari
@@ -221,7 +221,7 @@ n − 1 pari ⟹ n dispari:   n − 1 = 2h, quindi n = 2h + 1
 
 # Induzione
 
-## Principio di induzione {37}
+## Principio di induzione {20}
 = Se S(1) è vera (**passo base**) e per ogni n ≥ 1 S(n) implica S(n + 1) (**passo induttivo**), allora S(n) vale per ogni intero positivo n.
 - è un domino: cade la prima tessera, e ogni tessera fa cadere la successiva
 - nel passo induttivo S(n), l'**ipotesi induttiva**, si suppone per un n qualsiasi: non si sa che è vera
@@ -235,7 +235,7 @@ Tesi:   S(n) vera per ogni n ≥ 1
 ! Trabocchetto: ∀n ∈ ℕ (P(n − 1) → P(n)) è sbagliato: per n = 0 compare P(−1), che non ha senso.
 > Vedi anche: Induzione forte, Invariante di ciclo
 
-## Somme per induzione {37}
+## Somme per induzione {20}
 = Il trucco del passo induttivo è ritrovare la somma fino a n dentro la somma fino a n + 1.
 ![ogni nuovo dispari aggiunge una squadra lungo due lati](figure/fond/induzione_dispari_quadrati.png)
 - 1 + 2 + … + n = n(n + 1)/2: da 1 a 10 fa 55
@@ -249,7 +249,7 @@ Dispari:  1 + 3 + … + (2n − 1) + (2n + 1) = n² + 2n + 1 = (n + 1)²
 ! Trabocchetto: anche un milione di casi controllati al computer non danno la certezza: serve la prova.
 > Vedi anche: Principio di induzione, Somma geometrica
 
-## Disuguaglianza del fattoriale {37}
+## Disuguaglianza del fattoriale {20}
 = Il **fattoriale** è n! = n(n − 1) ··· 2 · 1 per n ≥ 1, con 0! = 1, e vale (n + 1)! = (n + 1) · n!. Per ogni n ≥ 1 si ha n! ≥ 2^{n−1}.
 - per n da 1 a 6: n! vale 1, 2, 6, 24, 120, 720 e 2^{n−1} vale 1, 2, 4, 8, 16, 32
 - prima la «roadmap»: scrivere base e passo, poi fare i conti
@@ -263,7 +263,7 @@ Passo:  (n + 1)! = (n + 1) · n!     [definizione]
 ! Trabocchetto: l'ultimo ≥ usa n ≥ 1: è l'ipotesi sul dominio che rende n + 1 ≥ 2.
 > Vedi anche: Principio di induzione, Invariante del fattoriale
 
-## Somma geometrica {38}
+## Somma geometrica {21}
 = Una **somma geometrica** è a + ar + ar² + … + arⁿ; se r ≠ 1 vale a(r^{n+1} − 1)/(r − 1), per ogni n ≥ 0.
 - esempio: 3 + 6 + 12 + 24 = 3 · (2⁴ − 1)/(2 − 1) = 45
 - il dominio parte da 0, quindi il passo base è n = 0: a = a(r¹ − 1)/(r − 1)
@@ -276,7 +276,7 @@ Passo:  a(rⁿ⁺¹ − 1)/(r − 1) + arⁿ⁺¹(r − 1)/(r − 1)
 ! Trabocchetto: la formula vale solo per r ≠ 1: con r = 1 il denominatore r − 1 è zero.
 > Vedi anche: Somme per induzione
 
-## Divisibilità per induzione {38}
+## Divisibilità per induzione {21}
 = Per ogni n ≥ 1, 5ⁿ − 1 è divisibile per 4: 4, 24, 124, …
 - si usa che, se p e q sono divisibili per k, anche p + q lo è
 - si scrive il caso n + 1 come il caso n più un pezzo da determinare, che deve essere multiplo di 4
@@ -288,7 +288,7 @@ Passo:  5ⁿ⁺¹ − 1 = 5 · 5ⁿ − 1 = (5ⁿ − 1) + 4 · 5ⁿ
 ```
 > Vedi anche: Principio di induzione, Somme per induzione
 
-## Triomini sulla scacchiera deficiente {38, 42}
+## Triomini sulla scacchiera deficiente {21, 25}
 = Un **triomino** è una L di tre quadrati; una **scacchiera deficiente** è una scacchiera quadrata a cui manca un quadrato. **Teorema di Golomb**: ogni 2^{k} × 2^{k} deficiente si tassella con triomini, ovunque sia il buco.
 ![a sinistra una 4 × 4 deficiente con 5 triomini, a destra il passo induttivo sulla 8 × 8](figure/fond/induzione_golomb.png)
 - il buco serve: 4, 16, 64 non sono multipli di 3, mentre 16 − 1 = 15 = 5 · 3
@@ -300,7 +300,7 @@ Passo:  5ⁿ⁺¹ − 1 = 5 · 5ⁿ − 1 = (5ⁿ − 1) + 4 · 5ⁿ
 ! Trabocchetto: il triomino centrale va messo negli angoli che si toccano al centro dei tre quadranti **senza** buco.
 > Vedi anche: Principio di induzione
 
-## Induzione forte {41}
+## Induzione forte {24}
 = Nel passo si possono assumere **tutti** i casi precedenti: se S(n_{0}) è vera e, per ogni n > n_{0}, S(k) per ogni n_{0} ≤ k < n implica S(n), allora S(n) vale per ogni n ≥ n_{0}.
 - è equivalente all'induzione semplice, ma dà più materiale nel passo
 - se il passo usa il caso n − p, servono p passi base
@@ -310,7 +310,7 @@ Passo:  5ⁿ⁺¹ − 1 = 5 · 5ⁿ − 1 = (5ⁿ − 1) + 4 · 5ⁿ
 ! Trabocchetto: da 12 = sei francobolli da 2 non si arriva a 13 aggiungendo un francobollo (servirebbe da 1): il caso n − 1 non basta, serve n − 2.
 > Vedi anche: Principio di induzione, Potenza veloce
 
-## Buon ordinamento {41, 39}
+## Buon ordinamento {24, 22}
 = **Proprietà del buon ordinamento**, o **principio del minimo**: ogni insieme **non vuoto** di interi non negativi ha un elemento minimo.
 - è equivalente alle due forme dell'induzione
 - si usa per assurdo: si prende il più piccolo numero per cui la proprietà è falsa e se ne trova uno ancora più piccolo
@@ -321,7 +321,7 @@ Passo:  5ⁿ⁺¹ − 1 = 5 · 5ⁿ − 1 = (5ⁿ − 1) + 4 · 5ⁿ
 
 # Invarianti di ciclo
 
-## Invariante di ciclo {39, 43}
+## Invariante di ciclo {22, 26}
 = Un **invariante di ciclo** è un enunciato sulle variabili vero subito prima del ciclo e che, se vale prima di un'esecuzione del corpo, vale anche dopo.
 - si prova per induzione sul **numero di esecuzioni del corpo**
 - all'uscita valgono insieme l'invariante e la **negazione della condizione** del while: devono dare la **postcondizione**
@@ -335,7 +335,7 @@ Uscita:  invariante + condizione falsa  ⇒  postcondizione
 ! Trabocchetto: nel passo induttivo non fare copia e incolla del passo base: i valori delle variabili sono diversi.
 > Vedi anche: Invariante del fattoriale, Terminazione e correttezza totale
 
-## Invariante del fattoriale {39}
+## Invariante del fattoriale {22}
 = Il ciclo che porta fact a n! ha invariante **i ≤ n e fact = i!**, con n ≥ 1.
 - base: i = 1 e fact = 1 = 1!, e i ≤ n perché n ≥ 1
 - passo: il corpo gira solo se i₀ < n, quindi il nuovo i ≤ n; fact diventa i₀! · (i₀ + 1) = (i₀ + 1)!
@@ -351,7 +351,7 @@ while (i < n) {
 ! Trabocchetto: con il solo fact = i!, all'uscita si sa soltanto i ≥ n, e non che fact contiene proprio n!.
 > Vedi anche: Invariante di ciclo, Disuguaglianza del fattoriale
 
-## Invariante della divisione intera {39}
+## Invariante della divisione intera {22}
 = Togliendo D da X finché si può, q conta le sottrazioni e r è ciò che resta; l'invariante è **X = q · D + r e r ≥ 0**.
 - condizione di ingresso X ≥ 0 e D > 0; condizione di uscita X = q · D + r con r < D
 - passo: (q + 1) · D + (r − D) = q · D + r = X; e r − D ≥ 0 perché il corpo gira solo se r ≥ D
@@ -366,7 +366,7 @@ while (r >= D) {
 ! Trabocchetto: con D = 0 l'invariante si prova lo stesso, ma r non scende mai e il ciclo non termina.
 > Vedi anche: Terminazione e correttezza totale
 
-## Terminazione e correttezza totale {39, 41, 43}
+## Terminazione e correttezza totale {22, 24, 26}
 = Un ciclo termina se c'è una **funzione di terminazione** T: un numero naturale che diminuisce strettamente a ogni esecuzione del corpo.
 - funziona perché l'ordine di ℕ è **ben fondato**: niente discese infinite; che T resti naturale lo garantisce di solito l'invariante
 - esempi: T = r nella divisione intera, n − i nel fattoriale e nella potenza, N − X nel quadrato, i nella potenza veloce
@@ -375,7 +375,7 @@ while (r >= D) {
 ! Trabocchetto: un ciclo che gira per sempre è parzialmente corretto per qualunque condizione di uscita, ma non serve a niente.
 > Vedi anche: Buon ordinamento, Invariante di ciclo
 
-## Invariante della potenza {40}
+## Invariante della potenza {23}
 = Il ciclo che moltiplica ris per a n volte ha invariante **i ≤ n e ris = a^{i}**, con n ≥ 0.
 - base: i = 0 e ris = 1 = a⁰; passo: ris diventa a^{i₀} · a = a^{i₀+1}
 - i ≤ n si mantiene grazie al test i < n; all'uscita i = n e ris = aⁿ
@@ -393,7 +393,7 @@ while (i < n) {
 ! Trabocchetto: con n negativo il ciclo non parte e restituisce 1, che non è aⁿ: senza n ≥ 0 il risultato è sbagliato.
 > Vedi anche: Potenza veloce, Invariante del fattoriale
 
-## Invariante del quadrato {40}
+## Invariante del quadrato {23}
 = Per calcolare N · N con sole somme si sceglie prima l'invariante **Y = X · X**, insieme a X ≤ N, e poi si scrive il corpo che lo conserva.
 - passando da X a X + 1 il quadrato cresce di 2 · X + 1, quindi Y = Y + 2 · X + 1
 - all'uscita X = N, quindi Y = N · N; con N = 4 le coppie (X, Y) sono (0, 0), (1, 1), (2, 4), (3, 9), (4, 16)
@@ -409,7 +409,7 @@ while (X < N) {
 ! Trabocchetto: Y va aggiornato **prima** di X, perché 2 · X + 1 usa il valore vecchio; incrementando prima X servirebbe 2 · X − 1.
 > Vedi anche: Invariante della potenza, Somme per induzione
 
-## Potenza veloce {43}
+## Potenza veloce {26}
 = Calcola bⁿ con i quadrati successivi b, b², b⁴, b⁸, … e mette in ris solo quelli che corrispondono a una cifra 1 dell'esponente in binario.
 - `i % 2` legge l'ultima cifra binaria di i, `i / 2` la cancella
 - invariante **ris · a^{i} = bⁿ e i ≥ 0**: la parte già calcolata per la parte ancora da calcolare
@@ -429,7 +429,7 @@ while (i > 0) {
 ! Trabocchetto: l'invariante vale solo a giro completo: dopo `a = a * a` e prima di `i = i / 2` si ha 1 · 9^{10} = 3 486 784 401, non 3^{10} = 59 049.
 > Vedi anche: Invariante della potenza, Terminazione e correttezza totale
 
-## Somma degli elementi di un vettore {44}
+## Somma degli elementi di un vettore {27}
 = Con sum = v[0] e i = 1, l'invariante è **sum = v[0] + … + v[i − 1] e 1 ≤ i ≤ n**, con n ≥ 1.
 - in sum ci sono gli elementi di indice da 0 a i − 1, non da 0 a i
 - passo: il test dà i < n, quindi v[i] esiste e i + 1 ≤ n
@@ -446,7 +446,7 @@ while (i < n) {
 ! Trabocchetto: quando i vale n non è più un indice ma il segnale di fine: leggere v[n] vuol dire uscire dal vettore.
 > Vedi anche: Invariante di ciclo, Ricerca del primo zero
 
-## Ricerca del primo zero {44}
+## Ricerca del primo zero {27}
 = Il ciclo cerca il primo zero di v; l'invariante ha tre parti: **0 ≤ i ≤ n**, **v[0], …, v[i − 1] diversi da 0**, **se found è true allora i < n e v[i] = 0**.
 - base: la seconda parte è un universale sull'insieme vuoto, quindi vera; la terza ha la premessa falsa, quindi vera
 - passo per casi: v[i] = 0 cambia solo found, v[i] ≠ 0 cambia solo i
@@ -465,7 +465,7 @@ while (i < n && found == false) {
 
 # Funzioni
 
-## Funzione {45}
+## Funzione {28}
 = Una **funzione** f: X → Y associa a ogni x ∈ X **esattamente una** y ∈ Y, indicata con f(x): da ogni punto di X esce una sola freccia.
 ![(a) e (b) non sono funzioni, (c) e (d) sì](figure/fond/funzioni_frecce.png)
 - **ovunque definita**: da ogni x esce almeno una freccia; **funzionale**: ne esce al più una
@@ -475,7 +475,7 @@ while (i < n && found == false) {
 ! Trabocchetto: la regola f(x) = x² da sola non definisce una funzione: servono anche dominio e codominio.
 > Vedi anche: Funzione iniettiva, Funzione suriettiva
 
-## Funzione iniettiva {45}
+## Funzione iniettiva {28}
 = f è **iniettiva** (~one-to-one~) se da f(x_{1}) = f(x_{2}) segue x_{1} = x_{2}: su ogni punto di Y arriva al più una freccia.
 - in simboli ∀x_{1} ∀x_{2} (f(x_{1}) = f(x_{2}) → x_{1} = x_{2}); negata, ∃x_{1} ∃x_{2} (f(x_{1}) = f(x_{2}) ∧ x_{1} ≠ x_{2})
 - per dimostrarla si suppone f(x_{1}) = f(x_{2}) e si deduce x_{1} = x_{2}: 3n_{1} + 2 = 3n_{2} + 2 dà n_{1} = n_{2}
@@ -484,7 +484,7 @@ while (i < n && found == false) {
 ! Trabocchetto: funzionale guarda i punti di X, iniettiva i punti di Y: sono due condizioni diverse.
 > Vedi anche: Funzione suriettiva, Funzione biiettiva
 
-## Funzione suriettiva {45}
+## Funzione suriettiva {28}
 = f è **suriettiva** (~onto~) se ogni y ∈ Y è immagine di qualche x: l'immagine coincide con il codominio.
 - in simboli ∀y ∃x f(x) = y, con x che può dipendere da y; negata, ∃y ∀x f(x) ≠ y
 - per dimostrarla si prende y qualunque e si costruisce x: per g(x) = 5x − 3 si prende x = (y + 3)/5
@@ -493,7 +493,7 @@ while (i < n && found == false) {
 ! Trabocchetto: ~one-to-one~ vuol dire iniettiva, non suriettiva: suriettiva nel libro si dice ~onto~.
 > Vedi anche: Funzione iniettiva, Funzione biiettiva
 
-## Funzione biiettiva {45}
+## Funzione biiettiva {28}
 = Una **biiezione** è iniettiva e suriettiva: ogni punto di Y riceve esattamente una freccia.
 - da un insieme finito in sé stesso è una **permutazione**; tra insiemi finiti dice che hanno lo stesso numero di elementi
 - da ℤ a ℤ: n + 1 è biiettiva; 2n e n³ iniettive ma non suriettive; ⌈n/2⌉ suriettiva ma non iniettiva; n² − 1 e |n| nessuna delle due
@@ -502,7 +502,7 @@ while (i < n && found == false) {
 ! Trabocchetto: lo stesso numero di elementi non basta per l'iniettività, e con insiemi infiniti n ↦ 2n è iniettiva ma lascia fuori i dispari.
 > Vedi anche: Funzione inversa
 
-## Funzione inversa {46}
+## Funzione inversa {29}
 = Se f: X → Y è biiettiva, la **funzione inversa** f⁻¹: Y → X rovescia le frecce: f⁻¹(y) = x esattamente quando f(x) = y.
 ![a sinistra f e f⁻¹, a destra la composizione f ∘ g](figure/fond/inversa_composizione.png)
 - rovesciando le frecce si ha una funzione **se e solo se** f è biiettiva; anche f⁻¹ è biiettiva
@@ -512,7 +512,7 @@ while (i < n && found == false) {
 ! Trabocchetto: f⁻¹ non è 1/f.
 > Vedi anche: Composizione di funzioni, Funzione biiettiva
 
-## Composizione di funzioni {46}
+## Composizione di funzioni {29}
 = Con g: X → Y e f: Y → Z, la **composizione** è (f ∘ g)(x) = f(g(x)): prima g, poi f.
 - sul diagramma si seguono tutti i cammini: g = {(1, b), (2, c), (3, b)} e f = {(a, w), (b, u), (c, v)} danno f ∘ g = {(1, u), (2, v), (3, u)}
 - l'ordine conta: con f(x) = x + 3 e g(x) = x² si ha f(g(1)) = 4 e g(f(1)) = 16
@@ -521,7 +521,7 @@ while (i < n && found == false) {
 ! Trabocchetto: in f ∘ g si applica per prima g, anche se è scritta per seconda.
 > Vedi anche: Funzione inversa
 
-## Funzione caratteristica {46}
+## Funzione caratteristica {29}
 = Per X ⊆ U, la **funzione caratteristica** C_{X}: U → {0, 1} vale 1 se x ∈ X e 0 se x ∉ X.
 - per un informatico rappresenta un insieme con un piccolo programma booleano, anche se l'insieme è infinito
 - C_{X ∪ Y}(x) = C_{X}(x) + C_{Y}(x) per ogni x se e solo se X ∩ Y = ∅
@@ -532,7 +532,7 @@ while (i < n && found == false) {
 
 # Sequenze
 
-## Sequenza {47}
+## Sequenza {30}
 = Una **sequenza** è una funzione il cui dominio è un insieme di interi; s_{n} è l'elemento di **indice** n. È finita o infinita secondo il dominio.
 - si rappresenta con una tabella, una formula o un programma
 - taxi: C_{n} = 3 + 1,2(n − 1) euro per n chilometri, quindi C_{10} = 13,80
@@ -542,7 +542,7 @@ while (i < n && found == false) {
 ! Trabocchetto: s_{n−1} ha senso solo se n − 1 sta nel dominio: con n ≥ 0, solo per n ≥ 1.
 > Vedi anche: Formula diretta e ricorrenza, Stringa
 
-## Formula diretta e ricorrenza {47}
+## Formula diretta e ricorrenza {30}
 = La **formula diretta** dà s_{n} a partire da n; l'**equazione di ricorrenza** lo dà a partire dai termini precedenti.
 - s_{n} = 2ⁿ + 4 · 3ⁿ per n ≥ 0 dà 5, 14, 40, 116, e soddisfa s_{n} = 5s_{n−1} − 6s_{n−2} per n ≥ 2
 - si dimostra sostituendo e scrivendo tutto con 2^{n−2} e 3^{n−2}
@@ -556,7 +556,7 @@ while (i < n && found == false) {
 ! Trabocchetto: finché non è dimostrata, la ricorrenza è una domanda: non la si può usare come ipotesi.
 > Vedi anche: Sequenza, Potenza veloce
 
-## Monotonia di una sequenza {47}
+## Monotonia di una sequenza {30}
 = Per ogni i < j del dominio: **crescente** se s_{i} < s_{j}, **decrescente** se s_{i} > s_{j}, **non decrescente** se s_{i} ≤ s_{j}, **non crescente** se s_{i} ≥ s_{j}.
 - non decrescente si dice anche **debolmente crescente**
 - con indici consecutivi basta controllare i vicini, s_{i} e s_{i+1}
@@ -568,7 +568,7 @@ while (i < n && found == false) {
 
 # Stringhe
 
-## Stringa {48}
+## Stringa {31}
 = Una **stringa** su un alfabeto finito X è una sequenza finita di elementi di X: contano le lettere e il loro ordine.
 - la **stringa vuota** λ non ha elementi; X* sono tutte le stringhe, compresa λ, e X⁺ quelle non vuote
 - X* è infinito se X ha almeno una lettera, ma ogni strato di lunghezza fissata è finito: su {0, 1} quelle lunghe al più 3 sono 15
@@ -577,7 +577,7 @@ while (i < n && found == false) {
 ! Trabocchetto: in b²a³c l'esponente non è una potenza ma una ripetizione di lettere: |b^{20}a⁵ba| = 27.
 > Vedi anche: Concatenazione e rovesciata, Sequenza
 
-## Concatenazione e rovesciata {48}
+## Concatenazione e rovesciata {31}
 = La **concatenazione** αβ è α seguita da β; la **rovesciata** α^{R} è α letta da destra a sinistra.
 - αλ = λα = α e |αβ| = |α| + |β|
 - l'ordine conta: con α = ro e β = ma si ha αβ = roma e βα = maro
@@ -586,7 +586,7 @@ while (i < n && found == false) {
 ! Trabocchetto: la concatenazione non mette spazi in mezzo: uno spazio è un carattere da concatenare.
 > Vedi anche: Rovesciamento e concatenazione come funzioni, Sottostringa e sottosequenza
 
-## Sottostringa e sottosequenza {48, 47}
+## Sottostringa e sottosequenza {31, 30}
 = β è **sottostringa** di α se α = γβδ, con γ e δ anche vuote: è un pezzo **contiguo**. Una **sottosequenza** tiene alcuni termini nello stesso ordine, anche non contigui.
 - in banana, nan è una sottostringa (γ = ba, δ = a); bnn è solo una sottosequenza
 - dai dispari 1, 3, 5, … tenendo i termini di posto dispari si ha 1, 5, 9, 13, …, con k-esimo termine 4k − 3
@@ -595,7 +595,7 @@ while (i < n && found == false) {
 ! Trabocchetto: 5, 1, 9 non è una sottosequenza dei dispari: gli elementi ci sono, ma l'ordine è cambiato.
 > Vedi anche: Stringa, Sequenza
 
-## Rovesciamento e concatenazione come funzioni {48}
+## Rovesciamento e concatenazione come funzioni {31}
 = Il rovesciamento α ↦ α^{R} su X* è una biiezione; la concatenazione (α, β) ↦ αβ da X* × X* a X* è suriettiva ma non iniettiva.
 - rovesciamento iniettivo: da α^{R} = β^{R}, rovesciando ancora, α = β
 - rovesciamento suriettivo: dato β si sceglie il testimone α = β^{R} e si verifica (β^{R})^{R} = β; è un'**involuzione**, inversa di sé stessa
@@ -605,7 +605,7 @@ while (i < n && found == false) {
 ! Trabocchetto: per la suriettività non si ricava α dalla tesi α^{R} = β: si sceglie il testimone, poi si verifica che funziona.
 > Vedi anche: Funzione biiettiva, Funzione suriettiva
 
-## Stringa come funzione {49}
+## Stringa come funzione {32}
 = Una stringa di lunghezza n ≥ 0 è una funzione α : [1, n] → X, con α(i) il carattere di posto i; la rovesciata è α^{R}(i) = α(n + 1 − i), della stessa lunghezza.
 - n + 1 − i è il «contatore all'indietro»: per i da 1 a n va da n a 1, quindi resta dentro [1, n]
 - per n = 0 gli indici sono vuoti e la stringa è λ
@@ -614,7 +614,7 @@ while (i < n && found == false) {
 - concatenazione: (αβ)(i) = α(i) per i ≤ n e β(i − n) per n < i ≤ n + m
 > Vedi anche: Concatenazione e rovesciata, Espandere le definizioni
 
-## Espandere le definizioni {49}
+## Espandere le definizioni {32}
 = Per dimostrare (α^{R})^{R} = α si **espandono le definizioni** e si fa algebra: è un metodo meccanico, quello che serve a una macchina per una risposta certa e non solo plausibile.
 - tesi carattere per carattere: per ogni i ∈ [1, n], (α^{R})^{R}(i) = α(i)
 - rovesciata esterna: (α^{R})^{R}(i) = α^{R}(n + 1 − i)
@@ -626,7 +626,7 @@ while (i < n && found == false) {
 
 # Relazioni
 
-## Relazione e grafo diretto {50}
+## Relazione e grafo diretto {32}
 = Una **relazione** R da X a Y è un sottoinsieme di X × Y; si scrive x R y se (x, y) ∈ R. Se X = Y è una relazione su X.
 ![il grafo di R = {(a, a), (b, c), (c, b), (d, d)}: cappi in a e d, due frecce opposte tra b e c](figure/fond/relazione_abcd.png)
 - **grafo diretto**: un punto per elemento e una freccia da x a y per ogni coppia (x, y)
@@ -635,7 +635,7 @@ while (i < n && found == false) {
 - elenco di coppie e disegno sono equivalenti: il disegno spesso fa vedere subito la risposta
 > Vedi anche: Proprietà delle relazioni, Funzione
 
-## Proprietà delle relazioni {50}
+## Proprietà delle relazioni {32}
 = Le quattro proprietà sono universali; la loro negazione (De Morgan) dice quale controesempio cercare.
 - **riflessiva** ∀x (x, x) ∈ R: un cappio su ogni punto; no se un x non ha il cappio
 - **simmetrica** ∀x, y ((x, y) ∈ R → (y, x) ∈ R): ogni freccia ha il ritorno
@@ -646,7 +646,7 @@ while (i < n && found == false) {
 ! Trabocchetto: antisimmetrica non vuol dire «non simmetrica»: {(a, a), (b, b), (c, c)} è entrambe, {(1, 2), (2, 1), (2, 3)} nessuna delle due.
 > Vedi anche: Relazione e grafo diretto, De Morgan per i quantificatori, Controesempio
 
-## Relazione d'ordine {51}
+## Relazione d'ordine {33}
 = Una **relazione d'ordine** (ordine parziale, x ≼ y) è riflessiva, antisimmetrica e transitiva; è **totale** se due elementi qualunque sono **confrontabili**, x ≼ y oppure y ≼ x.
 ![(a) ≤ su {1, 2, 3, 4}, (b) un'equivalenza con classi {1, 3, 5}, {2, 6}, {4}, (c) l'uguaglianza su {a, b, c}](figure/fond/ordine_equivalenza.png)
 - esempi: ≤ sugli interi (totale); divisibilità sui positivi e ⊆ sui sottoinsiemi di {a, b, c} (non totali)
@@ -656,7 +656,7 @@ while (i < n && found == false) {
 ! Trabocchetto: «ordine» non vuol dire «ordine totale»: l'inclusione è un ordine anche se due insiemi possono non essere confrontabili.
 > Vedi anche: Proprietà delle relazioni, Relazione di equivalenza, Doppia inclusione
 
-## Relazione di equivalenza {51}
+## Relazione di equivalenza {33}
 = Una **relazione di equivalenza** è riflessiva, simmetrica e transitiva: rispetto a un ordine, la simmetria prende il posto dell'antisimmetria.
 - divide l'insieme in **classi di equivalenza**: dentro una classe ci si muove liberamente, ma non si passa mai a un'altra
 - esempio: su {1, …, 6} le classi {1, 3, 5}, {2, 6}, {4}; da 3 a 5 e da 5 a 1 c'è già la freccia da 3 a 1
@@ -665,7 +665,7 @@ while (i < n && found == false) {
 - l'uguaglianza è l'ordine più piccolo, che non ordina niente: non totale appena ci sono due elementi distinti
 > Vedi anche: Relazione d'ordine, Doppia inclusione
 
-## Quantificatori su un grafo di frecce {52}
+## Quantificatori su un grafo di frecce {33}
 = Nei quiz d'esame su un grafo si traduce ogni formula in una frase sul disegno, poi si cerca un testimone (∃) o un controesempio (∀).
 ![D = {1, …, 10}, A = {6, 7, 8}, B = {3, 4, 5}: una freccia da a a b vuol dire a R b](figure/fond/grafo_dieci_punti.png)
 - ∀x ∈ A ∃y ∈ B x R y, «ogni punto di A ha una freccia verso B»: vera (6 → 3, 7 → 4, 8 → 5)
@@ -678,7 +678,7 @@ while (i < n && found == false) {
 
 # Circuiti e formule
 
-## Circuito combinatorio {53, 57}
+## Circuito combinatorio {34, 36}
 = Un **circuito combinatorio** ha l'uscita determinata solo dagli ingressi del momento: non ha memoria e non ha cicli. Se ha un ciclo e l'uscita dipende dallo **stato**, è **sequenziale**.
 ![il circuito degli Esercizi 7-9 del §11.1: l'uscita y torna come secondo ingresso dell'AND](figure/fond/circuito_ciclo.png)
 - si ottiene **combinando** circuiti di base; un ciclo fa circolare un'informazione precedente, ed è così che nascono le memorie
@@ -688,7 +688,7 @@ while (i < n && found == false) {
 ! Trabocchetto: due rami che si separano e poi si ritrovano non formano un ciclo: conta solo collegare un'uscita all'ingresso di una porta che sta prima.
 > Vedi anche: Circuiti sequenziali e flip-flop, Operazioni booleane e porte logiche
 
-## Dal circuito alla formula {53}
+## Dal circuito alla formula {34}
 = Ogni circuito combinatorio con una sola uscita si descrive con un'**espressione booleana**: si seguono i fili e si scrive, porta per porta, che cosa esce.
 - espressioni booleane: 0, 1, x_{1}, …, x_{n}, e poi (X), ¬X, X_{1} ∨ X_{2}, X_{1} ∧ X_{2}; x e ¬x sono **letterali**
 - senza parentesi ∧ si esegue prima di ∨
@@ -697,7 +697,7 @@ while (i < n && found == false) {
 - una porta in meno, su miliardi di circuiti, vuol dire meno corrente, meno calore e meno usura
 > Vedi anche: Composizione e fan out, Formule equivalenti, Leggi di De Morgan
 
-## Composizione e fan out {53}
+## Composizione e fan out {34}
 = Collegare l'uscita di un circuito all'ingresso di un altro corrisponde a **sostituire** la variabile con la formula che le fornisce il valore.
 ![l'uscita di C₁ entra in x₅ (con un fan out, perché x₅ si usa due volte) e l'uscita di C₂ entra in x₆](figure/fond/composizione_circuiti.png)
 - il **fan out** è il punto in cui un filo si biforca: nella formula la stessa variabile o sottoformula si scrive due volte
@@ -708,7 +708,7 @@ while (i < n && found == false) {
 ! Trabocchetto: la formula sostituita va messa tutta tra parentesi: con AND e OR mescolati l'ordine delle operazioni conta.
 > Vedi anche: Dal circuito alla formula, Dalla formula al circuito, Leggi di assorbimento
 
-## Dalla formula al circuito {53}
+## Dalla formula al circuito {34}
 = Si parte dalle sottoformule più interne e si costruisce il circuito a tappe, verso l'esterno.
 - prima conviene portare le negazioni davanti alle variabili, con De Morgan e cancellando le doppie negazioni
 - ogni uscita intermedia entra come ingresso della porta successiva
@@ -717,7 +717,7 @@ while (i < n && found == false) {
 - il passaggio formula → circuito stampato è più complicato (dove mettere porte e fili sul piano): è un problema da ingegnere
 > Vedi anche: Composizione e fan out, Doppia negazione e proprietà della disgiunzione
 
-## Esercizi d'esame sui circuiti {57}
+## Esercizi d'esame sui circuiti {36}
 = Due tipi di quiz: la **traduzione letterale** del circuito, porta per porta, oppure una formula **equivalente**, già semplificata.
 - traduzione letterale: si guarda il connettivo principale (l'ultima porta) e si scartano le opzioni che non lo hanno, poi si controllano gli argomenti
 - formula equivalente: si trascrive il circuito per esteso e lo si semplifica con De Morgan, associatività e commutatività, terzo escluso, limitazione, elemento neutro
@@ -734,7 +734,7 @@ a ∧ (¬(a ∧ c) ∨ (b ∨ c) ∨ ¬c)
 
 # Algebre di Boole e certificati
 
-## Algebra di Boole {54}
+## Algebra di Boole {35}
 = Un'**algebra di Boole** (S, +, ·, ′, 0, 1) ha due elementi distinti 0 e 1, due operazioni + e ·, una negazione ′, e leggi associative, commutative, distributive, di identità e del complemento (Def. 11.3.1).
 - identità: x + 0 = x e x · 1 = x; complemento: x + x′ = 1 (terzo escluso) e x · x′ = 0 (non contraddizione)
 - esempio principale: i circuiti, (ℤ₂, ∨, ∧, ¬, 0, 1), con + = «oppure», · = «e», ′ = «non»
@@ -743,7 +743,7 @@ a ∧ (¬(a ∧ c) ∨ (b ∨ c) ∨ ¬c)
 ! Trabocchetto: + non è la somma: fra i valori di verità 1 + 1 = 1, perché vero oppure vero è vero. E 0, 1 sono solo nomi.
 > Vedi anche: Le due leggi distributive, Algebra dei sottoinsiemi, Formule equivalenti
 
-## Le due leggi distributive {54}
+## Le due leggi distributive {35}
 = x(y + z) = xy + xz, come fra i numeri; e x + yz = (x + y)(x + z), che fra i numeri è falsa ma per le formule vale.
 - la prima si verifica con la tavola: otto righe da 111 a 000, così non se ne dimentica nessuna
 - fra i numeri la seconda è falsa: con x = 2, y = 3, z = 5 si ha 2 + 15 = 17 e 5 · 7 = 35
@@ -752,7 +752,7 @@ a ∧ (¬(a ∧ c) ∨ (b ∨ c) ∨ ¬c)
 - come circuiti: a ∨ (b ∧ c) ha 2 porte, (a ∨ b) ∧ (a ∨ c) ne ha 3 più un fan out su a
 > Vedi anche: Algebra di Boole, Leggi di De Morgan, Circuiti equivalenti
 
-## Circuiti equivalenti {54}
+## Circuiti equivalenti {35}
 = Due espressioni booleane sono **uguali** se danno lo stesso valore su tutti gli ingressi; due circuiti sono **equivalenti** se, con gli stessi ingressi, danno sempre la stessa uscita.
 - teorema: due circuiti sono equivalenti se e solo se le loro espressioni sono uguali (Teorema 11.2.7)
 - il valore della formula sugli ingressi è proprio l'uscita del circuito
@@ -760,7 +760,7 @@ a ∧ (¬(a ∧ c) ∨ (b ∨ c) ∨ ¬c)
 - fra due circuiti equivalenti si sceglie in base a cosa si vuole risparmiare: porte, fan out, disposizione dei fili
 > Vedi anche: Formule equivalenti, Tavola di verità, Relazione di equivalenza
 
-## Algebra dei sottoinsiemi {55}
+## Algebra dei sottoinsiemi {35}
 = (P(U), ∪, ∩, ′, ∅, U) è un'algebra di Boole: l'unione fa da «oppure», l'intersezione da «e», il complemento da «non», il vuoto da 0 e l'universo da 1.
 - esempi di leggi: X ∪ ∅ = X, X ∩ U = X, X ∪ X′ = U, X ∩ X′ = ∅
 - un'uguaglianza fra insiemi è una doppia inclusione: x ∈ lato sinistro ⟺ x ∈ lato destro
@@ -768,7 +768,7 @@ a ∧ (¬(a ∧ c) ∨ (b ∨ c) ∨ ¬c)
 - resta la stessa legge della logica proposizionale, già verificata: p ∧ (q ∨ r) ⟺ (p ∧ q) ∨ (p ∧ r)
 > Vedi anche: Algebra di Boole, Insieme delle parti, Espandere le definizioni, Doppia inclusione
 
-## Certificato {55, 56}
+## Certificato {35, 36}
 = Un **certificato** è una prova scritta come catena di espressioni, in cui ogni passo applica una sola legge a una sola sottoespressione; controllarlo è meccanico.
 - a ogni passo si sostituisce un lato di una legge con l'altro, in un verso o nell'altro (l'uguaglianza è simmetrica)
 - trovare la prova è difficile, controllarla è facile, anche se noioso
@@ -784,7 +784,7 @@ x = x + 0            identità
 ! Trabocchetto: al passo 3 la macchina non «porta dentro» niente: controlla che x + xx′ sia il lato sinistro della distributiva con x, x, x′ al posto di x, y, z.
 > Vedi anche: Algebra di Boole, Principio di dualità
 
-## Principio di dualità {56}
+## Principio di dualità {36}
 = Il **duale** di un'affermazione si ottiene scambiando + con · e 0 con 1; la negazione resta com'è (è **autoduale**). Il duale di un teorema è ancora un teorema (Teorema 11.3.10).
 - gli assiomi sono chiusi per dualità: il duale di x + 0 = x è x · 1 = x, quello del terzo escluso è la non contraddizione
 - le due leggi di De Morgan sono una il duale dell'altra: (x + y)′ = x′y′ e (xy)′ = x′ + y′
@@ -793,7 +793,7 @@ x = x + 0            identità
 ! Trabocchetto: dualizzando a mano basta dimenticare uno scambio perché il risultato sia sbagliato: a volte conviene rifare la prova da capo.
 > Vedi anche: Certificato, Leggi di De Morgan, Leggi di limitazione
 
-## Leggi di limitazione {56}
+## Leggi di limitazione {36}
 = x + 1 = 1 e x · 0 = 0: «x oppure vero» è vero, «x e falso» è falso.
 - come circuito, x + 1 è un OR con un ingresso fisso a 1: l'uscita ignora x
 - la seconda è la duale della prima, con la stessa prova dualizzata
@@ -806,7 +806,7 @@ x + 1 = (x + 1) · 1 = (x + 1)(x + x′)   identità, terzo escluso
 ```
 > Vedi anche: Principio di dualità, Leggi di assorbimento
 
-## Leggi di assorbimento {56}
+## Leggi di assorbimento {36}
 = x + xy = x e x(x + y) = x: aggiungere a x una condizione che contiene già x non cambia niente.
 - a parole: «piove, oppure piove e fa freddo» equivale a «piove»
 - il trucco del certificato: si scrive x come x · 1, così si raccoglie «x ·» con la distributiva
@@ -820,7 +820,7 @@ x + xy = x · 1 + xy = x(1 + y)    identità, prima distributiva al contrario
 
 # Forme normali e connettivi completi
 
-## Funzione booleana {58}
+## Funzione booleana {37}
 = Una funzione f : ℤ₂ⁿ → ℤ₂ è **booleana** se si può scrivere come un'espressione booleana nelle variabili x_{1}, …, x_{n} (Def. 11.4.2).
 - una tavola di verità con una sola uscita è una funzione: prende n valori di verità e ne restituisce uno
 - in un linguaggio di programmazione: prende n `bool` e restituisce un `bool`
@@ -828,7 +828,7 @@ x + xy = x · 1 + xy = x(1 + y)    identità, prima distributiva al contrario
 - il teorema dei mintermini dice che **ogni** funzione ℤ₂ⁿ → ℤ₂ è booleana
 > Vedi anche: Mintermini e forma normale disgiuntiva, Tavola di verità
 
-## Mintermini e forma normale disgiuntiva {58}
+## Mintermini e forma normale disgiuntiva {37}
 = Il **mintermine** di una riga è la congiunzione di tutte le variabili, negando quelle che lì valgono 0; la **forma normale disgiuntiva** è la disgiunzione dei mintermini delle righe in cui f vale 1.
 - il mintermine vale 1 solo nella sua riga: è la sua «carta d'identità»
 - quindi la disgiunzione vale 1 esattamente nelle righe giuste: ogni funzione si scrive con ∧, ∨, ¬ (Teorema 11.4.6)
@@ -842,7 +842,7 @@ f = (x₁ ∧ x₂ ∧ x₃) ∨ (x₁ ∧ ¬x₂ ∧ ¬x₃) ∨ (¬x₁ ∧ x�
 ! Trabocchetto: il mintermine è una congiunzione e contiene tutte le variabili: le condizioni devono valere contemporaneamente.
 > Vedi anche: Funzione booleana, Lo XOR con 5 o 4 porte
 
-## Lo XOR con 5 o 4 porte {58}
+## Lo XOR con 5 o 4 porte {37}
 = In forma normale disgiuntiva x ⊕ y = (x ∧ ¬y) ∨ (¬x ∧ y), con 5 porte; come «oppure, ma non tutti e due» x ⊕ y = (x ∨ y) ∧ ¬(x ∧ y), con 4.
 ![lo XOR in forma normale disgiuntiva, con 5 porte, e come (x ∨ y) ∧ ¬(x ∧ y), con 4 porte](figure/fond/xor_cinque_quattro.png)
 - lo XOR vale 1 quando gli ingressi sono diversi: righe 10 e 01
@@ -851,7 +851,7 @@ f = (x₁ ∧ x₂ ∧ x₃) ∨ (x₁ ∧ ¬x₂ ∧ ¬x₃) ∨ (¬x₁ ∧ x�
 - **problema della minimizzazione**: negli anni '50 con metodi come Quine-McCluskey e le mappe di Karnaugh
 > Vedi anche: Mintermini e forma normale disgiuntiva, Xor ed equivalenza
 
-## Insieme completo di connettivi {59}
+## Insieme completo di connettivi {37}
 = Un insieme di connettivi è **completo** (una **base**) se con i soli suoi connettivi si costruisce un circuito per qualunque funzione ℤ₂ⁿ → ℤ₂ (Def. 11.5.3).
 - {∧, ∨, ¬} è una base (forma normale disgiuntiva); anche {∧, ¬} e {∨, ¬}, con x ∨ y = ¬(¬x ∧ ¬y) e x ∧ y = ¬(¬x ∨ ¬y)
 - per dire che un insieme è completo basta definire i connettivi di una base già nota
@@ -861,7 +861,7 @@ f = (x₁ ∧ x₂ ∧ x₃) ∨ (x₁ ∧ ¬x₂ ∧ ¬x₃) ∨ (¬x₁ ∧ x�
 ! Trabocchetto: lo XOR sembra potente, ma senza la costante 1 non dà la negazione: ¬x = x ⊕ 1 richiederebbe l'1, che i connettivi da soli non producono.
 > Vedi anche: Mintermini e forma normale disgiuntiva, Leggi di De Morgan, NAND e NOR
 
-## NAND e NOR {59}
+## NAND e NOR {37}
 = Il **NAND** è x ↑ y = ¬(x ∧ y), che vale 0 solo con due 1; il **NOR** è x ↓ y = ¬(x ∨ y), che vale 1 solo con due 0. Ognuno da solo è una base.
 - negazione: ¬x = x ↑ x = x ↓ x, per l'idempotenza (un fan out su x verso i due ingressi)
 - con il NAND: x ∧ y = (x ↑ y) ↑ (x ↑ y) e x ∨ y = (x ↑ x) ↑ (y ↑ y)

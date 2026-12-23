@@ -240,7 +240,7 @@ function chapterHint(theme, mat) { // dove ripassare il tema: capitoli calcolati
   const t = ((DATA.temiCap || {})[m] || {})[theme];
   if (!t) return (m === 'Matematica discreta' && DATA.temi[theme]) ? '<p class="hint">Tema non ancora nei riassunti: arriva con le prossime lezioni.</p>' : '';
   const slug = typeof RSLUG !== 'undefined' ? RSLUG[m] : '';
-  const link = slug ? ` <a href="riassunti/${slug}.html#cap${t.n}">Apri il cap. ${t.n} &rarr;</a>` : '';
+  const link = slug ? ` <a href="riassunti/${slug}.html#cap${t.n}">Apri ${t.v ? 'gli esercizi ' + t.v : 'il cap. ' + t.n} &rarr;</a>` : '';
   return `<p class="hint">Rivedi: ${esc(m)}, ${esc(t.cap)} del riassunto.${link}</p>`;
 }
 const subjIdx = m => Math.max(0, Object.keys(DATA.materie).indexOf(m));
@@ -394,21 +394,23 @@ function renderMaterie() {
   $('#materie').innerHTML = mats.map((m, i) => {
     const x = DATA.materie[m], pct = x.capitoli ? x.studiati / x.capitoli : 0, p = Math.round(100 * pct);
     const el = (x.elenco || []).slice().sort((a, b) => a.n - b.n);
-    const one = (c, k) => `<button class="sq s${c.s}" style="--k:${k}" data-t="${esc(c.t)}" data-n="${c.n}" data-s="${c.s}" title="Cap. ${c.n}: ${esc(c.t)}" aria-label="Capitolo ${c.n}, ${c.s === 2 ? 'studiato' : (c.s === 1 ? 'studiato in parte' : 'da studiare')}: ${esc(c.t)}">${c.s === 2 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>' : c.n}</button>`;
+    // n è il numero interno (link e progressi), vn quello mostrato: gli esercizi ricominciano da 1
+    const vn = c => c.v || c.n, eti = c => c.v ? 'Esercizi ' + c.v : 'Cap. ' + c.n;
+    const one = (c, k) => `<button class="sq s${c.s}" style="--k:${k}" data-t="${esc(c.t)}" data-n="${c.n}" data-l="${eti(c)}" data-s="${c.s}" title="${eti(c)}: ${esc(c.t)}" aria-label="${c.v ? 'Esercizi ' + c.v : 'Capitolo ' + c.n}, ${c.s === 2 ? 'studiato' : (c.s === 1 ? 'studiato in parte' : 'da studiare')}: ${esc(c.t)}">${c.s === 2 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>' : vn(c)}</button>`;
     // capitoli studiati consecutivi (3 o più) raccolti in un'unica etichetta che si apre al tocco
     // prima la teoria (è quella che conta nella percentuale), poi, sotto una riga, i capitoli di soli esercizi
     const riga = el => { let sq = '', k = 0;
     while (k < el.length) {
       let j = k;
-      while (j < el.length && el[j].s === 2 && (j === k || el[j].n === el[j - 1].n + 1)) j++;
+      while (j < el.length && el[j].s === 2 && (j === k || vn(el[j]) === vn(el[j - 1]) + 1)) j++;
       if (j - k >= 3) {
-        sq += `<button class="sq-run" aria-expanded="false" title="Capitoli ${el[k].n}–${el[j - 1].n} studiati: tocca per aprirli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>${el[k].n}–${el[j - 1].n}</button><span class="run-items">${el.slice(k, j).map((c, t) => one(c, k + t)).join('')}</span>`;
+        sq += `<button class="sq-run" aria-expanded="false" title="${el[k].e ? 'Esercizi' : 'Capitoli'} ${vn(el[k])}–${vn(el[j - 1])} studiati: tocca per aprirli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>${vn(el[k])}–${vn(el[j - 1])}</button><span class="run-items">${el.slice(k, j).map((c, t) => one(c, k + t)).join('')}</span>`;
         k = j;
       } else { sq += one(el[k], k); k++; }
     } return sq; };
     const te = el.filter(c => !c.e), es = el.filter(c => c.e);
     const sq = riga(te) + (es.length ? `<span class="sq-sep">Esercizi</span>${riga(es)}` : '');
-    const voci = l => l.map(c => `<li class="s${c.s}"><i></i><span>${c.n}. ${esc(c.t)}</span></li>`).join('');
+    const voci = l => l.map(c => `<li class="s${c.s}"><i></i><span>${vn(c)}. ${esc(c.t)}</span></li>`).join('');
     const lst = voci(te) + (es.length ? `<li class="li-sep">Esercizi</li>${voci(es)}` : '');
     return `<article class="subj ${openSet.has(m) ? 'open' : ''}" data-m="${esc(m)}" style="--c:var(--s${i % 4})">
       <button class="subj-head" aria-expanded="${openSet.has(m)}">${ring(pct, 56, 6, { cls: 'sm' + (pct >= 1 ? ' ok' : ''), label: p + '% studiato', center: `<b>${p}%</b>` })}<span><span class="nm">${esc(m)}</span><br><span class="sub">${x.studiati} di ${x.capitoli} capitoli${es.length ? ' di teoria' : ''} studiati</span></span>${IC.chev}</button>
@@ -423,7 +425,7 @@ function renderMaterie() {
     $$('.sq', card).forEach(b => b.addEventListener('click', () => {
       $$('.sq.on', card).forEach(s => s.classList.remove('on')); b.classList.add('on');
       const st = { 2: 'studiato', 1: 'in parte', 0: 'da studiare' }[b.dataset.s];
-      $('.sq-label', card).innerHTML = `<b>Cap. ${b.dataset.n}</b> · ${esc(b.dataset.t)} · ${st}`;
+      $('.sq-label', card).innerHTML = `<b>${b.dataset.l}</b> · ${esc(b.dataset.t)} · ${st}`;
     }));
   });
   animateRings($('#materie'));

@@ -1,6 +1,6 @@
 # Array e puntatori
 
-## Il nome dell'array come puntatore {25}
+## Il nome dell'array come puntatore {11}
 = Array e puntatore sono oggetti diversi, ma in un'espressione il **nome dell'array** viene convertito nel puntatore al suo primo elemento.
 - `v` diventa un `int*` che punta a `v[0]`; `&v[i]` è l'indirizzo dell'elemento i
 - **aritmetica dei puntatori**: `v[i]` equivale a `*(v + i)`
@@ -13,7 +13,7 @@ printf("%d\n", *(v+2));   // 30, equivalente
 ```
 > Vedi anche: Puntatore, Array come parametro
 
-## Variable Length Array (VLA) {25, 38, 41}
+## Variable Length Array (VLA) {11, 16, 18}
 = Un **VLA** (dal C99) è un array nello stack la cui lunghezza si decide a runtime, per esempio leggendola in input.
 - rispetto agli array statici cambia solo la dichiarazione
 - una volta creato, la lunghezza non cambia più
@@ -26,7 +26,7 @@ int v[len];    // lunghezza decisa a runtime
 ! Trabocchetto: un VLA non si può inizializzare con le graffe: va riempito con un ciclo.
 > Vedi anche: Array statico, Puntatore appeso (dangling pointer)
 
-## Errori con gli array {25}
+## Errori con gli array {11}
 = Gli array non si assegnano, non si copiano e non si confrontano direttamente, e il C non controlla gli indici.
 - `b = a;` è un errore: un array non è assegnabile
 - `a == b` compila ma confronta gli indirizzi, non gli elementi
@@ -40,7 +40,7 @@ for (size_t i = 0; i < 3; i++)
 ```
 ! Trabocchetto: `if (a == b)` non confronta gli elementi, ma i due indirizzi.
 
-## Il valore come indice (frequenze) {lab 13}
+## Il valore come indice (frequenze) {lab 5}
 = Per contare le frequenze di valori piccoli si usa il **valore stesso come indice** di un array di contatori.
 - le risposte da 1 a 5 stelle vanno nelle caselle da 0 a 4: la risposta r incrementa la casella `r - 1`
 - `int frequenze[5] = { 0 };` azzera tutto: i valori non elencati nella lista valgono 0
@@ -54,7 +54,7 @@ for (size_t i = 0; i < NUM_RISP; i++) {
 
 # Stringhe
 
-## Stringa e terminatore {26, lab 14}
+## Stringa e terminatore {11, lab 5}
 = In C una **stringa** è un array di `char` chiuso dal carattere `'\0'`, il **terminatore** (NUL).
 ![la stringa "ciao": 4 lettere, 5 caselle](figure/prog/stringa_terminatore.png)
 - `"ciao"` occupa 5 `char`: le 4 lettere più `'\0'`
@@ -69,7 +69,7 @@ for (size_t i = 0; parola[i] != '\0'; i++) {
 ```
 ! Trabocchetto: scrivendo `'\0'` a metà, la stringa finisce lì: i caratteri dopo restano in memoria ma non vengono più stampati.
 
-## Leggere una stringa con scanf {26, lab 14}
+## Leggere una stringa con scanf {11, lab 5}
 = `%s` legge una **parola**: si ferma al primo spazio, tab o a capo.
 - davanti all'array non si scrive `&`: il nome è già convertito in `char*`
 - si limita sempre la lunghezza: `%19s` per un array di 20 `char`, così resta posto per `'\0'`
@@ -82,7 +82,7 @@ scanf(" %49[^\n]", frase); // frase con spazi
 ```
 ! Trabocchetto: `scanf("%s", &nome)` è sbagliato: `&nome` ha tipo `char (*)[20]`, non `char*`.
 
-## Errori comuni con le stringhe {26}
+## Errori comuni con le stringhe {11}
 = Le funzioni sulle stringhe contano sul `'\0'`, e i letterali stringa non si modificano.
 - senza terminatore `printf` con `%s` scorre fuori dall'array: comportamento indefinito
 - `char nome[4] = {'A', 'n', 'n', 'a'};` è sbagliato: servono 5 caselle, oppure `char nome[] = "Anna";`
@@ -95,7 +95,7 @@ t[0] = 'm';      // ok: "miao"
 ```
 ! Trabocchetto: una parola di n lettere vuole un array di n + 1 `char`.
 
-## Caratteri come numeri e ctype.h {lab 14, 26}
+## Caratteri come numeri e ctype.h {lab 5, 11}
 = Ogni `char` è un codice numerico **ASCII**; cifre e lettere sono in sequenza, quindi ci si può fare aritmetica.
 - codici utili: `'\0'` = 0, `'\n'` = 10, spazio = 32, `'0'` = 48, `'A'` = 65, `'a'` = 97
 - `cifra - '0'` dà il valore della cifra; `'A' + i` dà la lettera di posto i
@@ -108,7 +108,7 @@ char c = toupper('a');     // 'A'
 ```
 ! Trabocchetto: non confrontare il risultato di `isalpha` con `true`: non è detto che valga 1.
 
-## Le funzioni di string.h {33, lab 16}
+## Le funzioni di string.h {14, lab 7}
 = `<string.h>` dichiara le funzioni sulle stringhe; il corso ne usa tre.
 - `strlen(s)`: lunghezza senza `'\0'`, quindi `strlen("ciao")` vale 4
 - `strcmp(s1, s2)`: negativo se s1 viene prima, 0 se uguali, positivo se viene dopo
@@ -123,7 +123,7 @@ if (strcmp(s1, s2) == 0) {
 
 # Funzioni
 
-## Funzione e prototipo {27, lab 15}
+## Funzione e prototipo {12, lab 6}
 = Una **funzione** è un blocco di codice con un nome, che riceve **parametri**, esegue istruzioni e può restituire un **valore di ritorno**.
 - **prototipo**: la prima riga seguita da `;`, annuncia nome, tipi dei parametri e tipo di ritorno
 - **definizione**: il corpo con le istruzioni, deve rispettare il prototipo
@@ -140,7 +140,7 @@ float square(float x) {       // definizione
 }
 ```
 
-## Le quattro forme di funzione {27}
+## Le quattro forme di funzione {12}
 = Combinando presenza o assenza di parametri e di valore di ritorno si hanno quattro forme.
 - con ritorno e parametri: `int max(int a, int b)`
 - con ritorno, senza parametri: `int leggiNumero(void)`
@@ -149,7 +149,7 @@ float square(float x) {       // definizione
 - il nome di una funzione è l'indirizzo della sua prima istruzione, nell'area codice
 > Vedi anche: Funzione e prototipo
 
-## Passaggio per valore {28}
+## Passaggio per valore {12}
 = In C gli argomenti si passano sempre **per valore**: la funzione riceve una copia.
 - **parametro formale**: la variabile scritta nella definizione (`x` in `int square(int x)`)
 - **argomento** o parametro attuale: il valore passato nella chiamata (`5` in `square(5)`)
@@ -163,7 +163,7 @@ incr(a);                    // a vale ancora 1
 ! Trabocchetto: `max(10, 3.5)` con parametri `int` non dà errore: 3.5 viene troncato a 3 per conversione implicita.
 > Vedi anche: Passaggio per riferimento simulato
 
-## Return ed errori comuni con le funzioni {28}
+## Return ed errori comuni con le funzioni {12}
 = Una funzione non `void` deve arrivare a un `return` su ogni percorso; una funzione `void` può ometterlo.
 - si restituisce al massimo un valore; per averne di più servono parametri puntatore
 - buona pratica: un solo `return`, alla fine
@@ -177,7 +177,7 @@ int square(int x) {
 ! Trabocchetto: il `return` dimenticato di solito dà solo un warning: non va ignorato.
 > Vedi anche: Parametri di uscita
 
-## Divide et impera {29}
+## Divide et impera {12}
 = Si scompone il problema in sottoproblemi più semplici, e ogni sottoproblema diventa una funzione.
 - passi: individuare il problema, dividerlo, una funzione per pezzo, ricombinare
 - benefici: leggibilità, riutilizzo, manutenzione, testabilità
@@ -195,7 +195,7 @@ int main(void) {
 
 # Stack frame e chiamate
 
-## Stack frame {30}
+## Stack frame {13}
 = Lo **stack frame** è la porzione contigua di stack riservata a una funzione attiva: nasce con la chiamata e viene rilasciato al ritorno.
 ![main chiama sumSquares, che chiama due volte square](figure/prog/stack_evoluzione.png)
 - lo stack cresce verso indirizzi decrescenti
@@ -206,7 +206,7 @@ int main(void) {
 - nel dettaglio del modello il frame vero e proprio sono le sole locali tra FP e SP: vedi Record di attivazione
 > Vedi anche: Record di attivazione, Stack con FP e SP
 
-## Chiamata e ritorno: prologo ed epilogo {31}
+## Chiamata e ritorno: prologo ed epilogo {13}
 = Una chiamata è una sequenza di passi: il **prologo** prepara il frame, l'**epilogo** ripristina lo stato del chiamante.
 - chiamata: parametri e spazio per il ritorno sullo stack, si salva `next(PC)` e si salta alla funzione
 - prologo: si salva il FP del chiamante, si pone FP = SP, si riservano le locali spostando SP
@@ -214,7 +214,7 @@ int main(void) {
 - quello che si salva all'andata si riprende al ritorno, in ordine inverso
 - grazie agli offset da FP la funzione è **rientrante**: più attivazioni non si disturbano, e serve per la ricorsione
 
-## Record di attivazione {31, 30}
+## Record di attivazione {13}
 = Il **record di attivazione** è l'insieme logico dei dati di una chiamata: parametri, locali, valore di ritorno e dati di controllo.
 ![sopra FP i dati messi dal chiamante, sotto le locali del chiamato](figure/prog/record_attivazione.png)
 - rispetto a FP: parametri e valore di ritorno a offset positivi, locali a offset negativi
@@ -225,7 +225,7 @@ int main(void) {
 
 # Passaggio per riferimento
 
-## Passaggio per riferimento simulato {32}
+## Passaggio per riferimento simulato {14}
 = In C il passaggio per riferimento non esiste: lo si **simula** passando l'indirizzo della variabile e dereferenziandolo nella funzione.
 ![a sinistra cambiano solo le copie, a destra i puntatori scrivono in x e y](figure/prog/scambio_valore_puntatori.png)
 - anche l'indirizzo passa per copia, ma con lui si arriva alla cella vera
@@ -242,7 +242,7 @@ void swap(int* pA, int* pB) {
 ! Trabocchetto: `swapSbagliato(int a, int b)` scambia solo le copie: x e y restano come prima.
 > Vedi anche: Passaggio per valore, Parametri di uscita, Scambio con variabile temporanea
 
-## Parametri di uscita {32, 28, 37, 41, lab 15}
+## Parametri di uscita {14, 12, 16, 18, lab 6}
 = Con `return` esce un solo valore; gli altri risultati si consegnano attraverso **parametri puntatore**.
 - schema tipico: l'esito come `bool` con `return`, i dati attraverso i puntatori
 - la funzione scrive nella variabile del chiamante con `*out = ...`
@@ -255,7 +255,7 @@ bool ok = statistiche_sequenza(&m, &v);
 ```
 ! Trabocchetto: prestare alla funzione l'indirizzo di una variabile del chiamante va bene; restituire l'indirizzo di una locale no.
 
-## Array come parametro {33, lab 16}
+## Array come parametro {14, lab 7}
 = Un array si passa con il nome: la funzione riceve il puntatore al primo elemento, **non la lunghezza**.
 - come parametro, `int dati[]` e `int* dati` sono la stessa cosa
 - per questo si passano due parametri: la lunghezza e l'array
@@ -272,7 +272,7 @@ size_t conta_occorrenze(size_t len, const int a[], int n) {
 ! Trabocchetto: dentro la funzione `sizeof(dati)` dà la dimensione di un puntatore, non dell'array.
 > Vedi anche: Il nome dell'array come puntatore, Il qualificatore const
 
-## Il qualificatore const {33}
+## Il qualificatore const {14}
 = `const` dichiara un dato in **sola lettura**: il compilatore dà errore se lo si modifica.
 - nei parametri scrive il **contratto** della funzione: cosa modifica e cosa no
 - `const int dati[]` e `const char* s`: la funzione legge soltanto
@@ -286,7 +286,7 @@ void stampa(const char* s) {
 
 # Asserzioni
 
-## assert {34}
+## assert {14}
 = Un'**asserzione** è un'espressione booleana che deve essere sempre vera se il programma è corretto; se è falsa il programma si ferma.
 - `assert(expr);` da `<assert.h>`: se expr è falsa mostra l'espressione, il file e la linea
 - si disattivano compilando con `-DNDEBUG`
@@ -294,7 +294,7 @@ void stampa(const char* s) {
 - un input sbagliato si gestisce con un messaggio o ripetendo la lettura
 ! Trabocchetto: niente effetti collaterali dentro `assert`: con `-DNDEBUG` sparirebbero insieme all'asserzione.
 
-## Precondizioni invarianti e postcondizioni {34}
+## Precondizioni invarianti e postcondizioni {14}
 = Gli usi tipici di `assert`: cosa si pretende all'ingresso, cosa resta vero a ogni giro, cosa si garantisce all'uscita.
 - **precondizione**: vale all'ingresso, per esempio `assert(aLen == 0 || a != NULL);`
 - **invariante di ciclo**: vale a ogni iterazione, per esempio `assert(i < aLen);`
@@ -311,7 +311,7 @@ int massimo(int a, int b) {
 
 # Ricerca e quantificatori
 
-## Ricerca lineare {35}
+## Ricerca lineare {15}
 = La **ricerca lineare** guarda gli elementi uno alla volta: alla fine `i` è la posizione di `key`, oppure `aLen` (sentinella) se non c'è.
 - la sentinella `trovato` sta nella condizione del ciclo
 - `i++` sta nell'`else`: quando trova, i resta sull'elemento
@@ -326,7 +326,7 @@ while (i < aLen && !trovato) {
 ```
 ! Trabocchetto: se `trovato` non è nella condizione, dopo la scoperta i non avanza più e il ciclo non finisce.
 
-## Quantificazione esistenziale {35, lab 14, lab 15}
+## Quantificazione esistenziale {15, lab 5, lab 6}
 = «Esiste un elemento che soddisfa Cond?» si risolve come **test d'ipotesi**: si parte da H₀ «nessuno» e si cerca un testimone.
 - sentinella iniziale `esiste = false`
 - condizione `i < aLen && !esiste`: ci si ferma al primo testimone
@@ -342,7 +342,7 @@ for (size_t i = 0; i < aLen && !esiste; i++) {
 ! Trabocchetto: nel `for` dopo il corpo si esegue comunque `i++`, quindi l'elemento trovato è `a[i-1]`; se serve la posizione si usa il `while` con `i++` nell'`else`.
 > Vedi anche: Quantificatori su una sequenza, Sentinelle e uscita dai cicli
 
-## Quantificazione universale {36, lab 14}
+## Quantificazione universale {15, lab 5}
 = «Tutti gli elementi soddisfano Cond?» si verifica partendo da H₀ «tutti» e cercando un **controesempio**: ne basta uno.
 - sentinella iniziale `tutti = true`
 - condizione `i < aLen && tutti`: ci si ferma al primo controesempio
@@ -358,21 +358,21 @@ while (i < aLen && tutti) {
 ```
 > Vedi anche: Quantificazione esistenziale, Dominio vuoto, Quantificatori su una sequenza, Sentinelle e uscita dai cicli
 
-## Invariante di ciclo {36}
+## Invariante di ciclo {15}
 = Un **invariante di ciclo** è una proprietà logica vera prima e dopo ogni iterazione: spiega perché il ciclo funziona.
 - nella ricerca: esiste == true ⟹ ∃j ∈ [0, i] : Cond(a[j])
 - dà la **correttezza parziale**; con la terminazione si arriva alla correttezza totale
 - quattro livelli: specifica, strategia, ragionamento logico, codice
 - il codice mostra come, non perché: commenti, `assert` e specifiche rendono esplicito il ragionamento
 
-## Dominio vuoto {37}
+## Dominio vuoto {16}
 = Con `aLen == 0` non ci sono elementi: il «per ogni» è **vero per vacuità**, l'«esiste» è **falso per assenza di testimoni**.
 - ∀ e AND: vero sul vuoto, sentinella iniziale `true`
 - ∃ e OR: falso sul vuoto, sentinella iniziale `false`
 - se il valore iniziale coincide con la risposta sul vuoto, il ciclo non parte e la risposta è già giusta
 - non serve un caso speciale: un buon algoritmo tratta il vuoto da solo
 
-## size_t e wrap-around {39, 24, lab 15}
+## size_t e wrap-around {17, 10, lab 6}
 = `size_t` è **senza segno**: sotto lo zero non va a -1 ma riparte dal valore più grande (**wrap-around**).
 - con `aLen == 0`, `aLen - 1` è un numero enorme: `i <= aLen - 1` legge fuori dall'array
 - si scrive invece `i < aLen`, con l'intervallo semiaperto
@@ -386,7 +386,7 @@ for (ptrdiff_t i = N - 1; i >= 0; i--) {
 
 # Selezione e ordinamento
 
-## Selezione {38}
+## Selezione {16}
 = La **selezione** (filtraggio) copia in un altro array tutti e soli gli elementi che soddisfano Cond, nell'ordine originale.
 - due indici: `i` scorre la sorgente b, `aLen` è la prima posizione libera di a
 - gli elementi cambiano indice: con b = {18, 9, 30} e Cond «≥ 18», il 30 sta in b[2] e finisce in a[1]
@@ -403,7 +403,7 @@ for (size_t i = 0; i < bLen && aLen < aCap; i++) {
 ```
 > Vedi anche: Modello dimensione-capacità, Selezione con copia nello heap
 
-## Modello dimensione-capacità {38}
+## Modello dimensione-capacità {16}
 = La **capacità** è quanti elementi l'array può contenere, la **dimensione** quanti ne contiene davvero adesso.
 ![capacità AMAX, dimensione aLen e posti liberi](figure/prog/dimensione_capacita.png)
 - indici validi [0, AMAX), elementi inizializzati [0, aLen), posti liberi [aLen, AMAX)
@@ -412,7 +412,7 @@ for (size_t i = 0; i < bLen && aLen < aCap; i++) {
 - funzione che non cambia la dimensione: `const size_t aLen, int a[]`
 - funzione che la cambia: `size_t *p_aLen, const size_t aCap, int a[]`
 
-## Test di ordinamento {39}
+## Test di ordinamento {17}
 = Un array è **ordinato non decrescente** se ogni coppia adiacente è in ordine: ∀i ∈ [1, aLen) : a[i-1] ≤ a[i].
 ![indici degli elementi e indici delle coppie](figure/prog/indici_coppie.png)
 - è una proprietà delle **coppie**: l'indice i indica la coppia (a[i-1], a[i])
@@ -428,7 +428,7 @@ while (i < aLen && ordinato) {
 ```
 > Vedi anche: size_t e wrap-around, Bubble Sort
 
-## Bubble Sort {40}
+## Bubble Sort {17}
 = Il **Bubble Sort** ordina **in-place** con fasi di confronti e scambi tra vicini, finché una fase non fa più scambi.
 ![le tre fasi del Bubble Sort su 6, 2, -8, 10, 4](figure/prog/bubble_fasi.png)
 - in ogni fase, per i ∈ [1, aLen), se `a[i-1] > a[i]` i due si scambiano
@@ -447,7 +447,7 @@ while (!ordinato) {
 
 # Heap e memoria dinamica
 
-## Puntatore appeso (dangling pointer) {41}
+## Puntatore appeso (dangling pointer) {18}
 = Un **dangling pointer** contiene l'indirizzo di una memoria non più valida, per esempio di una locale di una funzione già ritornata.
 ![il VLA muore con lo stack frame: a in main punta a un'area che non esiste più](figure/prog/dangling_stack.png)
 - le variabili locali sono **automatiche**: nascono e muoiono con il loro stack frame
@@ -465,7 +465,7 @@ int* leggiArraySbagliato(size_t* out_n) {
 }
 ```
 
-## Segmenti della memoria {42, 44}
+## Segmenti della memoria {18, 19}
 = Nel modello del corso la memoria ha quattro segmenti: codice, dati statici, **heap** e **stack**.
 ![i quattro segmenti: stack e heap crescono l'uno verso l'altro](figure/prog/segmenti_memoria.png)
 - code segment: le istruzioni; data segment: le variabili globali e statiche
@@ -473,7 +473,7 @@ int* leggiArraySbagliato(size_t* out_n) {
 - stack: le variabili automatiche, cresce verso il basso
 - nello heap vanno i dati di dimensione non nota a priori; nello stack le locali piccole, puntatori, indici e array di misura fissa
 
-## malloc {42}
+## malloc {18}
 = `malloc(sz)`, da `<stdlib.h>`, riserva sz byte contigui nello heap e restituisce l'indirizzo del primo, oppure `NULL` se non c'è memoria.
 - ritorna un `void*`: lo si assegna a un puntatore del tipo voluto, il cast non serve
 - per un array di n interi: `malloc(n * sizeof(int))`
@@ -487,7 +487,7 @@ if (a == NULL) {
 ```
 ! Trabocchetto: `malloc(n)` riserva n byte, non n interi.
 
-## free {42}
+## free {18}
 = `free(ptr)` restituisce allo heap un blocco ottenuto da `malloc`; `free(NULL)` non fa nulla.
 ![malloc e free passo per passo: al passo 5 il nuovo blocco riusa il buco](figure/prog/heap_blocchi.png)
 - ogni `malloc` deve avere la sua `free`
@@ -499,7 +499,7 @@ free(a);
 a = NULL;
 ```
 
-## Restituire un array dallo heap {43}
+## Restituire un array dallo heap {19}
 = Una funzione può restituire un array se lo alloca con `malloc`: il blocco nello heap sopravvive al ritorno.
 ![dopo il ritorno il frame non c'è più, il blocco nello heap sì](figure/prog/leggi_array_heap.png)
 - la locale `a` è solo un puntatore e muore, ma il blocco resta
@@ -518,7 +518,7 @@ int* leggiArray(size_t* out_n) {
 ```
 > Vedi anche: Puntatore appeso (dangling pointer), Responsabilità della memoria
 
-## Memory leak {44}
+## Memory leak {19}
 = Un **memory leak** è un blocco allocato e mai liberato, che nessun puntatore raggiunge più.
 - capita uscendo da una funzione senza `free`: muore la locale con l'unica copia dell'indirizzo
 - capita sovrascrivendo il puntatore prima della `free`
@@ -529,7 +529,7 @@ p = malloc(20 * sizeof(int));  // LEAK: il primo blocco è perso
 ```
 ! Trabocchetto: il programma sembra funzionare: un leak non dà errori visibili.
 
-## Errori con la memoria dinamica {44}
+## Errori con la memoria dinamica {19}
 = Oltre ai leak ci sono altri errori tipici, spesso invisibili finché il programma non si rompe altrove.
 - **uso dopo free**: leggere `*p` dopo `free(p)` è comportamento indefinito
 - **doppia free**: crash o heap corrotto; con `p = NULL` la seconda `free` diventa innocua
@@ -542,7 +542,7 @@ p = NULL;     // evita uso dopo free e doppia free
 ```
 ! Trabocchetto: azzerare p protegge solo p: altri puntatori allo stesso blocco restano appesi.
 
-## Selezione con copia nello heap {45}
+## Selezione con copia nello heap {20}
 = Per allocare un risultato della misura esatta, la selezione si fa in tre fasi: **conta, alloca, copia**.
 ![i pari di 12, 1, 3, 4, 8: si contano, si alloca, si copiano](figure/prog/select_copy_fasi.png)
 - fase 1: si contano i b[i] che soddisfano Cond (count)
@@ -552,7 +552,7 @@ p = NULL;     // evita uso dopo free e doppia free
 - se count è 0 si ritorna `NULL` con lunghezza 0, e la `free(NULL)` finale resta corretta
 > Vedi anche: Selezione, Responsabilità della memoria
 
-## Responsabilità della memoria {45}
+## Responsabilità della memoria {20}
 = **Ownership**: ogni blocco allocato deve avere un punto del programma responsabile di liberarlo.
 - chi chiama `malloc` diventa responsabile del blocco
 - può passare la responsabilità restituendo il puntatore, come fanno leggiArray e selectCopy verso main
@@ -568,7 +568,7 @@ free(copy); copy = NULL;
 
 # Matrici
 
-## Matrice: dichiarazione e accesso {46}
+## Matrice: dichiarazione e accesso {21}
 = Una **matrice** è una tabella di valori dello stesso tipo, con righe e colonne; in C è un array a due dimensioni.
 - si dichiara `int m[ROWS][COLS];` e si inizializza riga per riga: `{ {0,1,2}, {3,4,5} }`
 - `m[i][j]`: riga i ∈ [0, ROWS), colonna j ∈ [0, COLS)
@@ -583,7 +583,7 @@ for (size_t i = 0; i < 2; i++) {
 }
 ```
 
-## Matrice in memoria {46}
+## Matrice in memoria {21}
 = In memoria le righe stanno una dopo l'altra (**row-major**): la matrice è appiattita in una fila.
 ![la matrice 2×3 come tabella e come fila in memoria](figure/prog/matrice_memoria.png)
 - indirizzo di `m[i][j]` = base(m) + (i · COLS + j) × sizeof(T)
@@ -591,7 +591,7 @@ for (size_t i = 0; i < 2; i++) {
 - per il calcolo serve COLS, non ROWS
 - il nome `m` si converte nel puntatore alla prima riga, `&m[0]`
 
-## Passare una matrice a una funzione {47}
+## Passare una matrice a una funzione {21}
 = Si passa il nome della matrice: la funzione riceve il puntatore alla prima riga e lavora sugli originali.
 - `m` ha tipo `int [ROWS][COLS]`, convertibile in `int (*)[COLS]`; `m[i]` è una riga `int[COLS]`
 - dimensioni fisse: `void fn(int m[ROWS][COLS]);`
@@ -607,14 +607,14 @@ void stampaMatrice(size_t rows, size_t cols, const int m[rows][cols]) {
 ```
 ! Trabocchetto: `int (*m)[COLS]` è un puntatore a una riga; `int *m[COLS]` è un array di puntatori.
 
-## Passare una riga {47}
+## Passare una riga {21}
 = Una riga `mat[i]` è un array di COLS elementi, quindi si passa a qualunque funzione sugli array.
 - ha tipo `int[COLS]` e si converte in `int*`
 - si passa insieme alla sua lunghezza: `fn_su_array(COLS, mat[i]);`
 - così somma, conteggio e ricerca già scritti per gli array si riusano sulle righe
 > Vedi anche: Array come parametro
 
-## Somma degli elementi di una matrice {48}
+## Somma degli elementi di una matrice {22}
 = La somma di tutti gli elementi è una sommatoria doppia: un accumulatore che parte da 0 e due cicli annidati.
 - ogni Σ della formula diventa un ciclo
 - buone pratiche: `size_t` per gli indici, dimensioni con `#define`, logica in funzioni, `const` in sola lettura
@@ -627,7 +627,7 @@ for (size_t i = 0; i < rows; i++)
 ```
 ! Trabocchetto: `m[j][i]` su una matrice non quadrata può uscire: in una 2×3 arriva a una riga 2 che non esiste.
 
-## Somma di matrici {48}
+## Somma di matrici {22}
 = Si sommano gli elementi nella stessa posizione: C[i][j] = A[i][j] + B[i][j], con le stesse dimensioni.
 - la stessa coppia (i, j) raggiunge la stessa posizione nelle tre matrici
 - a e b sono `const` (ingresso), c no: è un **parametro di uscita**
@@ -641,7 +641,7 @@ void sommaMatrici(size_t rows, size_t cols, const int a[rows][cols],
 }
 ```
 
-## Trasposta sul posto {48}
+## Trasposta sul posto {22}
 = La **trasposta** di una matrice quadrata n×n scambia A[i][j] con A[j][i]: le righe diventano colonne.
 - vale solo per una matrice quadrata, modificata sul posto (in-place)
 - la diagonale principale resta ferma
@@ -658,7 +658,7 @@ for (size_t i = 0; i < n; i++)
 ! Trabocchetto: se il ciclo interno partisse da 0, ogni coppia verrebbe scambiata due volte e la matrice tornerebbe com'era.
 > Vedi anche: Scambio con variabile temporanea
 
-## Prodotto di matrici {48}
+## Prodotto di matrici {22}
 = Il **prodotto** righe per colonne di A (m×n) e B (n×p) dà C (m×p), con C[i][j] = somma su k di A[i][k] · B[k][j].
 - esiste solo se le colonne di A sono tante quante le righe di B
 - tre cicli annidati: i e j scelgono la posizione, k fa la sommatoria
@@ -674,7 +674,7 @@ for (size_t i = 0; i < m; i++)
 ```
 ! Trabocchetto: con `s` inizializzato una volta sola fuori dai cicli, ogni elemento conterrebbe anche le somme dei precedenti.
 
-## Massimo positivo in una matrice {49}
+## Massimo positivo in una matrice {23}
 = Si cerca il massimo tra i soli elementi positivi e se ne restituisce la posizione con due puntatori.
 - un'unica condizione: `m[i][j] > 0 && m[i][j] > max`
 - si parte da `max = 0` e dai **valori sentinella** `*iMax = rows`, `*jMax = cols`, fuori dagli indici
@@ -690,7 +690,7 @@ if (m[i][j] > 0 && m[i][j] > max) {
 ```
 ! Trabocchetto: `max = 0` va bene solo qui: per un massimo qualunque si parte dal primo elemento, altrimenti con tutti negativi nessuno supera lo 0.
 
-## Verificare una proprietà su tutta la matrice {49}
+## Verificare una proprietà su tutta la matrice {23}
 = È la quantificazione universale sulle matrici: si parte da `tuttiOk = true` e ci si ferma alla prima violazione.
 - la guardia `&& tuttiOk` va in **entrambi** i cicli
 - con la guardia solo nel ciclo interno il risultato è giusto, ma l'esterno fa giri inutili
@@ -703,7 +703,7 @@ for (size_t i = 0; i < rows && tuttiOk; i++)
 ```
 > Vedi anche: Quantificazione universale
 
-## Esiste una riga di zeri {49}
+## Esiste una riga di zeri {23}
 = ∃i ∀j : m[i][j] = 0, cioè un «esiste» fuori sulle righe e un «per ogni» dentro sulle colonne: due test d'ipotesi annidati.
 - esterno: `esisteRiga = false` con guardia `!esisteRiga`, come la ricerca lineare
 - interno: `allZero = true` per ogni riga, con guardia `allZero`, come la verifica universale
@@ -722,7 +722,7 @@ for (size_t i = 0; i < rows && !esisteRiga; ++i) {
 
 # Matrici nello heap
 
-## Puntatore a matrice {50}
+## Puntatore a matrice {24}
 = Un **puntatore a matrice** `int (*p)[cols]` punta a una o più righe di cols interi: è il tipo in cui si converte il nome di una matrice.
 - se p punta alla prima riga, gli elementi si raggiungono con il solito `p[i][j]`
 - `p + i` salta i righe intere, cioè i · cols · sizeof(int) byte: per questo nel tipo serve cols e non rows
@@ -737,13 +737,13 @@ p[2][1] = 7;           // come m[2][1]
 ! Trabocchetto: senza parentesi `int *p[cols]` è un array di cols puntatori a int, non un puntatore a matrice.
 > Vedi anche: Matrice in memoria, Passare una matrice a una funzione
 
-## Matrice nello heap {50}
+## Matrice nello heap {24}
 = Una matrice rows × cols si alloca nello heap con **una sola malloc** di rows · cols · sizeof(int) byte, assegnata a un puntatore a matrice.
 ![nello stack c'è solo il puntatore m, nello heap le tre righe una dopo l'altra](figure/prog/matrice_heap.png)
 - la forma in memoria non cambia (righe contigue), si usa sempre `m[i][j]`
 - cambiano durata e gestione: vive fino alla `free`, in qualunque funzione ci si trovi
 - un solo blocco, quindi una sola `free`, poi `m = NULL`
-- le funzioni con parametro `m[rows][cols]` (capitoli 47-49) la accettano così com'è
+- le funzioni con parametro `m[rows][cols]` (capitoli 21-23) la accettano così com'è
 ```c
 int (*m)[cols] = malloc(rows * cols * sizeof(int));
 if (m != NULL) {
@@ -755,7 +755,7 @@ if (m != NULL) {
 ! Trabocchetto: si controlla `m != NULL` prima di usare il blocco, come per gli array.
 > Vedi anche: Puntatore a matrice, malloc, free
 
-## Il tipo intermedio int_matrix_ptr_t {51}
+## Il tipo intermedio int_matrix_ptr_t {25}
 = Una funzione non può restituire `int (*)[cols]` se cols lo legge lei stessa: si restituisce un **tipo intermedio**, puntatore a righe di lunghezza non specificata.
 - `typedef int (*int_matrix_ptr_t)[];`: **typedef** dà un nome nuovo a un tipo, il suffisso `_t` è solo una convenzione
 - un puntatore a `int[]` è compatibile con qualunque `int (*)[cols]`: l'indirizzo passa da un tipo all'altro senza cast
@@ -768,7 +768,7 @@ int (*m)[cols] = p;    // ora cols è noto: tipo preciso
 ! Trabocchetto: con il solo puntatore intermedio `p[i][j]` non si può scrivere: manca la lunghezza delle righe, serve solo a trasportare l'indirizzo.
 > Vedi anche: Leggere una matrice nello heap
 
-## Leggere una matrice nello heap {51}
+## Leggere una matrice nello heap {25}
 = leggiMatrice legge le dimensioni, alloca la matrice nello heap, legge gli elementi e restituisce il puntatore intermedio, con le dimensioni in uscita.
 ![dopo il ritorno p e m, nello stack di main, indicano lo stesso blocco nello heap](figure/prog/leggi_matrice_heap.png)
 - prima riga: `*out_rows = *out_cols = 0`, così se qualcosa va storto il chiamante riceve una 0 × 0
@@ -786,7 +786,7 @@ if (p != NULL) {
 ! Trabocchetto: p e m sono alias dello stesso blocco: `free` su entrambi è una doppia free, e azzerarne uno solo lascia l'altro appeso.
 > Vedi anche: Il tipo intermedio int_matrix_ptr_t, Restituire un array dallo heap, Responsabilità della memoria
 
-## Quantificatori annidati in due funzioni {52}
+## Quantificatori annidati in due funzioni {26}
 = Le soluzioni del docente spezzano una proprietà «per ogni riga esiste…» o «esiste una riga in cui per ogni…» in **due funzioni**: una su un array, una che la chiama su ogni riga `m[i]`.
 - ∀i ∃j (tutte le righe hanno un elemento in [minVal, maxVal]): verifica universale sulle righe, ricerca lineare dentro
 - ∃i ∀j (esiste una riga in ordine non decrescente): ricerca lineare sulle righe, test di ordinamento dentro
@@ -804,7 +804,7 @@ for (size_t i = 0; i < rows && tutteRighe; i++) {
 
 # Schemi su array e stringhe
 
-## Domande sui puntatori {lab 17}
+## Domande sui puntatori {lab 8}
 = Tre trabocchetti del laboratorio 7: la stellina nelle dichiarazioni multiple, il puntatore a puntatore e la precedenza di `*` e `++`.
 - `int* countPtr, count;`: solo countPtr è un puntatore, count è un `int`; un puntatore per riga evita l'equivoco
 - `&pC`, con pC di tipo `int*`, è un `int**`: non si assegna a un `int*`
@@ -819,7 +819,7 @@ size_t* p = &index;
 ! Trabocchetto: `++` postfisso lega più forte di `*`: `*p++` sposta la freccia, e dopo `*p` legge fuori dalla variabile.
 > Vedi anche: Puntatore, Dereferenziamento, Precedenza degli operatori
 
-## Schemi di modifica degli array {lab 17, lab 18}
+## Schemi di modifica degli array {lab 8, lab 9}
 = Quattro schemi ricorrenti su un array a di lunghezza aLen: **trasformazione**, **filtro selettivo**, **riduzione sul posto** e **duplicazione selettiva**.
 - trasformazione: `a[i] = tr(a[i])` per ogni i, la lunghezza non cambia
 - filtro: copia in b gli elementi con Cond, con `bLen < BMAX` nel ciclo (è la selezione)
@@ -836,7 +836,7 @@ for (size_t i = 0; i < aLen && bLen < BMAX; i++) {
 ! Trabocchetto: nella duplicazione il controllo `bLen < BMAX` va ripetuto prima della seconda copia: il buffer può riempirsi a metà.
 > Vedi anche: Selezione, Riduzione sul posto, Modello dimensione-capacità
 
-## Riduzione sul posto {lab 17, lab 18}
+## Riduzione sul posto {lab 8, lab 9}
 = La **riduzione sul posto** (in-place removal) compatta verso l'inizio dello stesso array gli elementi da tenere: i legge tutto, j scrive solo quelli che rispettano Cond.
 - j avanza solo quando un elemento viene tenuto, e alla fine è la nuova lunghezza: `aLen = j`
 - vale sempre j ≤ i: la scrittura non cancella mai un elemento non ancora letto
@@ -852,7 +852,7 @@ void filtra_maggiori_di(size_t* p_aLen, int a[], const int maggiori_di) {
 ```
 > Vedi anche: Schemi di modifica degli array, Elimina vocali con due puntatori
 
-## Scorrere una stringa con un puntatore {lab 19}
+## Scorrere una stringa con un puntatore {lab 10}
 = Una stringa si scorre con un puntatore: `*pStr` è il carattere corrente, `pStr++` avanza, ci si ferma su `'\0'`.
 - due forme: `while (*pStr != '\0') { …; pStr++; }` oppure `for ( ; *pStr != '\0'; pStr++)`
 - il parametro è una copia dell'indirizzo: farlo avanzare non sposta il puntatore del chiamante
@@ -870,7 +870,7 @@ void codifica(char *pStr) {
 ! Trabocchetto: senza il caso a parte per la Z, `'Z' + 1` non è una lettera ma `'['`, il codice ASCII 91.
 > Vedi anche: Caratteri come numeri e ctype.h, Stringa e terminatore
 
-## Elimina vocali con due puntatori {lab 19}
+## Elimina vocali con due puntatori {lab 10}
 = elimina_vocali è una riduzione sul posto scritta con i puntatori: pSrc legge ogni carattere, pDst scrive solo quelli da tenere e alla fine riceve il terminatore.
 ![elimina_vocali su "informazione": prima e dopo, con le posizioni finali di pSrc e pDst](figure/lab/elimina_vocali.png)
 - pDst non supera mai pSrc, quindi non si sovrascrive un carattere non ancora letto
@@ -887,7 +887,7 @@ void elimina_vocali(char* pStr) {
 ! Trabocchetto: va chiamata su un array, `char s[] = "informazione";`: modificare una stringa letterale è comportamento indefinito.
 > Vedi anche: Riduzione sul posto, Scorrere una stringa con un puntatore
 
-## Intervallo semiaperto di indici {lab 20}
+## Intervallo semiaperto di indici {lab 11}
 = Un **intervallo semiaperto** [left, right) contiene gli indici left ≤ i < right, con 0 ≤ left ≤ right ≤ len: left incluso, right escluso.
 ![l'intervallo [left, right) dentro l'array](figure/lab/intervallo_semiaperto.png)
 - ha right − left elementi, è vuoto se left == right, primo elemento `a[left]`, ultimo `a[right - 1]`
@@ -903,7 +903,7 @@ while (*pRight > *pLeft && a[*pRight - 1] == 0)
 ! Trabocchetto: con indici `size_t` l'invariante da controllare è `assert(right >= left)`: se è violato right − left non è negativo ma enorme, e `assert(len >= 0)` non controlla nulla.
 > Vedi anche: Intervalli, size_t e wrap-around
 
-## Funzioni sulle stringhe senza string.h {lab 21}
+## Funzioni sulle stringhe senza string.h {lab 12}
 = Nel laboratorio 7 si riscrivono a mano lunghezza, confronto, prefisso, ricerca di una sottostringa e concatenazione in un buffer.
 - `my_strlen`: l'indice del terminatore è la lunghezza; ritorna `size_t`
 - `my_equal` e `startswith` avanzano finché i caratteri coincidono: un `'\0'` interrompe il confronto, quindi non si esce mai dalle stringhe
@@ -922,7 +922,7 @@ bool startswith(const char* str, const char* prefix) {
 
 # Matrici in laboratorio
 
-## Matrice rettangolare e VLA {lab 22}
+## Matrice rettangolare e VLA {lab 13}
 = Una **matrice rettangolare** ha tutte le righe della stessa lunghezza: è `ROWS × COLS`, con indici di riga in [0, ROWS) e di colonna in [0, COLS).
 - dimensione nota in compilazione: `int mat[ROWS][COLS];` e parametro `int m[ROWS][COLS]`, senza passare le dimensioni
 - dimensione nota in esecuzione (C99): `int mat[rows][cols];`, e rows e cols vanno passati **prima** della matrice
@@ -937,7 +937,7 @@ fn_su_array(cols, mat[i]);      // una riga come array
 ! Trabocchetto: il C non controlla gli indici: in una 4 × 5, `mat[0][5]` non dà errore ma finisce sul primo elemento della riga 1.
 > Vedi anche: Matrice: dichiarazione e accesso, Passare una riga, Variable Length Array (VLA)
 
-## Impostare e confrontare righe e colonne {lab 23}
+## Impostare e confrontare righe e colonne {lab 13}
 = Con `#define ROWS 5` e `#define COLS 8` le funzioni di rettangolari.c ricevono solo la matrice; si scorre sempre righe fuori e colonne dentro.
 - matrici_uguali: verifica universale su tutte le coppie di indici, con la guardia `&& uguali` in tutti e due i cicli
 - imposta_riga fa variare l'indice di colonna; imposta_colonna fissa c e fa variare l'indice di riga
@@ -953,7 +953,7 @@ void imposta_colonna(int mat[ROWS][COLS], const size_t c, const int val) {
 ! Trabocchetto: `matA == matB` non confronta il contenuto ma gli indirizzi: serve il doppio ciclo.
 > Vedi anche: Matrice rettangolare e VLA, Verificare una proprietà su tutta la matrice
 
-## Matrice divisiva {lab 23}
+## Matrice divisiva {lab 13}
 = Una riga ha un **elemento divisivo** in posizione j se tutti i suoi elementi sono divisibili per quello in posizione j; la matrice è **divisiva** se ogni riga ha almeno una posizione divisiva.
 - «per ogni riga esiste una posizione»: verifica universale sulle righe (sentinella `true`), ricerca lineare dentro (sentinella `false`)
 - la funzione sulla riga riceve l'array `mat[r]` e la posizione j
@@ -969,7 +969,7 @@ if (!trovato) tutte = false;
 ! Trabocchetto: con il divisore 0, `x % 0` è comportamento indefinito: il caso `d == 0` va trattato a parte (qui uno 0 è divisivo solo in una riga di zeri).
 > Vedi anche: Quantificatori annidati in due funzioni, Passare una riga
 
-## Matrice ragged {lab 24}
+## Matrice ragged {lab 14}
 = Una **matrice ragged** ha righe di lunghezze diverse: si realizza con una matrice `ROWS × COLS` e un array `rags[]`, e la riga r usa solo gli indici in [0, rags[r]).
 - è il modello dimensione-capacità riga per riga: COLS è la capacità, `rags[r]` la dimensione
 - media: somma diviso `rags[r]`, divisione reale perché il `size_t` viene convertito in `float`; minimo e massimo: due risultati, quindi due puntatori
@@ -984,7 +984,7 @@ rags[r] = k;    // nuova lunghezza della riga
 ! Trabocchetto: i cicli su una riga si fermano a `rags[r]`, mai a COLS: oltre ci sono residui (qui degli zeri) che non sono dati.
 > Vedi anche: Modello dimensione-capacità, Riduzione sul posto, Parametri di uscita
 
-## Validare un Sudoku {lab 25}
+## Validare un Sudoku {lab 15}
 = Una griglia di **Sudoku** 9 × 9 è valida se ogni riga, ogni colonna e ognuno dei nove riquadri 3 × 3 contiene le cifre da 1 a 9 senza ripetizioni.
 - una sola funzione controlla un rettangolo di partenza (r0, c0), alto h e largo w, con un array `visto[N + 1]` di booleani
 - riga k: (k, 0) alta 1 e larga 9; colonna k: (0, k) alta 9 e larga 1; riquadro k: parte da `((k / 3) * 3, (k % 3) * 3)`
@@ -1000,7 +1000,7 @@ else
 ! Trabocchetto: il test `v < 1 || v > N` va prima di `visto[v]`: la cortocircuitazione evita di leggere fuori dall'array.
 > Vedi anche: Il valore come indice (frequenze), Cortocircuitazione
 
-## Righe e colonne pari e non negative {lab 25}
+## Righe e colonne pari e non negative {lab 15}
 = Una riga o colonna ha la proprietà se tutti i suoi elementi sono pari e ≥ 0: è una verifica universale.
 - per la riga i si passa `m[i]` a una funzione sugli array, con lunghezza cols
 - per la colonna serve una funzione che riceve la matrice, fissa j e scorre le righe
@@ -1013,7 +1013,7 @@ bool pari_nonneg(const int x) {
 ! Trabocchetto: in C anche −2 % 2 vale 0: senza `x >= 0` i negativi pari passerebbero il test.
 > Vedi anche: Quantificazione universale, Passare una riga
 
-## Sottomatrice e cambio treni {lab 25}
+## Sottomatrice e cambio treni {lab 15}
 = B è una **sottomatrice** di A se compare in A come blocco di righe e colonne consecutive, a partire da una posizione (r0, c0).
 - «esiste una partenza tale che per ogni riga»: ricerca lineare fuori, verifica universale dentro
 - fissata (r0, c0), ogni riga di B deve essere un prefisso di `A[r0 + i] + c0`, il puntatore alla colonna c0 della riga r0 + i
@@ -1033,7 +1033,7 @@ for (size_t r0 = 0; r0 + br <= ar && !trovata; r0++)
 
 # Ricorsione
 
-## Funzione ricorsiva {53}
+## Funzione ricorsiva {27}
 = Una **funzione ricorsiva** chiama se stessa su un problema più piccolo dello stesso tipo, finché arriva a un **caso base** che si risolve direttamente.
 - motto: «fai il meno possibile e delega il resto, fino a ridurlo all'ovvio»; è fondata sul principio di induzione
 - deve esistere un caso di arresto, e ogni riduzione deve avvicinarsi a esso
@@ -1049,7 +1049,7 @@ int fattoriale(int n) {
 ! Trabocchetto: con n negativo la riduzione n − 1 si allontana dal caso base e si arriva allo stack overflow; con un `int` da 4 byte il risultato è giusto solo fino a 12!.
 > Vedi anche: Caso base e passo induttivo, Ricorsione nello stack
 
-## Caso base e passo induttivo {53, 54}
+## Caso base e passo induttivo {27}
 = Il **caso base** ferma la catena con una **soluzione semplice**; il **passo induttivo** fa una **riduzione** e una **combinazione**.
 - riduzione: il problema si divide in una porzione minima, risolta subito, e nel resto, affidato a una nuova chiamata
 - combinazione: la porzione minima si unisce al risultato del resto
@@ -1064,7 +1064,7 @@ int contaCifre(int n) {
 ```
 > Vedi anche: Funzione ricorsiva, Divide et impera
 
-## Ricorsione nello stack {54}
+## Ricorsione nello stack {27}
 = Ogni chiamata ricorsiva ha il suo **stack frame**, con i propri parametri e le proprie locali: il codice è uno solo, i dati sono separati.
 ![gli stati dello stack per fatt = fattoriale(2): a sinistra l'espansione, a destra la contrazione](figure/prog/stack_fattoriale.png)
 - è la proprietà di indipendenza del codice: la `n` di `fattoriale(2)` e quella di `fattoriale(1)` sono due variabili diverse
@@ -1074,7 +1074,7 @@ int contaCifre(int n) {
 ! Trabocchetto: `fattoriale(-1)` chiama `fattoriale(-2)`, poi `fattoriale(-3)`…: nessuna chiamata ritorna e ogni chiamata aggiunge un frame.
 > Vedi anche: Stack frame, Espansione e contrazione, Record di attivazione
 
-## Espansione e contrazione {54}
+## Espansione e contrazione {27}
 = Nella **catena di chiamate in espansione** lo stack cresce e si accumulano chiamate sospese; nella **catena di ritorni in contrazione**, dal caso base, ogni frame restituisce il risultato e si toglie.
 - in espansione non c'è ancora nessun risultato: si riduce e basta
 - la combinazione avviene in risalita: per `fattoriale(2)` le moltiplicazioni 1 · 1 e 2 · 1 si fanno tutte in salita
@@ -1087,7 +1087,7 @@ for (int k = 1; k <= n; k++)
 ```
 > Vedi anche: Ricorsione nello stack, Prologo ed epilogo ricorsivi
 
-## Prologo ed epilogo ricorsivi {55}
+## Prologo ed epilogo ricorsivi {28}
 = Nella ricorsione lineare il **prologo** sono le istruzioni prima della chiamata ricorsiva, eseguite in discesa; l'**epilogo** quelle dopo, eseguite in risalita.
 - con un parametro n che scende: istruzione nel prologo → argomenti in ordine **decrescente**, nell'epilogo → **crescente**
 - stampaD (stampa nel prologo) dà `5 4 3 2 1 0`; stampaC (stampa nell'epilogo) dà `0 1 2 3 4 5`: cambia solo la posizione di una riga
@@ -1104,7 +1104,7 @@ void stampaC(int n) {
 ! Trabocchetto: qui prologo ed epilogo sono le parti del codice prima e dopo la chiamata a se stessa, non la preparazione e la chiusura dello stack frame del cap. 13.
 > Vedi anche: Chiamata e ritorno: prologo ed epilogo, Espansione e contrazione, Ricorsione crescente su array
 
-## Test di primalità ricorsivo {55}
+## Test di primalità ricorsivo {28}
 = `primoR(m, d)` verifica che nessun d ∈ [2, m) divida m scorrendo i divisori in discesa: il «per ogni» diventa una **congiunzione ricorsiva**.
 - test d'ipotesi: H₀ «m è primo», cioè ∀d ∈ [2, m) d non divide m; H₁ «m è composto»
 - H₀(d) = (d non divide m) ∧ H₀(d − 1), con caso base d < 2 che restituisce `true`
@@ -1120,7 +1120,7 @@ bool primoR(int m, int d) {
 ! Trabocchetto: `primoR(1, 0)` fa scattare subito il caso base e dice «primo»: i casi m ≤ 1 li deve escludere l'involucro.
 > Vedi anche: Funzione involucro, Quantificazione universale, Cortocircuitazione
 
-## Funzione involucro {55, 57}
+## Funzione involucro {28, 29}
 = Una **funzione involucro** (wrapper) prepara la chiamata ricorsiva: imposta gli indici iniziali, gestisce i casi non validi e offre un'interfaccia semplice.
 - `primo(m)` restituisce `false` se m ≤ 1, altrimenti chiama `primoR(m, m - 1)`
 - l'involucro non è ricorsivo: è `primoR`, la funzione che chiama, a chiamare se stessa
@@ -1133,7 +1133,7 @@ bool primo(int m) {
 ```
 > Vedi anche: Test di primalità ricorsivo, Array come struttura ricorsiva
 
-## Ricorsione non lineare: Fibonacci {56}
+## Ricorsione non lineare: Fibonacci {28}
 = Una ricorsione è **non lineare** (o ramificata) se il passo induttivo genera più di una chiamata: le chiamate formano un **albero**.
 ![l'albero delle chiamate di fib(5): i sottoalberi colorati compaiono più volte](figure/prog/albero_fib.png)
 - F(0) = 0, F(1) = 1, F(n) = F(n − 1) + F(n − 2): due casi base, perché n − 2 da n = 1 scenderebbe sotto lo zero
@@ -1151,7 +1151,7 @@ int fib(int n) {
 
 # Ricorsione su array e stringhe
 
-## Array come struttura ricorsiva {57}
+## Array come struttura ricorsiva {29}
 = Nella **ricorsione strutturale** un array è vuoto oppure è una **testa** seguita da una **coda**, che è ancora un array: array = [] | [x|xs].
 - caso base: array vuoto; riduzione: testa e coda; combinazione: risultato sulla coda unito alla testa
 - head([x|xs]) = x e tail([x|xs]) = xs sono **parziali**: sull'array vuoto non sono definite
@@ -1167,7 +1167,7 @@ int somma(const size_t aLen, const int a[]) { return sommaR(aLen, a, 0); }
 ```
 > Vedi anche: Funzione involucro, Ricorsione crescente su array
 
-## Ricorsione crescente su array {57}
+## Ricorsione crescente su array {29}
 = Nella **ricorsione crescente** la chiamata con indice i lavora su [i, aLen): caso base `i == aLen`, porzione minima `a[i]`, ricorsione su `i + 1`.
 - la lunghezza aLen − i scende di 1 a ogni passo e garantisce che il caso base arrivi
 - con l'indice che **sale**, il prologo visita l'array da sinistra a destra, l'epilogo da destra a sinistra
@@ -1184,7 +1184,7 @@ void stampaArrayD_rec(const size_t aLen, const int a[], size_t i) {
 ! Trabocchetto: con i numeri del cap. 28 il prologo dava l'ordine decrescente perché n scendeva; qui i sale e succede il contrario.
 > Vedi anche: Prologo ed epilogo ricorsivi, Array come struttura ricorsiva
 
-## Conteggio e minimo ricorsivi {58}
+## Conteggio e minimo ricorsivi {30}
 = Stesso schema crescente, cambiano tre cose: il valore del caso base, il lavoro su `a[i]` e il modo di combinare.
 - conteggio: caso base 0, combinazione «1 se Cond(a[i]), più il conteggio della coda»; tipo di ritorno `size_t`
 - minimo: il caso base restituisce l'**elemento neutro** `INT_MAX`, perché min(x, `INT_MAX`) = x; per il massimo `INT_MIN`
@@ -1201,7 +1201,7 @@ int minArrayR(size_t aLen, const int a[], size_t i) {
 ! Trabocchetto: su un array vuoto `minArray` restituisce `INT_MAX`, che non è un elemento: chi chiama deve controllare `aLen > 0`.
 > Vedi anche: Massimo di un array, Ricorsione crescente su array
 
-## Test universale ed esistenziale ricorsivi {58}
+## Test universale ed esistenziale ricorsivi {30}
 = allR([]) = true e allR([x|xs]) = Cond(x) ∧ allR(xs); anyR([]) = false e anyR([x|xs]) = Cond(x) ∨ anyR(xs).
 - allR cerca un **controesempio**: sul dominio vuoto è vera per vacuità
 - anyR cerca un **testimone**: sul dominio vuoto è falsa, perché non ci sono testimoni
@@ -1215,7 +1215,7 @@ return Cond(a[i]) || anyR(aLen, a, i + 1);    // almeno uno
 ! Trabocchetto: i valori del caso base sono opposti, `true` per allR e `false` per anyR: scambiarli dà la risposta sbagliata proprio sull'array vuoto.
 > Vedi anche: Quantificazione universale, Quantificazione esistenziale, Dominio vuoto
 
-## Ricerca ricorsiva del primo indice {58}
+## Ricerca ricorsiva del primo indice {30}
 = findFirstR restituisce il primo i con Cond(a[i]) vera, oppure il **valore sentinella** aLen se non c'è.
 - findFirst(a) = min{ i ∈ [0, aLen) | Cond(a[i]) }, con la convenzione min ∅ = aLen
 - trovato: k ∈ [0, aLen), Cond(a[k]) vera e falsa per ogni i < k; non trovato: k = aLen
@@ -1230,7 +1230,7 @@ size_t findFirstR(size_t aLen, const int a[], size_t i) {
 ```
 > Vedi anche: Ricerca lineare, Test universale ed esistenziale ricorsivi
 
-## strlen ricorsiva {59}
+## strlen ricorsiva {31}
 = Una stringa si accorcia da sola: la testa è `*s`, la coda è `s + 1`, e il caso base è il terminatore `'\0'`.
 - non servono lunghezza e indice: è la sentinella a dire dove finisce la stringa
 - strlenR("Ciao") = 1 + strlenR("iao") = … = 1 + 1 + 1 + 1 + 0 = 4
@@ -1244,7 +1244,7 @@ size_t strlenR(const char* s) {
 ```
 > Vedi anche: Stringa e terminatore, Le funzioni di string.h
 
-## Ricorsione su intervalli semiaperti {59}
+## Ricorsione su intervalli semiaperti {31}
 = Nella ricorsione su intervalli generali ogni chiamata lavora su [left, right) e lo **restringe**: il caso base è l'intervallo vuoto, left ≥ right.
 - crescente: si usa `a[left]` e si ricorre su [left + 1, right); decrescente: si usa `a[right-1]` e si ricorre su [left, right − 1)
 - mista: si può ricorrere su [left + 1, right), [left, right − 1) o [left + 1, right − 1)
@@ -1254,7 +1254,7 @@ size_t strlenR(const char* s) {
 ! Trabocchetto: right è il primo indice escluso: l'ultimo elemento è `a[right-1]`, non `a[right]`.
 > Vedi anche: Intervallo semiaperto di indici, Ricorsione crescente su array, Palindroma con salti
 
-## Palindroma con salti {59}
+## Palindroma con salti {31}
 = palSkipR controlla se i soli caratteri alfanumerici di s[left, right) formano una palindroma, senza distinguere maiuscole e minuscole.
 - caso base: left ≥ right, `true`
 - se `s[left]` non è alfanumerico si salta a left + 1; se non lo è `s[right-1]` si salta a right − 1

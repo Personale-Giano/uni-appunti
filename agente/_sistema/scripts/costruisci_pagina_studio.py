@@ -23,7 +23,7 @@ UNI = BASE.parent.parent                                # cartella UNI
 PAG = BASE / "pagina_studio"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from anki_build import parse_cards  # noqa: E402
-from tipo_capitolo import esercizi  # noqa: E402
+from tipo_capitolo import elenco_mostrato, esercizi, mappa_esercizi, traduci_rimandi  # noqa: E402
 
 # Percorsi dei Word: accetta sia i file sciolti in UNI\ sia le vecchie sottocartelle.
 WORD = {
@@ -117,18 +117,6 @@ def copertura(texts):
     return {k: len(re.findall(rx, texts.get(k[0], ""), re.I)) for k, rx in COPERTURA_RX.items()}
 
 
-def _intervalli(nums):
-    """[21, 22, 23, 26] -> 'cap. 21-23, 26'"""
-    parti, i = [], 0
-    while i < len(nums):
-        j = i
-        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
-            j += 1
-        parti.append(str(nums[i]) if i == j else f"{nums[i]}-{nums[j]}")
-        i = j + 1
-    return "cap. " + ", ".join(parti)
-
-
 def capitoli_per_tema():
     """{materia: {tema: {"cap": "cap. 21-31", "n": primo capitolo}}}: dove i riassunti trattano ogni tema dei quiz
     (almeno 2 occorrenze delle parole chiave di COPERTURA_RX nel capitolo). Serve ai suggerimenti «Rivedi» dopo un errore."""
@@ -138,6 +126,7 @@ def capitoli_per_tema():
         if not f.exists():
             continue
         caps = json.loads(f.read_text(encoding="utf-8"))["capitoli"]
+        mes = mappa_esercizi(caps)
         testi = [(c["num"], c["titolo"] + "\n" + "\n".join(re.sub(r"<[^>]+>", "", b.get("h", "")) for b in c["blocks"])) for c in caps]
         for (m, tema), rx in COPERTURA_RX.items():
             if m != mat:
@@ -147,7 +136,7 @@ def capitoli_per_tema():
             # solo i capitoli dove il tema è denso (almeno il 35% del capitolo che ne parla di più): niente citazioni di passaggio
             nums = sorted(n for n, k in conta.items() if k >= max(2, 0.35 * mx))
             if nums:
-                out.setdefault(mat, {})[tema] = {"cap": _intervalli(nums), "n": max(nums, key=lambda n: conta[n])}
+                out.setdefault(mat, {})[tema] = {"cap": elenco_mostrato(nums, mes), "n": (n := max(nums, key=lambda n: conta[n])), **({"v": mes[n]} if n in mes else {})}
     return out
 
 
@@ -175,11 +164,14 @@ def schede_dai_riassunti():
         f = SITO / "contenuti" / f"{slug}.json"
         if not f.exists():
             continue
-        for c in json.loads(f.read_text(encoding="utf-8"))["capitoli"]:
+        caps = json.loads(f.read_text(encoding="utf-8"))["capitoli"]
+        mes = mappa_esercizi(caps)
+        for c in caps:
             if not c["num"] or c["num"] < SCHEDE_AUTO_DA.get(mat, 10 ** 6):
                 continue
             titolo = re.sub(r"^\s*(?:Capitolo\s+)?\d+\s*[.:]?\s*", "", c["titolo"])
-            sezione, blocchi = titolo, c["blocks"]
+            sezione, blocchi = titolo, [{**b, "h": traduci_rimandi(b["h"], mes)} if "h" in b and b["t"] != "pre" else b for b in c["blocks"]]
+            nc = f"esercizi {mes[c['num']]}" if c["num"] in mes else f"cap. {c['num']}"
             for i, b in enumerate(blocchi):
                 if b["t"] in ("h3", "h4", "h5"):
                     sezione = _testo_scheda(b["h"]).replace("**", "")
@@ -199,11 +191,11 @@ def schede_dai_riassunti():
                         break
                 termine = re.search(r"\*\*([^*]{2,60})\*\*", risposta[0])
                 if tipo == "Definizione" and termine:
-                    domanda = f"Definizione: che cos'è {termine.group(1).strip()}? (cap. {c['num']}, {sezione})"
+                    domanda = f"Definizione: che cos'è {termine.group(1).strip()}? ({nc}, {sezione})"
                 else:
-                    domanda = f"{tipo} del cap. {c['num']} «{titolo}», sezione «{sezione}»: enunciala."
+                    domanda = f"{tipo} {'degli' if c['num'] in mes else 'del'} {nc} «{titolo}», sezione «{sezione}»: enunciala."
                 r = "\n".join(x for x in risposta if x)
-                out.append(dict(id="riass-" + b["b"].replace(".", "-") + "-" + slug[:4], m=mat, t=f"Cap. {c['num']} · {sezione}",
+                out.append(dict(id="riass-" + b["b"].replace(".", "-") + "-" + slug[:4], m=mat, t=f"{nc[0].upper()}{nc[1:]} · {sezione}",
                                 d=domanda, r=r, lungo=len(r) > 400, da_quiz=False, auto=True))
     return out
 
@@ -371,6 +363,7 @@ def avanzamento():
             manuali = set((_manuale().get(mat) or []))   # capitoli che Emanuele ha chiesto di segnare come studiati senza evidenziarli
         res = [(n, t, 2 if n in manuali else s, hl, tot) for n, t, s, hl, tot in res]
         teo = [r for r in res if not esercizi({"titolo": f"{r[0]}. {r[1]}"})]   # l'avanzamento conta solo la teoria
+        mes = mappa_esercizi([{"num": r[0], "titolo": f"{r[0]}. {r[1]}"} for r in res])   # gli esercizi mostrano numeri loro, da 1
         done = [n for n, _, s, *_ in teo if s == 2]
         part = [n for n, _, s, *_ in teo if s == 1]
         todo = [n for n, _, s, *_ in teo if s == 0]
@@ -384,8 +377,8 @@ def avanzamento():
                     a = l[i + 1] if i + 1 < len(l) else None
             return ", ".join(parts)
         nota = f"Studiati: {rng(done)}." + (f" In parte: {rng(part)}." if part else "") + (f" Da studiare: {rng(todo)}." if todo else " Tutto studiato.")
-        out[mat] = dict(capitoli=len(teo), studiati=len(done), lezioni=f"{len(res)} capitoli (ultimo: {res[-1][0]}. {res[-1][1]})" if res else "nessun capitolo", prossimo=nota,
-                        elenco=[dict(n=n, t=t, s=s, hl=hl, tot=tot, e=int(esercizi({"titolo": f"{n}. {t}"}))) for n, t, s, hl, tot in res])
+        out[mat] = dict(capitoli=len(teo), studiati=len(done), lezioni=(f"{len(teo)} capitoli di teoria (ultimo: {teo[-1][0]}. {teo[-1][1]})" + (f" e {len(mes)} di esercizi" if mes else "")) if teo else "nessun capitolo", prossimo=nota,
+                        elenco=[dict(n=n, t=t, s=s, hl=hl, tot=tot, e=int(n in mes), **({"v": mes[n]} if n in mes else {})) for n, t, s, hl, tot in res])
     lab = capitoli_sito("laboratorio", evid, man_sito)   # il laboratorio fa parte di ciò che è stato trattato per Programmazione
     if lab is not None and "Programmazione" in texts:
         texts["Programmazione"] += "\n" + lab[1]

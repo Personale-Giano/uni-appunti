@@ -64,7 +64,7 @@ async function mergeAv(d) {
     const rng = l => { if (!l.length) return 'nessuno'; const p = []; let a = l[0]; for (let i = 0; i < l.length; i++) { if (i + 1 === l.length || l[i + 1] !== l[i] + 1) { p.push(a === l[i] ? String(a) : a + '-' + l[i]); a = l[i + 1]; } } return p.join(', '); };
     Object.keys(d.materie).forEach(m => {
       const x = j[inv[m]]; if (!x) return;
-      const el = x.capitoli.map(c => ({ n: c.num, t: c.titolo.replace(/^\s*(?:Capitolo\s+)?\d+\s*[.:]?\s*/, ''), s: c.s, hl: c.hl, tot: c.tot, e: c.es ? 1 : 0 })).sort((a, b) => a.n - b.n);
+      const el = x.capitoli.map(c => ({ n: c.num, t: c.titolo.replace(/^\s*(?:Capitolo\s+)?\d+\s*[.:]?\s*/, ''), s: c.s, hl: c.hl, tot: c.tot, e: c.es ? 1 : 0, v: c.v })).sort((a, b) => a.n - b.n);
       const te = el.filter(c => !c.e), es = el.filter(c => c.e);   // l'avanzamento conta solo la teoria
       const mm = d.materie[m]; mm.capitoli = te.length; mm.studiati = te.filter(c => c.s === 2).length; mm.elenco = el;
       const done = te.filter(c => c.s === 2).map(c => c.n), part = te.filter(c => c.s === 1).map(c => c.n), todo = te.filter(c => c.s === 0).map(c => c.n);
@@ -296,7 +296,7 @@ def main():
             print("Nessuna modifica da pubblicare."); return 0
         p = None
         if modifiche:
-            msg = "Aggiornamento contenuti\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+            msg = "Aggiornamento contenuti\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
             g("commit", "-q", "-m", msg)
             p = g("push", "-q")
             print("Salvato su GitHub." if p.returncode == 0 else "Push non riuscito: " + p.stderr.strip())

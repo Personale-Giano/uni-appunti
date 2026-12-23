@@ -1,6 +1,6 @@
 # Combinazioni con ripetizione e binomiali
 
-## Combinazioni con ripetizione {28, 55}
+## Combinazioni con ripetizione {14, 33}
 = Una **combinazione con ripetizione** di ordine k in un insieme di n elementi è una scelta di k elementi non ordinata in cui lo stesso elemento si può prendere più volte.
 ![caselle e separatori per x³y²z⁵ e per x²z⁸](figure/mate/ch28_caselle_separatori.png)
 - **formula**: C^{r}_{n,k} = C_{k+n−1, n−1} = (k + n − 1)!/((n − 1)! · k!); la r non è un esponente
@@ -11,7 +11,7 @@
 ! Trabocchetto: i separatori sono n − 1 e non n: per separare 3 variabili bastano 2 sbarrette, quindi per i monomi la striscia ha 12 caselle e non 13.
 > Vedi anche: Il quadro dei quattro conteggi, Binomio di Newton
 
-## Il quadro dei quattro conteggi {28, 55}
+## Il quadro dei quattro conteggi {14, 33}
 = Per k scelte in un insieme di n elementi si fanno due domande: l'ordine conta? Le scelte si possono ripetere?
 - ordinate: **disposizioni** (con ripetizione D^{r}_{n,k}, semplici D_{n,k}); con k = n gli ordinamenti, n!
 - non ordinate: **combinazioni** (semplici C_{n,k}, con ripetizione C^{r}_{n,k})
@@ -23,7 +23,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: le formule sono la parte facile; l'errore tipico è rispondere male alle due domande (ordine? ripetizione?).
 > Vedi anche: Combinazioni con ripetizione
 
-## Casi banali e simmetria dei binomiali {29}
+## Casi banali e simmetria dei binomiali {14}
 = Il **coefficiente binomiale** (n su k) = n!/(k!(n − k)!) conta i sottoinsiemi di k elementi di un insieme di n. Valgono (n su 0) = (n su n) = 1, (n su 1) = n e la **simmetria** (n su k) = (n su n − k).
 - (n su 0) = 1: l'unico sottoinsieme vuoto; (n su n) = 1: si prende tutto; (n su 1) = n: un elemento qualunque
 - simmetria: scegliere i k da tenere è come scegliere gli n − k da lasciare
@@ -32,7 +32,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: F e G hanno la stessa espressione, ma sono funzioni diverse: dominio e codominio sono scambiati.
 > Vedi anche: Formula di Stiefel
 
-## Formula di Stiefel {30}
+## Formula di Stiefel {15}
 = Per n ≥ 1 e 1 ≤ k ≤ n vale (n − 1 su k − 1) + (n − 1 su k) = (n su k): ogni coefficiente è la somma dei due della riga sopra.
 ![i sottoinsiemi con x e quelli senza x](figure/mate/stiefel_tipi.png)
 - esempio: (11 su 4) + (11 su 5) = 330 + 462 = 792 = (12 su 5)
@@ -42,7 +42,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: per k = n il secondo addendo (n − 1 su n) non ha senso con i fattoriali: si intende uguale a 0.
 > Vedi anche: Triangolo di Tartaglia, Casi banali e simmetria dei binomiali
 
-## Triangolo di Tartaglia {30}
+## Triangolo di Tartaglia {15}
 = Tabella dei coefficienti binomiali: la riga n contiene (n su k) per k da 0 a n; ogni numero interno è la somma dei due che ha sopra.
 ![il triangolo fino a n = 6](figure/mate/tartaglia.png)
 - ogni riga comincia e finisce con 1 ed è simmetrica
@@ -51,7 +51,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: la prima riga è n = 0 e la prima posizione è k = 0: il 6 della riga 4 è (4 su 2), non (4 su 3).
 > Vedi anche: Formula di Stiefel, Binomio di Newton
 
-## Binomio di Newton {31, 32}
+## Binomio di Newton {15, 16}
 = Per ogni n ≥ 0: (a + b)^{n} = Σ_{k=0}^{n} (n su k) a^{n−k} b^{k}; il coefficiente di a^{n−k} b^{k} è (n su k).
 - (a + b)^{4} = a^{4} + 4a^{3}b + 6a^{2}b^{2} + 4ab^{3} + b^{4}: una riga del triangolo
 - perché: dagli n fattori (a + b) si prende a oppure b; a^{n−k} b^{k} compare tante volte quanti i modi di scegliere i k fattori da cui prendere b
@@ -62,7 +62,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 
 # Permutazioni e cicli
 
-## Permutazione e tabella a due righe {32}
+## Permutazione e tabella a due righe {16}
 = Una **permutazione** di X è una funzione biettiva X → X; S_{n} è l'insieme delle permutazioni di {1, …, n} e |S_{n}| = n!.
 - S_{3} ha 6 elementi: l'identità, tre scambi e i due giri 1 → 2 → 3 → 1 e 1 → 3 → 2 → 1
 - **tabella a due righe**: sopra 1, …, n, sotto le immagini; la seconda riga contiene ogni numero una sola volta
@@ -75,7 +75,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: una seconda riga come 2 5 3 1 5 non è una permutazione: il 5 compare due volte, quindi la funzione non è iniettiva.
 > Vedi anche: Composizione di permutazioni
 
-## Composizione di permutazioni {32}
+## Composizione di permutazioni {16}
 = σ ∘ π applica **prima π e poi σ**: si segue ogni numero attraverso le permutazioni, da destra a sinistra.
 - **metodo a tre righe**: tabella di π, poi sotto ogni numero della seconda riga la sua immagine secondo σ; si tiene la prima e l'ultima riga
 - la composizione di permutazioni è ancora una permutazione
@@ -90,7 +90,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: sotto la seconda riga non si ricopia la seconda riga di σ: si scrive σ del numero che sta sopra.
 > Vedi anche: Permutazione e tabella a due righe, Comporre cicli non disgiunti
 
-## Ciclo e notazione compatta {33, 34}
+## Ciclo e notazione compatta {16, 17}
 = Un **ciclo** (i_{1} i_{2} … i_{ℓ}) manda ogni elemento nel successivo, l'ultimo nel primo, e lascia fermi gli altri; ℓ ≥ 2 è la **lunghezza**. Un 2-ciclo è uno scambio.
 - la scrittura è circolare: (1 3 7) = (3 7 1) = (7 1 3); un ℓ-ciclo si scrive in ℓ modi
 - **inverso**: stessi numeri in ordine inverso, (2 5 4 6)^{−1} = (6 4 5 2)
@@ -99,7 +99,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: (4 1 2 5) e (1 5 4 2) muovono gli stessi numeri ma sono cicli diversi: conta chi segue chi.
 > Vedi anche: Cicli disgiunti, Scomposizione in cicli disgiunti
 
-## Cicli disgiunti {33, 34}
+## Cicli disgiunti {16, 17}
 = Due cicli sono **disgiunti** se gli insiemi degli elementi che muovono non hanno elementi in comune; due cicli disgiunti **commutano**.
 - (3 6 2 9) e (1 4 7 5) sono disgiunti; (3 2 6 9 1 4) e (5 7 6 8) no, per il 6
 - prova della commutazione: si controlla un elemento del primo ciclo, uno del secondo e uno fuori da entrambi
@@ -108,7 +108,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: {1, 2}, {2, 3}, {1, 3} non hanno un elemento comune a tutti, ma non sono a due a due disgiunti.
 > Vedi anche: Ciclo e notazione compatta, Scomposizione in cicli disgiunti
 
-## Scomposizione in cicli disgiunti {34, 35}
+## Scomposizione in cicli disgiunti {17}
 = Ogni π ≠ id si scrive in modo **essenzialmente unico** come composizione di cicli a due a due disgiunti: i cicli sono determinati da π, cambia solo l'ordine.
 - si parte da un numero spostato e si seguono le frecce finché il giro si chiude; poi un numero fuori dal giro, e così via
 - il giro si richiude proprio sul primo numero perché π è **iniettiva**
@@ -123,7 +123,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: il ciclo che contiene un numero non si sceglie: è a, π(a), π(π(a)), …, deciso da π.
 > Vedi anche: Tipo di una permutazione, Cicli disgiunti
 
-## Tipo di una permutazione {34, 35, 38}
+## Tipo di una permutazione {17, 19}
 = Il **tipo** di π ≠ id è la lista (ℓ_{1}, …, ℓ_{k}) delle lunghezze dei suoi cicli disgiunti, dalla più lunga alla più corta.
 - la somma delle lunghezze è al più n; i numeri fissi non si scrivono
 - tipi di S_{4}: (4), (3), (2, 2), (2) e l'identità, con 6, 8, 3, 6 e 1 permutazioni: in tutto 24
@@ -132,7 +132,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: il tipo si legge solo dalla scrittura in cicli disgiunti, mai dai cicli di partenza.
 > Vedi anche: Comporre cicli non disgiunti, Periodo come mcm
 
-## Comporre cicli non disgiunti {35}
+## Comporre cicli non disgiunti {17}
 = Se π è data come composizione di cicli che si toccano, si segue ogni numero da destra a sinistra attraverso tutti i cicli e si ricostruiscono i cicli disgiunti.
 - si trova l'immagine di un numero, si riparte da quella fino a chiudere il giro, poi si passa a un numero non ancora toccato
 - da cicli di certe lunghezze si arriva a lunghezze del tutto diverse
@@ -150,7 +150,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 
 # Potenze e periodo
 
-## Potenze e periodo {36, 37}
+## Potenze e periodo {18}
 = π^{k} è π applicata k volte; il **periodo** di π è il più piccolo intero p > 0 con π^{p} = id.
 - le permutazioni di S_{n} sono finite, quindi le potenze si ripetono; la prima ripetizione è proprio l'identità
 - π^{0} = id, π^{−k} = (π^{−1})^{k}; π^{−1} = π^{p−1}
@@ -160,7 +160,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: con i numeri le potenze sono tutte diverse (2, 4, 8, …); con le permutazioni no, perché sono un numero finito.
 > Vedi anche: Periodo di un ciclo, Periodo come mcm
 
-## Periodo di un ciclo {37}
+## Periodo di un ciclo {18}
 = Un ciclo di lunghezza ℓ ha periodo ℓ: è una manopola con ℓ posizioni, e ogni applicazione la fa scattare di una.
 - (1 2) ha periodo 2; (1 2 3)^{2} = (1 3 2) ≠ id e (1 2 3)^{3} = id
 - c^{k} = id esattamente quando k è multiplo di ℓ
@@ -168,7 +168,7 @@ non ordinate    (n su k)             (k + n − 1 su n − 1)
 ! Trabocchetto: (1 2 3)^{2} muove gli stessi tre elementi, ma è un ciclo diverso, non l'identità.
 > Vedi anche: Potenze e periodo, Periodo come mcm
 
-## Periodo come mcm {37}
+## Periodo come mcm {18}
 = Se π = c_{1} ∘ … ∘ c_{r} in cicli disgiunti di lunghezze ℓ_{1}, …, ℓ_{r}, il periodo è **mcm(ℓ_{1}, …, ℓ_{r})**; dipende solo dal tipo.
 - i cicli disgiunti commutano, quindi π^{m} = c_{1}^{m} ∘ … ∘ c_{r}^{m}
 - π^{p} = id solo se ogni c_{i}^{p} = id, cioè ogni ℓ_{i} divide p
@@ -182,7 +182,7 @@ per(σ) = mcm(3, 2, 2) = 6
 ! Trabocchetto: il periodo è il mcm, non il prodotto, e solo sui cicli disgiunti: (1 2) ∘ (1 3) = (1 3 2) ha periodo 3, non mcm(2, 2) = 2.
 > Vedi anche: Comporre cicli non disgiunti, Periodi possibili in Sₙ
 
-## Periodi possibili in Sₙ {38}
+## Periodi possibili in Sₙ {19}
 = Si elencano i tipi di S_{n} e per ciascuno si calcola il mcm: in S_{6} i periodi possibili sono 1, 2, 3, 4, 5, 6.
 - tipi di S_{6}: (6), (5), (4), (4, 2), (3), (3, 3), (3, 2), (2), (2, 2), (2, 2, 2) e l'identità
 - (3, 2) dà 6, (4, 2) dà 4, (3, 3) dà 3
@@ -193,7 +193,7 @@ per(σ) = mcm(3, 2, 2) = 6
 
 # Scambi e parità
 
-## Scambio o trasposizione {39}
+## Scambio o trasposizione {19}
 = Uno **scambio** o **trasposizione** è un ciclo di lunghezza 2, (a b): manda a in b, b in a e lascia fermo il resto.
 - s^{2} = id e (a b) = (b a)
 - in S_{n} gli scambi sono (n su 2) = n(n − 1)/2: 6 in S_{4}, 10 in S_{5} su 120 permutazioni
@@ -201,7 +201,7 @@ per(σ) = mcm(3, 2, 2) = 6
 ! Trabocchetto: anche senza il simbolo ∘ il prodotto si legge da destra a sinistra.
 > Vedi anche: Ciclo come composizione di scambi
 
-## Ciclo come composizione di scambi {39}
+## Ciclo come composizione di scambi {19}
 = Un ciclo di lunghezza ℓ si scrive con **ℓ − 1 scambi**, tutti con lo stesso elemento.
 - con l'ultimo elemento: (1 2 … ℓ) = (ℓ−1 ℓ) ∘ … ∘ (2 ℓ) ∘ (1 ℓ)
 - con il primo, come negli appunti: (s_{1} … s_{ℓ}) = (s_{1} s_{ℓ}) ∘ … ∘ (s_{1} s_{3}) ∘ (s_{1} s_{2})
@@ -213,7 +213,7 @@ per(σ) = mcm(3, 2, 2) = 6
 ! Trabocchetto: gli scambi sono ℓ − 1, non ℓ: un 4-ciclo ne vuole tre.
 > Vedi anche: Scambio o trasposizione, Ogni permutazione è composizione di scambi
 
-## Ogni permutazione è composizione di scambi {39}
+## Ogni permutazione è composizione di scambi {19}
 = Ogni permutazione si scrive come composizione di scambi: è composizione di cicli, e ogni ciclo è composizione di scambi.
 - anche l'identità, se n ≥ 2: (1 2) ∘ (1 2) = id
 - difetto 1: gli scambi non sono disgiunti, quindi in generale non commutano
@@ -222,7 +222,7 @@ per(σ) = mcm(3, 2, 2) = 6
 ! Trabocchetto: in (1 3) ∘ (1 2) ∘ (1 3) i due (1 3) non si cancellano: non commutano con (1 2).
 > Vedi anche: Teorema della parità
 
-## Teorema della parità {40, 41, 42}
+## Teorema della parità {20, 21}
 = Una scrittura con k scambi ha **parità** pari o dispari secondo k. **Teorema**: due scritture della stessa permutazione hanno la stessa parità.
 - il numero di scambi può cambiare, ma solo di un numero pari: 117 scambi non diventano mai 224
 - inversa: (s_{1} ∘ … ∘ s_{k})^{−1} = s_{k} ∘ … ∘ s_{1}, stessi scambi in ordine inverso e stessa parità
@@ -230,7 +230,7 @@ per(σ) = mcm(3, 2, 2) = 6
 ! Trabocchetto: (2 3) si scrive con 1 o 3 scambi, ma mai con 2 o 4.
 > Vedi anche: Dimostrazione della parità, Permutazioni pari e dispari
 
-## Dimostrazione della parità {41}
+## Dimostrazione della parità {20}
 = Ci si riduce a dimostrare che l'identità non si scrive mai con un numero dispari di scambi; poi si tolgono gli scambi due alla volta.
 - id = π ∘ π^{−1} = s_{1} ∘ … ∘ s_{k} ∘ t_{h} ∘ … ∘ t_{1}: basta che k + h sia pari
 - **osservazione cruciale**: in una scrittura dell'identità gli scambi con 1 sono nessuno oppure almeno due
@@ -245,7 +245,7 @@ a, b, c diversi tra loro e da 1; si legge da destra a sinistra.
 ! Trabocchetto: la dimostrazione non è un metodo di calcolo: la parità si calcola dai cicli.
 > Vedi anche: Teorema della parità, Parità dal tipo
 
-## Permutazioni pari e dispari {42}
+## Permutazioni pari e dispari {21}
 = Una permutazione è **pari** se si scrive con un numero pari di scambi, **dispari** se con un numero dispari; per il teorema è sempre una delle due e mai entrambe.
 - l'identità è pari (zero scambi); ogni scambio è dispari
 - un ciclo di lunghezza ℓ ha ℓ − 1 scambi: è **pari se ℓ è dispari**, dispari se ℓ è pari
@@ -253,7 +253,7 @@ a, b, c diversi tra loro e da 1; si legge da destra a sinistra.
 ! Trabocchetto: la parità di un ciclo è il contrario della sua lunghezza: si contano gli scambi, ℓ − 1, non gli elementi.
 > Vedi anche: Parità della composizione, Parità dal tipo
 
-## Parità della composizione {42}
+## Parità della composizione {21}
 = La composizione è pari se i fattori hanno la stessa parità, dispari se hanno parità diverse: si sommano i numeri di scambi.
 - con più fattori: è pari se e solo se i fattori dispari sono in numero pari
 - i cicli **non devono essere disgiunti**: basta sommare le parità dei singoli cicli
@@ -265,7 +265,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: per il periodo servono i cicli disgiunti, per la parità no: il tipo di una composizione non si ricava dai tipi dei fattori.
 > Vedi anche: Permutazioni pari e dispari, Periodo come mcm
 
-## Parità dal tipo {42}
+## Parità dal tipo {21}
 = Se π ha tipo (ℓ_{1}, …, ℓ_{r}), si scrive con p = (ℓ_{1} − 1) + … + (ℓ_{r} − 1) scambi: π è pari se e solo se p è pari.
 - tipo (3, 5, 6): 2 + 4 + 5 = 11 scambi, dispari
 - (1 4 9) ∘ (2 11 5 7 3) ∘ (8 12) ∘ (6 10 13) in S_{13}: tipo (5, 3, 3, 2), 4 + 2 + 2 + 1 = 9, dispari
@@ -273,7 +273,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: non si sommano le lunghezze: per il tipo (3, 5, 6) si sommerebbe 14, pari, ed è sbagliato.
 > Vedi anche: Permutazioni pari e dispari, Tipo di una permutazione
 
-## Metà pari e metà dispari {42}
+## Metà pari e metà dispari {21}
 = Per n ≥ 2 le permutazioni pari A_{n} e quelle dispari D_{n} sono tante quante: |A_{n}| = |D_{n}| = n!/2.
 - A_{n} e D_{n} sono una partizione di S_{n}; il libro le chiama 𝒫_{n} e 𝒟_{n}
 - F: A_{n} → D_{n}, F(π) = π ∘ (1 2) aggiunge uno scambio; G: D_{n} → A_{n} con la stessa legge è l'inversa
@@ -284,7 +284,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 
 # Interi e divisibilità
 
-## Operazioni in ℤ {43}
+## Operazioni in ℤ {22}
 = In ℤ somma e prodotto sono associativi e commutativi, con neutri 0 e 1, e vale la distributiva; l'opposto esiste per la somma, l'inverso per il prodotto solo per ±1.
 - 2 · x = 1 non ha soluzioni intere: 1/2 sta in ℚ
 - rispetto alla somma 1 **genera** ℤ: con 1 e gli opposti si ottiene tutto; con 2 solo i pari
@@ -293,7 +293,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: l'opposto vale solo per la somma: in ℤ gli unici numeri con inverso moltiplicativo sono 1 e −1.
 > Vedi anche: Divisibilità
 
-## Divisibilità {44, 45}
+## Divisibilità {22, 23}
 = m **divide** n, m | n, se esiste k ∈ ℤ con n = k · m; si dice che n è **multiplo** di m. ∤ vuol dire «non divide».
 - 3 | 12, 2 ∤ −7, −4 | 20; i segni non contano: se a | b allora ±a | ±b
 - ogni intero divide 0; 0 divide solo 0; ±1 dividono tutti, e sono i soli a farlo
@@ -302,7 +302,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: m | n è un'affermazione, non un numero: 3 | 12 è vera, 12/3 è il numero 4, e 12 | 3 è falsa.
 > Vedi anche: Divisori di una somma, Massimo comun divisore
 
-## Divisori di una somma {44, 45}
+## Divisori di una somma {22, 23}
 = In a + b = s, se d divide due dei tre numeri, divide anche il terzo.
 - se d | a e d | b, allora d | a + b e d | a − b: a + b = d(k + l)
 - 7 | 21 e 7 | 35 danno 7 | 56; 7 ∤ 22, altrimenti dividerebbe 22 − 21 = 1
@@ -310,7 +310,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: da n | a · b non segue n | a oppure n | b (6 | 2 · 3): vale solo per i primi.
 > Vedi anche: Divisibilità, Irriducibili e primi
 
-## Massimo comun divisore {45, 49}
+## Massimo comun divisore {23, 24}
 = Per m, n non entrambi nulli, MCD(m, n) è il più grande intero che divide entrambi; si scrive anche (m, n).
 - esiste perché i divisori comuni sono finiti e c'è sempre 1; quindi MCD(m, n) ≥ 1
 - se n | m, MCD(m, n) = |n|: MCD(35, 7) = 7, MCD(24, −6) = 6, MCD(0, n) = |n|
@@ -319,7 +319,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: la scrittura (m, n) si confonde con coppie, cicli e tipi: nel dubbio si scrive MCD(m, n).
 > Vedi anche: Algoritmo di Euclide, Divisibilità
 
-## Irriducibili e primi {44, 47}
+## Irriducibili e primi {22, 23}
 = ±1 sono gli **invertibili**. Per n ≠ 0, ±1: n è **irriducibile** se i suoi soli divisori sono ±1 e ±n; n è **primo** se n | a · b implica n | a oppure n | b.
 - irriducibile: in ogni scrittura n = a · b un fattore è ±1; 7 sì, 10 = 2 · 5 no
 - primo: 6 non lo è, perché 6 | 4 · 9 ma 6 ∤ 4 e 6 ∤ 9
@@ -331,7 +331,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 
 # Divisione euclidea e basi
 
-## Divisione euclidea {46}
+## Divisione euclidea {23}
 = Per a, b ∈ ℤ con b ≠ 0 esistono e sono **unici** q e r con a = q · b + r e **0 ≤ r < |b|**.
 - 47 = 9 · 5 + 2; anche 47 = 8 · 5 + 7 e 47 = 10 · 5 − 3 sono vere, ma 7 e −3 non sono resti
 - b | a esattamente quando il resto è 0
@@ -341,7 +341,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: senza la condizione 0 ≤ r < |b| le scritture sono infinite: è lei che rende unico il resto.
 > Vedi anche: Divisione con i negativi, Cambio di base
 
-## Divisione con i negativi {46}
+## Divisione con i negativi {23}
 = Il resto è sempre tra 0 e |b| − 1: si divide fra i numeri senza segno e poi si aggiusta.
 - a < 0, b > 0: se −a dà quoziente q e resto r ≠ 0, a dà quoziente −q − 1 e resto b − r; se r = 0, quoziente −q e resto 0
 - b < 0: si divide per −b; il quoziente cambia segno, il resto resta
@@ -355,7 +355,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: il resto di −2575 diviso 14 è 1, non 13 e nemmeno −13.
 > Vedi anche: Divisione euclidea
 
-## Notazione posizionale {48}
+## Notazione posizionale {24}
 = In base b ≥ 2, n = c_{k} … c_{1} c_{0} vuol dire n = c_{k} · b^{k} + … + c_{1} · b + c_{0}, con cifre da 0 a b − 1.
 - 67942 = 6 · 10^{4} + 7 · 10^{3} + 9 · 10^{2} + 4 · 10 + 2; i numeri romani non sono posizionali
 - dalla base b alla base 10: (2102)_{3} = 54 + 9 + 0 + 2 = 65, (22)_{3} = 8
@@ -364,7 +364,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: ogni cifra deve essere un simbolo solo, altrimenti in base 13 «10» sarebbe ambiguo.
 > Vedi anche: Cambio di base
 
-## Cambio di base {48, 46}
+## Cambio di base {24, 23}
 = Dalla base 10 alla base b: si divide per b, poi il quoziente per b, fino a quoziente 0; i resti letti **dall'ultimo al primo** sono le cifre.
 - il primo resto è la cifra delle unità c_{0}, per l'unicità della divisione euclidea
 - 45 = (101101)_{2}: 32 + 8 + 4 + 1
@@ -382,7 +382,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 
 # Euclide Bézout e diofantee
 
-## Algoritmo di Euclide {49}
+## Algoritmo di Euclide {24}
 = Si divide a per b, poi il divisore per il resto, e così via fino a resto 0: l'**ultimo resto non nullo** è MCD(a, b).
 - termina perché i resti sono naturali che scendono strettamente: |b| > r_{1} > r_{2} > … ≥ 0
 - perché funziona: risalendo, r_{m} divide tutte le righe, quindi a e b; scendendo, ogni divisore comune divide r_{m}
@@ -397,7 +397,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: il MCD è l'ultimo resto non nullo, non l'ultimo resto (0) né l'ultimo quoziente; alla riga dopo passano divisore e resto.
 > Vedi anche: Identità di Bézout, Massimo comun divisore
 
-## Identità di Bézout {50}
+## Identità di Bézout {25}
 = Se d = MCD(a, b), esistono A, B ∈ ℤ, non unici, con d = A · a + B · b: il MCD è una **combinazione lineare** di a e b.
 - si trova risalendo l'algoritmo di Euclide dal basso, sostituendo un resto alla volta
 - 252 e 198: 18 = 54 − 36 = 4 · 54 − 198 = 4 · 252 − 5 · 198
@@ -411,7 +411,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: non calcolare i prodotti come 2 · 21 = 42 durante la risalita: si perde da dove viene il 21; e alla fine si controlla moltiplicando.
 > Vedi anche: Algoritmo di Euclide, Infinite coppie di Bézout
 
-## Infinite coppie di Bézout {50}
+## Infinite coppie di Bézout {25}
 = Se d = A · a + B · b, allora per ogni k ∈ ℤ anche A' = A + (b/d) · k e B' = B − (a/d) · k vanno bene.
 - quello che si guadagna con a si perde con b: (ab/d) · k − (ab/d) · k = 0
 - b/d e a/d sono interi, perché d divide a e b
@@ -420,7 +420,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: ad A si aggiunge il multiplo di b/d, a B si toglie quello di a/d: i due numeri si incrociano.
 > Vedi anche: Identità di Bézout, Risolvere una diofantea
 
-## Equazioni diofantee lineari {51}
+## Equazioni diofantee lineari {26}
 = Un'equazione **diofantea** cerca solo soluzioni intere. a · x + b · y = c ha soluzioni intere **se e solo se d = MCD(a, b) divide c**.
 - ⟹: d divide a · x_{0} e b · y_{0}, quindi la somma c
 - ⟸: da Bézout d = A · a + B · b, moltiplicando per c/d si ha una soluzione
@@ -430,7 +430,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: se d ∤ c le soluzioni non ci sono proprio: non è questione di cercarle meglio.
 > Vedi anche: Risolvere una diofantea, Identità di Bézout
 
-## Risolvere una diofantea {51}
+## Risolvere una diofantea {26}
 = Si calcola d, si controlla d | c, si scrive Bézout e lo si moltiplica per c/d; tutte le soluzioni sono x = x_{0} + (b/d) · k, y = y_{0} − (a/d) · k.
 - 252x + 198y = 54: d = 18 e 54 = 18 · 3, quindi x_{0} = 4 · 3 = 12, y_{0} = −5 · 3 = −15
 - tutte: x = 12 + 11k, y = −15 − 14k; con k = −1 la più semplice, (1, −1)
@@ -449,7 +449,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 
 # Coprimi e teorema fondamentale
 
-## Numeri coprimi {52}
+## Numeri coprimi {27}
 = a e b, non entrambi nulli, sono **coprimi** se MCD(a, b) = 1: non hanno divisori comuni oltre a ±1.
 - non serve che siano primi: 8 e 9 sono coprimi; anche 3575 e 654
 - per i coprimi Bézout diventa A · a + B · b = 1
@@ -458,7 +458,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: coprimi non vuol dire primi: 8 e 9 lo sono senza essere primi.
 > Vedi anche: Lemma del prodotto coprimo, Identità di Bézout
 
-## Lemma del prodotto coprimo {52}
+## Lemma del prodotto coprimo {27}
 = Se MCD(n, a) = 1 e n | a · b, allora n | b.
 - prova: A · n + B · a = 1, moltiplicato per b dà A · n · b + B · a · b = b, somma di due multipli di n
 - 9 | 4 · 18 = 72 e 9 è coprimo con 4: quindi 9 | 18
@@ -466,7 +466,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: non basta che n non divida a: 6 ∤ 4, ma MCD(6, 4) = 2, e infatti 6 non divide nemmeno 3.
 > Vedi anche: Numeri coprimi, Irriducibile implica primo
 
-## Irriducibile implica primo {52}
+## Irriducibile implica primo {27}
 = Se n è irriducibile, allora è primo; con il cap. 23 si ha **n primo ⟺ n irriducibile**.
 - prova: se n | a · b e n ∤ a, d = MCD(n, a) è 1 oppure |n|; |n| è escluso, quindi d = 1 e per il lemma n | b
 - in ℤ primi e irriducibili sono gli stessi: ±2, ±3, ±5, ±7, ±11, …
@@ -476,7 +476,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: la proprietà sui prodotti è falsa per i riducibili già con due fattori: 6 | 4 · 3.
 > Vedi anche: Irriducibili e primi, Teorema fondamentale dell'aritmetica
 
-## Teorema fondamentale dell'aritmetica {53}
+## Teorema fondamentale dell'aritmetica {28}
 = Ogni n ≠ 0 si scrive in modo unico, a meno dell'ordine, come n = ±p_{1} · … · p_{s}, con p_{i} primi positivi, anche ripetuti.
 - 354 = 2 · 3 · 59; 360 = 2^{3} · 3^{2} · 5; −12 = −(2 · 2 · 3)
 - per ±1 il prodotto è vuoto, s = 0
@@ -484,7 +484,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: l'unicità vale a meno dell'ordine: 2 · 3 · 2 e 2 · 2 · 3 sono la stessa fattorizzazione; e solo con primi positivi, altrimenti 6 = 2 · 3 = (−2) · (−3).
 > Vedi anche: Dimostrazione del teorema fondamentale, Infinità dei primi
 
-## Dimostrazione del teorema fondamentale {53}
+## Dimostrazione del teorema fondamentale {28}
 = **Esistenza**: minimo controesempio, o induzione forte. **Unicità**: un primo di una scrittura divide un fattore dell'altra e quindi gli è uguale.
 - esistenza: il minimo n non fattorizzabile non è primo, quindi n = a · b con 1 < a, b < n, che si fattorizzano: assurdo
 - unicità: p_{1} | q_{1} · … · q_{t}, quindi p_{1} | q_{i}, e q_{i} irriducibile dà p_{1} = q_{i}; si semplifica e si ripete; se avanzano dei q resta 1 = q_{s+1} · … · q_{t}, assurdo
@@ -492,7 +492,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: l'esistenza è la parte facile; il punto cruciale, secondo il docente, è l'unicità.
 > Vedi anche: Teorema fondamentale dell'aritmetica, Irriducibile implica primo
 
-## Infinità dei primi {53}
+## Infinità dei primi {28}
 = **Teorema di Euclide**: i primi sono infiniti; per ogni n c'è un primo più grande di n.
 - dato un insieme finito di primi S = {p_{1}, …, p_{k}}, N = p_{1} · … · p_{k} + 1 ha un fattore primo p
 - se p fosse in S dividerebbe N e il prodotto, quindi la differenza 1: assurdo
@@ -503,7 +503,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 
 # Congruenze e classi resto
 
-## Congruenza modulo n {54}
+## Congruenza modulo n {29}
 = Fissato il **modulo** n, a ≡ b (mod n) se **n divide a − b**: a e b cadono nello stesso punto di un quadrante con n posizioni.
 - orologio: 16 ≡ 4 (mod 12); minuti: 85 ≡ 25 (mod 60)
 - periodo 8: 12 ≡ 4 e −3 ≡ 5 (mod 8), come π^{12} = π^{4} e π^{−3} = π^{5}
@@ -512,7 +512,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: è n che divide la differenza: 7 e 1 non sono congruenti modulo 12, perché 12 ∤ 6, anche se 6 | 12.
 > Vedi anche: Classi resto
 
-## Classi resto {56}
+## Classi resto {30}
 = Per N ≥ 2, la **classe resto** [r]_{N} è l'insieme degli interi che divisi per N danno resto r; stessa classe vuol dire congruenti.
 - [3]_{7} = {…, −18, −11, −4, 3, 10, 17, 24, …}; −4 = (−1) · 7 + 3
 - [0]_{N} = Nℤ, i multipli di N; per N = 2 pari e dispari
@@ -522,7 +522,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: la divisibilità non è simmetrica, la congruenza sì: N resta fisso e la differenza cambia solo segno.
 > Vedi anche: Congruenza modulo n, ℤ_N e rappresentanti
 
-## ℤ_N e rappresentanti {56}
+## ℤ_N e rappresentanti {30}
 = ℤ_{N} = {[0], [1], …, [N − 1]} è l'insieme quoziente: ha N elementi, e ognuno è un insieme infinito di interi.
 - ℤ_{N} ⊆ 𝒫(ℤ): i suoi elementi sono sottoinsiemi di ℤ
 - una classe si nomina con un suo elemento qualunque, il **rappresentante**
@@ -531,7 +531,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: 8 = −3 è falso, [8]_{11} = [−3]_{11} è vero: un numero non è la sua classe.
 > Vedi anche: Classi resto, Somma e prodotto in ℤ_N
 
-## Somma e prodotto in ℤ_N {57}
+## Somma e prodotto in ℤ_N {31}
 = [a] + [b] = [a + b] e [a] · [b] = [a · b]; sono **ben definite**: il risultato non dipende dai rappresentanti.
 - in ℤ_{6}: [4] + [5] = [3], [4] · [5] = [2]
 - prova: a' = a + kN, b' = b + k'N danno a' + b' e a' · b' che differiscono da a + b e a · b per multipli di N
@@ -540,7 +540,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: la buona definizione va dimostrata, non data per scontata: nel cap. 6 una regola simile non definiva una funzione.
 > Vedi anche: Proprietà e tabelle di ℤ_N, ℤ_N e rappresentanti
 
-## Proprietà e tabelle di ℤ_N {57}
+## Proprietà e tabelle di ℤ_N {31}
 = Somma e prodotto in ℤ_{N} ereditano da ℤ associativa, commutativa, neutri [0] e [1], opposto −[a] = [−a] e distributiva.
 - (ℤ_{N}, +) è un gruppo commutativo; in ℤ_{6} l'opposto di [2] è [4]
 - nella tabella della somma ogni riga è la precedente spostata di un posto
@@ -555,7 +555,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: in ℤ_{N} un prodotto può fare zero con fattori non nulli ([2] · [3] = [0] in ℤ_{6}) e non si può semplificare: [3] · [2] = [3] · [4] ma [2] ≠ [4].
 > Vedi anche: Somma e prodotto in ℤ_N, Invertibili e divisori dello zero
 
-## Invertibili e divisori dello zero {58}
+## Invertibili e divisori dello zero {32}
 = [a] è **invertibile** se esiste [b] con [a] · [b] = [1]; [a] ≠ [0] è un **divisore dello zero** se esiste [b] ≠ [0] con [a] · [b] = [0].
 - in ℤ_{5}, [2]^{−1} = [3]; in ℤ_{6}, [2] · [3] = [0]
 - in ℤ_{9}, [3] · [3] = [0]: [a] e [b] possono coincidere
@@ -564,7 +564,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: tra i reali solo lo 0 non ha inverso; in ℤ_{N} anche classi non nulle possono non averlo.
 > Vedi anche: Teorema delle classi invertibili
 
-## Teorema delle classi invertibili {58}
+## Teorema delle classi invertibili {32}
 = Per [a] ≠ [0] in ℤ_{N}: se MCD(a, N) = 1, [a] è invertibile; se MCD(a, N) > 1, [a] è un divisore dello zero.
 - caso 1: a · A + N · B = 1 letto in ℤ_{N} dà [a] · [A] = [1], perché [N] = [0]
 - caso 2: a = d · s, N = d · t con 0 < t < N, quindi [a] · [t] = [s · N] = [0]
@@ -578,7 +578,7 @@ dispari ∘ pari = dispari    dispari ∘ dispari = pari
 ! Trabocchetto: le classi non nulle sono o invertibili o divisori dello zero, mai entrambe e mai nessuna delle due.
 > Vedi anche: Invertibili e divisori dello zero, Inverso con Bézout
 
-## Inverso con Bézout {58}
+## Inverso con Bézout {32}
 = Se MCD(a, N) = 1, si scrive a · A + N · B = 1 con Euclide risalito: [a]^{−1} = [A]; il coefficiente B non serve.
 - con N piccolo basta cercare l'1 nella riga di [a] della tabella; con N grande serve Bézout
 - 1219 · 654 − 223 · 3575 = 1, quindi [654]^{−1} = [1219] in ℤ_{3575}
