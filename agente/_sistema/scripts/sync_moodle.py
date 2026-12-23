@@ -13,7 +13,7 @@ I file finiscono nello specchio _sistema/fonti/_moodle/<sito>/<corso>/<sezione>/
 lo stato (file e annunci già visti) è in _sistema/moodle_sync_stato.json.
 Alla fine stampa un riepilogo e lo scrive in _sistema/moodle_sync_ultimo.md.
 """
-import base64, json, re, sys, time, urllib.parse, urllib.request
+import base64, hashlib, html, json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 AGENTE = Path(__file__).resolve().parents[2]
@@ -114,6 +114,29 @@ def login(nome):
     salva_token(nome, d["token"])
 
 
+def in_chiaro(t):
+    """Testo HTML di Moodle senza marcatori."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t or ""))).strip()
+
+
+def testi_del_corso(s, corso, sezioni):
+    """Testi che non sono file: sommari di sezione, etichette, quiz e resoconti nelle attività «lezione».
+
+    Aggiunta del 23 dic 2026: le registrazioni di Programmazione sono link dentro le etichette e i
+    resoconti di Mate corso B sono attività «lezione», quindi prima non li vedeva nessuno.
+    Restituisce (chiave, sezione, nome, html).
+    """
+    for sez in sezioni:
+        yield f"sez{sez['id']}", sez.get("name", ""), "sommario", sez.get("summary") or ""
+        for mod in sez.get("modules", []):
+            if mod.get("modname") in ("label", "quiz"):
+                yield f"mod{mod['id']}", sez.get("name", ""), f"{mod['modname']} {in_chiaro(mod.get('name'))[:60]}", \
+                    (mod.get("description") or "") or (mod.get("name") or "")
+    if any(m.get("modname") == "lesson" for z in sezioni for m in z.get("modules", [])):
+        for x in s.ws("mod_lesson_get_lessons_by_courses", courseids=[corso["id"]]).get("lessons", []):
+            yield f"lesson{x['id']}", "attività lezione", x.get("name", ""), x.get("intro") or ""
+
+
 def main():
     args = sys.argv[1:]
     if args[:1] == ["--salva-token"]:
@@ -125,6 +148,8 @@ def main():
         sys.exit(f"Nessun token in {TOKENS}: serve fare una volta la procedura del token (vedi skill /moodle).")
     solo_elenco, verifica = "--elenco" in args, "--verifica" in args
     stato = carica(STATO, {"file": {}, "annunci": {}, "link": {}})
+    stato.setdefault("testi", {})
+    testi_nuovi = []
     nuovi, cambiati, grossi, annunci, link_nuovi, errori = [], [], [], [], [], []
 
     for nome, token in tokens.items():
@@ -191,6 +216,24 @@ def main():
                                 if kw not in stato["link"]:
                                     stato["link"][kw] = url
                                     link_nuovi.append(f"[{c['fullname']}] {mod.get('name', '')} (dentro {cont['filename']}): {url}")
+            # testi della pagina (sommari, etichette, quiz, resoconti) e link Webex che contengono
+            try:
+                for chiave, sezione, titolo, corpo in testi_del_corso(s, c, sezioni):
+                    chiaro = in_chiaro(corpo)
+                    if not chiaro:
+                        continue
+                    k = f"{nome}|{chiave}"
+                    impronta = hashlib.md5(chiaro.encode("utf-8")).hexdigest()
+                    if stato["testi"].get(k) != impronta:
+                        stato["testi"][k] = impronta
+                        testi_nuovi.append(f"[{c['fullname']}] {sezione} › {titolo}: {chiaro[:700]}")
+                    for url in dict.fromkeys(re.findall(r'https://unito\.webex\.com/[^"\'<>\s]+', html.unescape(corpo))):
+                        kw = f"{nome}|webex|{url}"
+                        if kw not in stato["link"]:
+                            stato["link"][kw] = url
+                            link_nuovi.append(f"[{c['fullname']}] {sezione} › {titolo}: {url}")
+            except Exception as e:
+                errori.append(f"{nome} testi corso {c['id']}: {e}")
             # annunci e forum
             try:
                 forum = s.ws("mod_forum_get_forums_by_courses", courseids=[c["id"]])
@@ -232,6 +275,9 @@ def main():
     r.append(f"## Annunci e messaggi nuovi: {len(annunci)}")
     for a in annunci:
         r += [f"### [{a['corso']}] {a['titolo']} ({a['data']}, {a['forum']})", a["testo"], ""]
+    if testi_nuovi:
+        r.append(f"## Testi nuovi o cambiati (resoconti, etichette, quiz): {len(testi_nuovi)}")
+        r += [f"- {x}" for x in testi_nuovi]; r.append("")
     if link_nuovi:
         r.append(f"## Link nuovi (es. registrazioni Webex): {len(link_nuovi)}")
         r += [f"- {x}" for x in link_nuovi]; r.append("")
