@@ -12,6 +12,11 @@
 4. Casi a rischio: sezione "Trabocchetto d'Esame" o nota "Come sottolineato a lezione" quando il docente lo ha detto (compare in Algebra e Mate discreta).
 5. Chiusura con il collegamento al capitolo successivo o la motivazione ("Come sottolineato a lezione… serve l'argomento successivo").
 
+## Lunghezza (versione corta, regola fissa)
+- I capitoli nuovi si scrivono già in versione corta, con le regole di `_sistema/RIFACIMENTO.md`: niente ripetizioni né frasi di raccordo, ma nessuna definizione, dimostrazione o trappola persa.
+- **Al massimo 2-3 capitoli per lezione**, circa 1.200-1.500 parole l'uno. Se un argomento sta in un capitolo che esiste già, si aggiunge un blocco lì e non si apre un capitolo nuovo.
+- **Esercizi**: un capitolo di soli esercizi ha il titolo che comincia con «Esercizi svolti…», «Esercizi: …», «Esercizi d'esame…» o «Tutorato N: esercizi…». Il Quaderno lo riconosce dal titolo (`_sistema/scripts/tipo_capitolo.py`), lo mette in fondo sotto la riga «Esercizi» e non lo conta nella percentuale, che riguarda solo la teoria. Prima di aprirne uno nuovo, vedere se gli esercizi stanno in uno che c'è già.
+
 ## Formattazione (bozze per il sito)
 - `# N. Titolo` per il capitolo, `## Sottotitolo` per le sezioni. **grassetto** per i termini chiave, ~corsivo~ (tilde) per i termini presentati e le variabili esplicative: mai `*corsivo*` con un asterisco.
 - Definizioni e risultati con l'etichetta in grassetto all'inizio del paragrafo: `**Definizione.**`, `**Proposizione.**`, `**Teorema (Binet).**`: da lì il Quaderno genera le schede di ripasso.
@@ -29,3 +34,4 @@
 - 5 ott 2026: i capitoli nuovi devono replicare struttura, tono e numerazione dei precedenti; un capitolo per volta; prima l'elenco dei macro-argomenti.
 - 7 ott 2026 (Fondamenti): "meno tutto a bullet point, stile un po' più discorsivo in generale".
 - 19 ott 2026 (regola permanente, tutte le materie): dopo ogni **definizione** scrivere subito una parentesi «In parole povere: …» con la spiegazione molto più comprensibile (1-3 frasi, linguaggio quotidiano, un esempio banale o un'immagine mentale).
+- 23 dic 2026: «mi sembra che stai facendo di nuovo una marea di capitoli»: tenere la versione corta e pochi capitoli per lezione; teoria ed esercizi separati, percentuale solo sulla teoria.

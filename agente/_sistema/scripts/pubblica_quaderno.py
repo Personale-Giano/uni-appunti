@@ -64,9 +64,10 @@ async function mergeAv(d) {
     const rng = l => { if (!l.length) return 'nessuno'; const p = []; let a = l[0]; for (let i = 0; i < l.length; i++) { if (i + 1 === l.length || l[i + 1] !== l[i] + 1) { p.push(a === l[i] ? String(a) : a + '-' + l[i]); a = l[i + 1]; } } return p.join(', '); };
     Object.keys(d.materie).forEach(m => {
       const x = j[inv[m]]; if (!x) return;
-      const el = x.capitoli.map(c => ({ n: c.num, t: c.titolo.replace(/^\s*(?:Capitolo\s+)?\d+\s*[.:]?\s*/, ''), s: c.s, hl: c.hl, tot: c.tot }));
-      const mm = d.materie[m]; mm.capitoli = el.length; mm.studiati = el.filter(c => c.s === 2).length; mm.elenco = el;
-      const done = el.filter(c => c.s === 2).map(c => c.n), part = el.filter(c => c.s === 1).map(c => c.n), todo = el.filter(c => c.s === 0).map(c => c.n);
+      const el = x.capitoli.map(c => ({ n: c.num, t: c.titolo.replace(/^\s*(?:Capitolo\s+)?\d+\s*[.:]?\s*/, ''), s: c.s, hl: c.hl, tot: c.tot, e: c.es ? 1 : 0 })).sort((a, b) => a.n - b.n);
+      const te = el.filter(c => !c.e), es = el.filter(c => c.e);   // l'avanzamento conta solo la teoria
+      const mm = d.materie[m]; mm.capitoli = te.length; mm.studiati = te.filter(c => c.s === 2).length; mm.elenco = el;
+      const done = te.filter(c => c.s === 2).map(c => c.n), part = te.filter(c => c.s === 1).map(c => c.n), todo = te.filter(c => c.s === 0).map(c => c.n);
       mm.prossimo = 'Studiati: ' + rng(done) + '.' + (part.length ? ' In parte: ' + rng(part) + '.' : '') + (todo.length ? ' Da studiare: ' + rng(todo) + '.' : ' Tutto studiato.');
     });
   } catch (e) {}

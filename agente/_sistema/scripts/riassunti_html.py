@@ -5,6 +5,7 @@ Uso: python riassunti_html.py <cartella_uscita> [cartella_contenuti]
 Scrive: <uscita>/riassunti/*.html, <uscita>/riassunti/img/, <uscita>/meta.json
 """
 import hashlib
+from tipo_capitolo import esercizi, teoria_poi_esercizi
 from datetime import datetime
 import html
 import json
@@ -140,7 +141,7 @@ nav.toc a.on{border-left-color:var(--mc)}
 .hero{margin:.2rem 0 2.2rem;padding:1.4rem 1.5rem 1.3rem;background:var(--card);border:1px solid var(--lin);border-left:6px solid var(--mc);border-radius:16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .hero h1{margin:0 0 .2rem;font-size:1.9rem;line-height:1.15;letter-spacing:-.015em;color:var(--mc)}
 .hero p{margin:0;color:var(--mut);font-size:.95rem}
-.hero .map{display:flex;flex-wrap:wrap;gap:5px;margin:1.1rem 0 .3rem}
+.hero .map{display:flex;flex-wrap:wrap;gap:5px;margin:1.1rem 0 .3rem}.hero .map .sep{flex:0 0 100%;border-top:1px solid var(--lin);margin-top:.5rem;padding-top:.5rem;font:600 .8rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--mut)}nav.toc h4.sep{border-top:1px solid var(--lin);margin:.8rem 0 .5rem;padding-top:.8rem}
 .hero .map a{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;color:var(--mut);border:1.5px solid var(--lin);font-variant-numeric:tabular-nums}
 .hero .map a:hover{border-color:var(--mc);color:var(--fg)}
 .hero .map a.st1{border-color:var(--ok);background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 40%,transparent) 50%,transparent 50%);color:var(--fg)}
@@ -366,14 +367,14 @@ function mark(b,ranges){
 function blocchi(){return $$('[data-b]',main).filter(function(b){return b.tagName!=='H3'})}
 function stats(){var o=[];caps.forEach(function(sec){var hl=0;$$('[data-b]',sec).forEach(function(b){var r=EV.b[b.dataset.b];if(r&&r.length)hl++});var num=parseInt(sec.dataset.num,10),man=!isNaN(num)&&EV.man.indexOf(num)>=0;o.push({hl:hl,s:(man||hl>=3)?2:(hl?1:0),man:man,num:num})});return o}
 function refreshUI(){
-  var st=stats(),fatti=0,inz=0;
-  caps.forEach(function(sec,i){var x=st[i];if(x.s===2)fatti++;else if(x.s===1)inz++;
+  var st=stats(),fatti=0,inz=0,nt=0,ne=0,fe=0;
+  caps.forEach(function(sec,i){var x=st[i];if(sec.dataset.es){ne++;if(x.s===2)fe++}else{nt++;if(x.s===2)fatti++;else if(x.s===1)inz++}
     var dot=links[i].querySelector('.st');if(dot){dot.className='st st'+x.s;dot.title=ETI[x.s].toLowerCase()}
     var bd=sec.querySelector('.badge');if(bd){bd.className='badge b'+x.s;bd.innerHTML='<i></i>'+ETI[x.s]}
     var sq=$('.hero .map a[href="#'+sec.id+'"]');if(sq)sq.className='st'+x.s;
     var mb=sec.querySelector('.mkman');if(mb){mb.textContent=x.man?'Studiato a mano ✓ (annulla)':'Segna come studiato';mb.dataset.on=x.man?'1':'0'}
   });
-  var tx=$('#herotxt');if(tx)tx.innerHTML=caps.length+' capitoli &middot; '+fatti+' studiati'+(inz?', '+inz+' iniziati':'')+' &middot; lettura di circa '+tx.dataset.lett;
+  var tx=$('#herotxt');if(tx)tx.innerHTML=nt+' capitoli'+(ne?' di teoria':'')+' &middot; '+fatti+' studiati'+(inz?', '+inz+' iniziati':'')+' &middot; lettura di circa '+tx.dataset.lett+(ne?' &middot; più '+ne+' di esercizi'+(fe?' ('+fe+' fatti)':''):'');
   var nx=-1;for(var k=0;k<caps.length;k++){if(st[k].s!==2){nx=k;break}}
   var act=$('.hero .act');if(act){var c0=caps[0].id;act.innerHTML=nx<0?'<a class="btn" href="#'+c0+'">Ripassa dall&rsquo;inizio</a>':'<a class="btn" href="#'+caps[nx].id+'">'+(isNaN(st[nx].num)?'Continua a leggere':'Continua dal capitolo '+st[nx].num)+'</a><a class="btn ghost" href="#'+c0+'">Dall&rsquo;inizio</a>'}
 }
@@ -468,9 +469,9 @@ fetch('/api/evid?m='+encodeURIComponent(SLUG),{credentials:'same-origin'}).then(
 JS_INDICE = r"""
 fetch('/api/avanzamento',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){
   document.querySelectorAll('.mcard').forEach(function(c){var d=j[c.dataset.slug];if(!d)return;
-    var tot=d.totale,fatti=d.studiati,inz=d.capitoli.filter(function(x){return x.s===1}).length,pct=tot?Math.round(100*fatti/tot):0;
+    var tot=d.totale,fatti=d.studiati,inz=d.capitoli.filter(function(x){return x.s===1&&!x.es}).length,ne=d.capitoli.filter(function(x){return x.es}).length,pct=tot?Math.round(100*fatti/tot):0;
     c.querySelector('.mc-pct').textContent=pct+'%';c.querySelector('.bar i').style.width=pct+'%';
-    c.querySelector('.mc-sub').innerHTML=fatti+' di '+tot+' capitoli studiati'+(inz?' &middot; '+inz+' iniziati':'')+' &middot; circa '+c.dataset.lett+' di lettura';
+    c.querySelector('.mc-sub').innerHTML=fatti+' di '+tot+' capitoli'+(ne?' di teoria':'')+' studiati'+(inz?' &middot; '+inz+' iniziati':'')+' &middot; circa '+c.dataset.lett+' di lettura';
     var nx=null;for(var i=0;i<d.capitoli.length;i++){if(d.capitoli[i].s!==2){nx=d.capitoli[i];break}}
     var mn=c.querySelector('.mc-next'),go=c.querySelector('.mc-go');
     if(nx){mn.innerHTML='Prossimo da studiare: <b>'+(nx.num!=null?'Cap. '+nx.num+' &middot; ':'')+nx.titolo.replace(/^\s*(?:Capitolo\s+)?\d+\s*[.:]?\s*/,'').replace(/</g,'&lt;')+'</b>';go.innerHTML='Continua &rarr;';c.href=c.dataset.slug+'.html#'+nx.id}
@@ -651,7 +652,9 @@ def main(argv):
         if not fj.exists():
             print("manca", fj); continue
         dati = json.loads(fj.read_text(encoding="utf-8"))
-        caps = dati["capitoli"]
+        caps = teoria_poi_esercizi(dati["capitoli"])   # i capitoli di soli esercizi in fondo, sotto una riga a parte
+        teo = [c for c in caps if not esercizi(c)]
+        nes = len(caps) - len(teo)
         # figure: dalla cartella dei contenuti alla pagina
         for c in [{"blocks": dati.get("preambolo", [])}] + caps:
             for b in c["blocks"]:
@@ -664,20 +667,23 @@ def main(argv):
             testi = [testo_semplice(b["h"]) for b in cp["blocks"] if b["t"] in ("p", "li", "pre", "h3", "h4", "h5")]
             cp["min"] = max(1, round(sum(len(x.split()) for x in testi) / PAM))
             cp["tot"] = sum(1 for b in cp["blocks"] if b["t"] in ("p", "li", "pre"))
-        tot_min = sum(cp["min"] for cp in caps)
+        tot_min = sum(cp["min"] for cp in teo)
         # "b": id dei blocchi di testo che esistono ancora: l'avanzamento online conta solo le evidenziazioni su questi
         # (stessa regola di capitoli_sito() nella build: un blocco tolto non deve più contare come studiato)
-        meta[slug] = {"nome": nome, "capitoli": [{"id": cp["id"], "num": cp["num"], "titolo": cp["titolo"], "min": cp["min"], "tot": cp["tot"],
+        meta[slug] = {"nome": nome, "capitoli": [{"id": cp["id"], "num": cp["num"], "titolo": cp["titolo"], "min": cp["min"], "tot": cp["tot"], **({"es": 1} if esercizi(cp) else {}),
                                                   "b": [b["b"] for b in cp["blocks"] if b["t"] in ("p", "li", "pre")]} for cp in caps]}
         voci, quadr = [], []
         for i, cp in enumerate(caps):
             n = cp["num"]
+            if nes and i == len(teo):
+                voci.append('<h4 class="sep">Esercizi</h4>')
+                quadr.append('<span class="sep">Esercizi</span>')
             voci.append(f'<a href="#{cp["id"]}" data-cap="{i}" data-t="{html.escape(cp["titolo"], quote=True)}">'
                         f'<span class="num">{n if n is not None else ""}</span><span class="ttl">{html.escape(breve(cp["titolo"]))}</span>'
                         f'<span class="st st0" title="da studiare"></span></a>')
             quadr.append(f'<a class="st0" href="#{cp["id"]}" title="{html.escape(cp["titolo"], quote=True)}">{n if n is not None else i + 1}</a>')
         hero = (f'<div class="hero"><h1>{html.escape(nome)}</h1>'
-                f'<p id="herotxt" data-lett="{durata(tot_min)}">{len(caps)} capitoli &middot; lettura di circa {durata(tot_min)}</p>'
+                f'<p id="herotxt" data-lett="{durata(tot_min)}">{len(teo)} capitoli{" di teoria" if nes else ""} &middot; lettura di circa {durata(tot_min)}{f" &middot; più {nes} di esercizi" if nes else ""}</p>'
                 f'<div class="map" role="navigation" aria-label="Mappa dei capitoli">{"".join(quadr)}</div>'
                 f'<div class="leg">Pieno = studiato &middot; a metà = iniziato &middot; vuoto = da studiare</div>'
                 f'<div class="act"><a class="btn" href="#{caps[0]["id"]}">Dall&rsquo;inizio</a></div></div>')
@@ -696,7 +702,7 @@ def main(argv):
             titolo = (f'<h2 id="{cp["id"]}-t">{html.escape(cp["titolo"])}'
                       f'<a class="ha" href="#{cp["id"]}" aria-label="Copia il link a questa sezione"></a></h2>')
             meta_cap = f'<div class="capmeta"><span class="badge b0"><i></i>Da studiare</span><span>{cp["min"]} min di lettura</span></div>'
-            sezioni.append(f'<section class="cap" id="{cp["id"]}" data-num="{cp["num"] if cp["num"] is not None else ""}">'
+            sezioni.append(f'<section class="cap" id="{cp["id"]}" data-num="{cp["num"] if cp["num"] is not None else ""}"{" data-es=1" if esercizi(cp) else ""}>'
                            f'{titolo}{meta_cap}{render_blocchi(cp["blocks"])}{nav}</section>')
         top = ('<header class="top"><div class="top-in">'
                + indietro +
@@ -714,7 +720,7 @@ def main(argv):
                '</div><div id="prog"></div></header>')
         cl, cd = colori[slug]
         corpo = (f'<body data-slug="{slug}" data-nome="{html.escape(nome, quote=True)}" style="--mcl:{cl};--mcd:{cd}"><a class="skip" href="#main">Vai al contenuto</a>{top}'
-                 f'<div class="wrap"><nav class="toc"><h4>Capitoli</h4>{"".join(voci)}</nav>'
+                 f'<div class="wrap"><nav class="toc"><h4>{"Teoria" if nes else "Capitoli"}</h4>{"".join(voci)}</nav>'
                  f'<main id="main">{hero}{render_blocchi(dati.get("preambolo", []))}{"".join(sezioni)}</main><aside class="rail"></aside></div>'
                  '<div id="evbar" hidden role="toolbar" aria-label="Testo selezionato"><button id="evadd" type="button" hidden>' + IC_PENNA + 'Evidenzia</button>'
                  '<button id="evdel" type="button" hidden>' + IC_GOMMA + 'Togli</button>'
@@ -729,7 +735,7 @@ def main(argv):
         if ts:
             pag = studio(pag)
         (base / f"{slug}.html").write_text(pag, encoding="utf-8")
-        schede.append((slug, nome, len(caps), nfig, tot_min))
+        schede.append((slug, nome, len(teo), nfig, tot_min))
         print(f"{nome}: {len(caps)} capitoli, {nfig} figure")
     (dest / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     cards = ""

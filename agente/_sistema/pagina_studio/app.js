@@ -396,7 +396,8 @@ function renderMaterie() {
     const el = (x.elenco || []).slice().sort((a, b) => a.n - b.n);
     const one = (c, k) => `<button class="sq s${c.s}" style="--k:${k}" data-t="${esc(c.t)}" data-n="${c.n}" data-s="${c.s}" title="Cap. ${c.n}: ${esc(c.t)}" aria-label="Capitolo ${c.n}, ${c.s === 2 ? 'studiato' : (c.s === 1 ? 'studiato in parte' : 'da studiare')}: ${esc(c.t)}">${c.s === 2 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>' : c.n}</button>`;
     // capitoli studiati consecutivi (3 o più) raccolti in un'unica etichetta che si apre al tocco
-    let sq = '', k = 0;
+    // prima la teoria (è quella che conta nella percentuale), poi, sotto una riga, i capitoli di soli esercizi
+    const riga = el => { let sq = '', k = 0;
     while (k < el.length) {
       let j = k;
       while (j < el.length && el[j].s === 2 && (j === k || el[j].n === el[j - 1].n + 1)) j++;
@@ -404,10 +405,13 @@ function renderMaterie() {
         sq += `<button class="sq-run" aria-expanded="false" title="Capitoli ${el[k].n}–${el[j - 1].n} studiati: tocca per aprirli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>${el[k].n}–${el[j - 1].n}</button><span class="run-items">${el.slice(k, j).map((c, t) => one(c, k + t)).join('')}</span>`;
         k = j;
       } else { sq += one(el[k], k); k++; }
-    }
-    const lst = el.map(c => `<li class="s${c.s}"><i></i><span>${c.n}. ${esc(c.t)}</span></li>`).join('');
+    } return sq; };
+    const te = el.filter(c => !c.e), es = el.filter(c => c.e);
+    const sq = riga(te) + (es.length ? `<span class="sq-sep">Esercizi</span>${riga(es)}` : '');
+    const voci = l => l.map(c => `<li class="s${c.s}"><i></i><span>${c.n}. ${esc(c.t)}</span></li>`).join('');
+    const lst = voci(te) + (es.length ? `<li class="li-sep">Esercizi</li>${voci(es)}` : '');
     return `<article class="subj ${openSet.has(m) ? 'open' : ''}" data-m="${esc(m)}" style="--c:var(--s${i % 4})">
-      <button class="subj-head" aria-expanded="${openSet.has(m)}">${ring(pct, 56, 6, { cls: 'sm' + (pct >= 1 ? ' ok' : ''), label: p + '% studiato', center: `<b>${p}%</b>` })}<span><span class="nm">${esc(m)}</span><br><span class="sub">${x.studiati} di ${x.capitoli} capitoli studiati</span></span>${IC.chev}</button>
+      <button class="subj-head" aria-expanded="${openSet.has(m)}">${ring(pct, 56, 6, { cls: 'sm' + (pct >= 1 ? ' ok' : ''), label: p + '% studiato', center: `<b>${p}%</b>` })}<span><span class="nm">${esc(m)}</span><br><span class="sub">${x.studiati} di ${x.capitoli} capitoli${es.length ? ' di teoria' : ''} studiati</span></span>${IC.chev}</button>
       <div class="squares" role="group" aria-label="Capitoli: verde studiato, arancio in parte">${sq}</div>
       <div class="sq-label" aria-live="polite">Tocca un quadratino per vedere il capitolo.</div>
       <div class="fold subj-more ${openSet.has(m) ? 'open' : ''}"><div class="fold-in"><div class="meta"><span><strong>Lezioni nei riassunti:</strong> ${esc(x.lezioni)}</span><span>${esc(x.prossimo)}</span></div><ol>${lst}</ol></div></div>

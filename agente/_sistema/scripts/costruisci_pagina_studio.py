@@ -23,6 +23,7 @@ UNI = BASE.parent.parent                                # cartella UNI
 PAG = BASE / "pagina_studio"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from anki_build import parse_cards  # noqa: E402
+from tipo_capitolo import esercizi  # noqa: E402
 
 # Percorsi dei Word: accetta sia i file sciolti in UNI\ sia le vecchie sottocartelle.
 WORD = {
@@ -369,9 +370,10 @@ def avanzamento():
             texts[mat] = text
             manuali = set((_manuale().get(mat) or []))   # capitoli che Emanuele ha chiesto di segnare come studiati senza evidenziarli
         res = [(n, t, 2 if n in manuali else s, hl, tot) for n, t, s, hl, tot in res]
-        done = [n for n, _, s, *_ in res if s == 2]
-        part = [n for n, _, s, *_ in res if s == 1]
-        todo = [n for n, _, s, *_ in res if s == 0]
+        teo = [r for r in res if not esercizi({"titolo": f"{r[0]}. {r[1]}"})]   # l'avanzamento conta solo la teoria
+        done = [n for n, _, s, *_ in teo if s == 2]
+        part = [n for n, _, s, *_ in teo if s == 1]
+        todo = [n for n, _, s, *_ in teo if s == 0]
         def rng(l):
             if not l:
                 return "nessuno"
@@ -382,8 +384,8 @@ def avanzamento():
                     a = l[i + 1] if i + 1 < len(l) else None
             return ", ".join(parts)
         nota = f"Studiati: {rng(done)}." + (f" In parte: {rng(part)}." if part else "") + (f" Da studiare: {rng(todo)}." if todo else " Tutto studiato.")
-        out[mat] = dict(capitoli=len(res), studiati=len(done), lezioni=f"{len(res)} capitoli (ultimo: {res[-1][0]}. {res[-1][1]})" if res else "nessun capitolo", prossimo=nota,
-                        elenco=[dict(n=n, t=t, s=s, hl=hl, tot=tot) for n, t, s, hl, tot in res])
+        out[mat] = dict(capitoli=len(teo), studiati=len(done), lezioni=f"{len(res)} capitoli (ultimo: {res[-1][0]}. {res[-1][1]})" if res else "nessun capitolo", prossimo=nota,
+                        elenco=[dict(n=n, t=t, s=s, hl=hl, tot=tot, e=int(esercizi({"titolo": f"{n}. {t}"}))) for n, t, s, hl, tot in res])
     lab = capitoli_sito("laboratorio", evid, man_sito)   # il laboratorio fa parte di ciò che è stato trattato per Programmazione
     if lab is not None and "Programmazione" in texts:
         texts["Programmazione"] += "\n" + lab[1]
