@@ -201,6 +201,11 @@ select.tb.mats{height:36px;max-width:13rem;border-radius:10px;font-weight:700;co
 /* ---- riquadro "In parole povere", link alle sezioni, torna su ---- */
 main p.pp{margin:1.1rem 0;padding:.85rem 1rem .9rem;border-radius:12px;background:var(--cod);background:color-mix(in srgb,var(--ok) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 30%,var(--lin));border-left:4px solid var(--ok)}
 main p.pp::before{content:"In parole povere";display:block;font:700 11px/1 system-ui,-apple-system,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ok);margin-bottom:.45rem}
+main .imp{--ic:#b45309;margin:1.6rem 0;padding:.9rem 1.1rem 1rem;border-radius:14px;border:1px solid var(--lin);border-left:6px solid var(--ic);background:var(--card);background:color-mix(in srgb,var(--ic) 9%,var(--card));border-color:color-mix(in srgb,var(--ic) 38%,var(--lin));border-left-color:var(--ic)}
+main .imp-libro{--ic:#2563eb}main .imp-libro>h3,main .imp-libro>h4{color:var(--acc)}
+main .imp-t{display:inline-block;font:750 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;color:#fff;background:var(--ic);border-radius:999px;padding:.36rem .75rem;margin:0 0 .2rem}
+main .imp>h3,main .imp>h4{margin-top:.9rem}main .imp>:last-child{margin-bottom:0}
+aside.rail a.imp-l::after{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#d97706;margin-left:.4rem;vertical-align:middle}aside.rail a.imp-b::after{background:#3b82f6}
 main h2,main h3,main h4,main h5{position:relative}
 .ha{position:absolute;left:-1.7rem;top:0;opacity:0;font:600 .9rem system-ui,sans-serif;text-decoration:none;color:var(--mut);padding:.1rem .35rem;border-radius:6px}.ha::before{content:"#"}
 main h2:hover .ha,main h3:hover .ha,main h4:hover .ha,main h5:hover .ha,.ha:focus{opacity:1}.ha:hover{color:var(--mc);background:var(--cod)}
@@ -212,6 +217,7 @@ main h2:hover .ha,main h3:hover .ha,main h4:hover .ha,main h5:hover .ha,.ha:focu
 #ctrls .segm button{flex:1;height:46px}#ctrls .sw-btn{justify-content:flex-start;gap:.7rem}
 #theme .lbl{display:inline}#ctrls select.tb.mats{height:48px;max-width:none}
 main p.pp{padding:.8rem .9rem .85rem}
+main .imp{padding:.8rem .8rem .9rem;margin-left:-.35rem;margin-right:-.35rem}
 }
 
 /* ---- evidenziazione dal sito (amministratore) ---- */
@@ -264,7 +270,7 @@ $('#mats').addEventListener('change',function(e){if(e.target.value&&e.target.val
 var q=$('#q'),links=$$('a[data-cap]',toc),active=-1,hs=[],railLinks=[],ticking=false,cur=$('#cur'),prog=$('#prog'),mc=$('#mcap'),mp=$('#mprev'),mn=$('#mnext'),ctrls=$('#ctrls'),scrim=$('#scrim');
 function buildRail(i){
   rail.innerHTML='<h4>In questo capitolo</h4>';hs=$$('h3,h4,h5',caps[i]);railLinks=[];
-  hs.forEach(function(h){var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;if(h.tagName==='H4')a.className='sub';if(h.tagName==='H5')a.className='sub sub2';rail.appendChild(a);railLinks.push(a)});
+  hs.forEach(function(h){var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;if(h.tagName==='H4')a.className='sub';if(h.tagName==='H5')a.className='sub sub2';if(h.closest('.imp'))a.classList.add('imp-l');if(h.closest('.imp-libro'))a.classList.add('imp-b');rail.appendChild(a);railLinks.push(a)});
   if(!hs.length)rail.innerHTML='';
 }
 function update(){
@@ -554,6 +560,10 @@ def controlla_html(b):
             sys.exit(f"HTML non ammesso nel blocco {b.get('b')}: <{nome}{attr}> (ammessi: {', '.join(sorted(TAG_AMMESSI))}, senza attributi)")
 
 
+# Parti evidenziate di un capitolo (":::prof" e ":::libro" nella bozza): etichetta mostrata sopra il riquadro
+EVIDENZE = {"prof": "Importante: il prof ci si &egrave; soffermato", "esame": "Importante: il prof ha detto che va saputo", "libro": "Importante: centrale nel libro"}
+
+
 def render_blocchi(blocchi):
     """Blocchi del contenuto -> HTML. Ogni blocco di testo ha data-b (id stabile), a cui si agganciano le evidenziazioni."""
     out, lista = [], []
@@ -562,9 +572,18 @@ def render_blocchi(blocchi):
         while lista:
             out.append(f"</li></{lista.pop()[0]}>")
 
+    evid = None  # parte evidenziata aperta (tipo, numero): blocchi vicini della stessa parte stanno in un solo riquadro
     for b in blocchi:
         t = b["t"]
         controlla_html(b)
+        ev = (b["imp"], b.get("impn")) if b.get("imp") in EVIDENZE else None
+        if ev != evid:
+            chiudi_liste()
+            if evid:
+                out.append("</div>")
+            if ev:
+                out.append(f'<div class="imp imp-{ev[0]}"><div class="imp-t">{EVIDENZE[ev[0]]}</div>')
+            evid = ev
         if t == "li":
             il, kind = b.get("l", 0), b.get("k", "ul")
             while lista and lista[-1][1] > il:
@@ -593,6 +612,8 @@ def render_blocchi(blocchi):
         elif t == "tab":
             out.append(b["h"])
     chiudi_liste()
+    if evid:
+        out.append("</div>")
     return "".join(out)
 
 

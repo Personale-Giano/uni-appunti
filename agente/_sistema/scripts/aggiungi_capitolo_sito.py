@@ -13,6 +13,9 @@ Sintassi della bozza (la stessa di prima):
     **grassetto**   ~corsivo~   `codice`   ^{apice}   _{pedice}   (\* = * letterale, \~ = ~ letterale)
     ```  blocchi di codice  ```
     ![didascalia](figure/percorso.png|larghezza_cm)     (percorso relativo a _sistema/)
+    :::prof  ...  :::     parte evidenziata «Il prof ci si è soffermato» (può contenere titoli, elenchi, figure)
+    :::esame ...  :::     parte evidenziata «Il prof ha detto che va saputo» (non spiegato in aula)
+    :::libro ...  :::     parte evidenziata «Centrale nel libro»
     Il corsivo vuole la tilde attaccata al testo (~parola~); una tilde isolata resta un carattere.
     Dentro `codice` i marcatori non valgono. *asterischi singoli* NON sono corsivo: il controllo li blocca.
 Prima di scrivere la bozza passa da lint_bozza.py (si scavalca con --forza); il testo convertito si vede con --anteprima.
@@ -76,6 +79,7 @@ def parti_da_testo(riga):
     return parts
 
 
+EVIDENZE = ("prof", "esame", "libro")  # parti evidenziate del capitolo (stile ed etichetta in riassunti_html.py)
 CONT = "contenuti"  # cartella dei contenuti nel repo; con --spazio diventa spazi_contenuti/<nome>
 
 
@@ -110,6 +114,7 @@ def figura(percorso, larg_cm, repo, prova=False):
 def blocchi_da_bozza(src, repo, cap_id, prova=False):
     out, n = [], 0
     in_code, codice = False, []
+    imp, n_imp = None, 0  # parte evidenziata aperta: (tipo, primo blocco)
 
     def nuovo():
         nonlocal n
@@ -129,6 +134,21 @@ def blocchi_da_bozza(src, repo, cap_id, prova=False):
             codice.append(raw.rstrip(chr(10)))
             continue
         if not riga.strip():
+            continue
+        if riga.strip().startswith(":::"):
+            tipo = riga.strip()[3:].strip().lower()
+            if tipo:
+                if tipo not in EVIDENZE:
+                    sys.exit(f"Parte evidenziata sconosciuta: :::{tipo} (ammesse: {', '.join(EVIDENZE)})")
+                if imp:
+                    sys.exit(f"Parte evidenziata aperta dentro un'altra: :::{tipo} (manca un ::: prima)")
+                imp, n_imp = (tipo, len(out)), n_imp + 1
+            else:
+                if not imp:
+                    sys.exit("::: di chiusura senza una parte evidenziata aperta")
+                for b in out[imp[1]:]:
+                    b["imp"], b["impn"] = imp[0], n_imp
+                imp = None
             continue
         m = re.match(r"^!\[(.*?)\]\((.+?)\)\s*$", riga.strip())
         if m:
@@ -158,6 +178,8 @@ def blocchi_da_bozza(src, repo, cap_id, prova=False):
             out.append(blk)
     if in_code:
         sys.exit("Blocco di codice ``` non chiuso in fondo alla bozza: il codice andrebbe perso")
+    if imp:
+        sys.exit(f"Parte evidenziata :::{imp[0]} non chiusa in fondo alla bozza")
     return titolo, out
 
 
@@ -234,7 +256,7 @@ def main():
         import html as _h
         for b in blocks:
             if "h" in b:
-                print(f"[{b['b']} {b['t']}] " + _h.unescape(re.sub(r"<[^>]+>", "", b["h"])))
+                print(f"[{b['b']} {b['t']}{' ' + b['imp'].upper() if b.get('imp') else ''}] " + _h.unescape(re.sub(r"<[^>]+>", "", b["h"])))
             else:
                 print(f"[figura] {b.get('cap', '')}")
         return
