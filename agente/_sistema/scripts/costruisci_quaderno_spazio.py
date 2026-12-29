@@ -1,7 +1,7 @@
 """Dati della homepage (Quaderno di ripasso: Oggi, Quiz, Domande, Schede) di uno spazio separato.
 
 Legge da spazi_contenuti/<nome>/:
-  spazio.json                      materie dello spazio
+  spazio.json                      materie dello spazio; "gruppo" (es. "Libri") le raccoglie sotto un titolo a parte, in fondo all'elenco
   <slug>.json                      riassunti (capitoli e blocchi): da qui schede, domande aperte, avanzamento
   quiz/<slug>_capNN.md             quiz a scelta multipla (formato in ISTRUZIONI_QUIZ.md)
 Scrive <uscita>/data.json nello stesso formato del Quaderno principale (costruisci_pagina_studio.py), così la stessa app lo legge.
@@ -139,6 +139,8 @@ def main():
         materie[mat] = dict(capitoli=len(el), studiati=0, elenco=el,
                             lezioni=f"{len(el)} capitoli" if el else "riassunti in preparazione",
                             prossimo=("Da studiare: " + (f"{el[0]['n']}-{el[-1]['n']}" if len(el) > 1 else str(el[0]["n"])) + ".") if el else "I riassunti arrivano appena c'è il materiale.")
+        if mt.get("gruppo"):
+            materie[mat]["gruppo"] = mt["gruppo"]
         for c in caps:
             t = tema(c)
             tag_tema[f"{slug}:cap{c['num']}"] = t

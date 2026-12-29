@@ -614,3 +614,6 @@ details[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
 .ov { display: inline-block; border-top: 1.5px solid currentColor; line-height: 1.05; padding: 0 .08em; }
 
 .sub-sw { max-width: 22rem; margin: 0 auto 14px; }
+
+/* titolo di un gruppo di materie (es. «Libri») */
+.subj-gruppo{grid-column:1/-1;margin:14px 0 0;font:700 1.15rem var(--font-display,var(--font-body))}

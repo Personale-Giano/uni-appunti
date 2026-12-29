@@ -463,7 +463,9 @@ function renderMaterie() {
     const sq = riga(te) + (es.length ? `<span class="sq-sep">Esercizi</span>${riga(es)}` : '');
     const voci = l => l.map(c => `<li class="s${c.s}"><i></i><span>${vn(c)}. ${esc(c.t)}</span></li>`).join('');
     const lst = voci(te) + (es.length ? `<li class="li-sep">Esercizi</li>${voci(es)}` : '');
-    return `<article class="subj ${openSet.has(m) ? 'open' : ''}" data-m="${esc(m)}" style="--c:var(--s${i % 4})">
+    // materie raccolte sotto un titolo (negli spazi: "gruppo" in spazio.json, es. «Libri»)
+    const g = x.gruppo || '', sep = g && g !== ((DATA.materie[mats[i - 1]] || {}).gruppo || '') ? `<h3 class="subj-gruppo">${esc(g)}</h3>` : '';
+    return `${sep}<article class="subj ${openSet.has(m) ? 'open' : ''}" data-m="${esc(m)}" style="--c:var(--s${i % 4})">
       <button class="subj-head" aria-expanded="${openSet.has(m)}">${ring(pct, 56, 6, { cls: 'sm' + (pct >= 1 ? ' ok' : ''), label: p + '% studiato', center: `<b>${p}%</b>` })}<span><span class="nm">${esc(m)}</span><br><span class="sub">${x.studiati} di ${x.capitoli} capitoli${es.length ? ' di teoria' : ''} studiati</span></span>${IC.chev}</button>
       <div class="squares" role="group" aria-label="Capitoli: verde studiato, arancio in parte">${sq}</div>
       <div class="sq-label" aria-live="polite">Tocca un quadratino per vedere il capitolo.</div>

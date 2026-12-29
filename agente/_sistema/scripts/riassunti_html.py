@@ -8,6 +8,7 @@ import hashlib
 from tipo_capitolo import Numeri, esercizi, numeri_del_sito, teoria_poi_esercizi, titolo_mostrato, traduci_rimandi
 from datetime import datetime
 import html
+from itertools import groupby
 import json
 import shutil
 import re
@@ -160,7 +161,7 @@ nav.toc a.on{border-left-color:var(--mc)}
 /* indice delle materie */
 .idx{max-width:62rem;margin:0 auto;padding:2rem 1rem 4rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .idx h1{font-size:2rem;letter-spacing:-.02em;margin:.2rem 0 .2rem}.idx .lead{color:var(--mut);margin:0 0 1.4rem}
-.idx .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem}
+.idx .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem}.idx .gruppo{grid-column:1/-1;font-size:1.3rem;margin:.9rem 0 0;border:0;padding:0}
 .idx a.mcard{display:flex;flex-direction:column;gap:.5rem;background:var(--card);border:1px solid var(--lin);border-top:5px solid var(--mc);border-radius:16px;padding:1.1rem 1.2rem 1rem;text-decoration:none;color:var(--fg);box-shadow:0 1px 0 #0001;transition:transform .15s,box-shadow .15s,border-color .15s}
 .idx a.mcard:hover{transform:translateY(-2px);box-shadow:0 10px 26px -12px #0006;border-color:var(--mc)}
 .idx .foot{margin:2rem 0 0;color:var(--mut);font-size:13px;line-height:1.6}.idx kbd{font:12px/1 ui-monospace,Consolas,monospace;border:1px solid var(--lin);border-bottom-width:2px;border-radius:5px;padding:.1rem .35rem;background:var(--card)}
@@ -647,7 +648,12 @@ def main(argv):
     else:
         materie, colori = MATERIE, COLORI
         indietro = '<a class="back" href="../" aria-label="Torna al Quaderno">&larr; Quaderno</a>'
-    opzioni = "".join(f'<option value="{s}.html">{html.escape(n)}</option>' for s, n, _f, _k in materie)
+    # "gruppo" in spazio.json (es. "Libri"): quelle materie stanno sotto un titolo a parte, nell'indice e nel menu
+    gruppo = {m["slug"]: m.get("gruppo", "") for m in (spazio or {}).get("materie", [])}
+    opzioni = ""
+    for g, el in groupby(materie, key=lambda m: gruppo.get(m[0], "")):
+        voci_g = "".join(f'<option value="{s}.html">{html.escape(n)}</option>' for s, n, _f, _k in el)
+        opzioni += f'<optgroup label="{html.escape(g, quote=True)}">{voci_g}</optgroup>' if g else voci_g
     meta, schede = {}, []
     for slug, nome, _f, _k in materie:
         fj = cont / f"{slug}.json"
@@ -749,9 +755,13 @@ def main(argv):
         schede.append((slug, nome, len(teo), nfig, tot_min))
         print(f"{nome}: {len(caps)} capitoli, {nfig} figure")
     (dest / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    cards = ""
+    cards, g_prima = "", ""
     for s, n, k, _m, tmin in schede:
         cl, cd = colori[s]
+        g = gruppo.get(s, "")
+        if g and g != g_prima:
+            cards += f'<h2 class="gruppo">{html.escape(g)}</h2>'
+        g_prima = g
         cards += (f'<a class="mcard" href="{s}.html" data-slug="{s}" data-lett="{durata(tmin)}" style="--mcl:{cl};--mcd:{cd}">'
                   f'<div class="mc-top"><span class="mc-nm">{html.escape(n)}</span><span class="mc-pct">&nbsp;</span></div>'
                   f'<div class="bar"><i style="width:0%"></i></div>'
