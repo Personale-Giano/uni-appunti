@@ -37,9 +37,9 @@ ESAMI = {"Matematica discreta": "2027-01-19", "Fondamenti Info": "2027-01-29", "
 # Materie rimandate: nota al posto della data nella scheda Esami
 ESAMI_NOTA = {"Algebra lineare": "rimandato a giugno: data non ancora uscita"}
 # Tutti gli appelli della sessione invernale (bacheca Esse3 = MyUniTo, controllata il 10 dic 2026; copia in tutor/stato/scadenze.md).
-# m = materia come in MATERIE, d = data, h = ora, i = iscrizioni (da, a), dove, nota
+# m = materia come in MATERIE, d = data, h = ora, i = iscrizioni (da, a), dove, nota; iscritto = giorno dell'iscrizione fatta (senza, la pagina ricorda di iscriversi)
 APPELLI = [
-    {"m": "Matematica discreta", "d": "2027-01-19", "h": "14:00", "i": ["2026-12-30", "2027-01-12"], "dove": "aule A, B, C, D, F", "nota": "MDAG, parte di Matematica discreta"},
+    {"m": "Matematica discreta", "d": "2027-01-19", "h": "14:00", "i": ["2026-12-30", "2027-01-12"], "iscritto": "2026-12-30", "dove": "aule A, B, C, D, F", "nota": "MDAG, parte di Matematica discreta"},
     {"m": "Algebra lineare", "d": "2027-01-22", "h": "14:00", "i": ["2027-01-02", "2027-01-15"], "dove": "aule A, B, C, D, F", "nota": "MDAG, parte di Geometria"},
     {"m": "Programmazione", "d": "2027-01-25", "h": "9:00", "i": ["2027-01-05", "2027-01-18"], "dove": "laboratori Turing, Dijkstra, Von Neumann", "nota": "al computer"},
     {"m": "Fondamenti Info", "d": "2027-01-29", "h": "9:00", "i": ["2027-01-09", "2027-01-22"], "dove": "laboratori Turing, Dijkstra, Von Neumann", "nota": "su Moodle, al computer"},

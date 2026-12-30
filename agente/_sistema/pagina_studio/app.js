@@ -360,6 +360,7 @@ const GG = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'], MM = ['gen', 'feb'
 const brevD = s => { const x = parseD(s); return `${GG[x.getDay()]} ${x.getDate()} ${MM[x.getMonth()]}`; };
 function iscrizione(a) { // stato delle iscrizioni su MyUniTo rispetto a oggi
   const da = daysTo(a.i[0]), fine = daysTo(a.i[1]);
+  if (a.iscritto) return { st: 'aperta', txt: '✓ iscritto' };
   if (fine < 0) return { st: 'chiusa', txt: 'iscrizioni chiuse' };
   if (da > 0) return { st: 'presto', txt: `iscrizioni dal ${brevD(a.i[0])} al ${brevD(a.i[1])}` };
   return { st: fine <= 3 ? 'urgente' : 'aperta', txt: fine === 0 ? 'iscriviti oggi: ultimo giorno' : `iscriviti entro ${brevD(a.i[1])}` };
@@ -412,7 +413,7 @@ function renderCalendario() {
   let posto = 5; // si mostrano i primi 5: un elenco lungo scoraggia e basta
   const primi = arretrati.map(x => { const l = x.cap.slice(0, posto); posto -= l.length; return l.length ? righe(x, l) : ''; }).join('');
   if (nArr) o += `<p class="cal-nota"><b>Da recuperare: ${nArr} ${nArr === 1 ? 'capitolo' : 'capitoli'}</b> dei giorni passati${nArr > 5 ? ': parti da questi 5' : ''}.</p>` + primi;
-  scelti.forEach(a => { const da = daysTo(a.i[0]), fine = daysTo(a.i[1]); if (da <= 0 && fine >= 0) o += `<p class="cal-nota isc">${esc(a.m)}: ${iscrizione(a).txt} su MyUniTo (se non l'hai già fatto).</p>`; });
+  scelti.forEach(a => { const da = daysTo(a.i[0]), fine = daysTo(a.i[1]); if (!a.iscritto && da <= 0 && fine >= 0) o += `<p class="cal-nota isc">${esc(a.m)}: ${iscrizione(a).txt} su MyUniTo. Prima va compilato il questionario EduMeter della materia.</p>`; });
   if (prox) o += `<p class="cal-nota"><b>${liberi ? `Poi ${liberi === 1 ? 'un giorno libero' : liberi + ' giorni liberi'} e si riprende ${brevD(prox.d)}` : 'Poi, ' + brevD(prox.d)}:</b> ${cosa(prox)}${prox.min ? `, circa ${ore(prox.min)}` : ''}</p>`;
   // elenco completo, diviso in fasi: cambia la fase quando cambia la materia o si passa dallo studio al ripasso
   let fase = '', el = '';
@@ -421,7 +422,7 @@ function renderCalendario() {
     if (f && f !== fase) { fase = f; el += `</ul><h3 class="cal-f" style="${col(x.m)}">${esc(f)}</h3><ul class="cal-giorni">`; }
     const k = x.k === 'studio' ? x.cap.filter(c => fatto(x, c)).length : 0, tutti = x.k === 'studio' && k === x.cap.length;
     const st = x.k !== 'studio' ? '' : (tutti ? '<span class="st ok">fatto</span>' : (x.d < today ? `<span class="st no">${k} di ${x.cap.length} fatti</span>` : `<span class="st">${ore(x.min)}</span>`));
-    const isc = scelti.filter(a => a.i[0] === x.d).map(a => `<br><b>Aprono le iscrizioni: ${esc(a.m)}</b>`).join('');
+    const isc = scelti.filter(a => a.i[0] === x.d).map(a => `<br><b>${a.iscritto ? '✓ Iscritto all\'esame' : 'Aprono le iscrizioni'}: ${esc(a.m)}</b>`).join('');
     el += `<li class="cal-g ${x.k}${x.d < today ? ' passato' : ''}${x.d === today ? ' ora' : ''}" style="${col(x.m)}"${x.d === today ? ' aria-current="date"' : ''}><span class="gg">${brevD(x.d)}</span><span class="cosa">${cosa(x, true)}${isc}</span>${st}</li>`;
   });
   box.innerHTML = `<div class="cal-h"><h2 id="h-cal">Piano di studio</h2><p class="muted">${ok} di ${tot} capitoli del piano fatti</p></div>
