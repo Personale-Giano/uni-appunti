@@ -375,9 +375,14 @@ function renderAppelli() {
     const scelto = examOf(a.m) === a.d, left = daysTo(a.d), isc = iscrizione(a), i = mats.indexOf(a.m);
     return `<li class="ap${scelto ? ' scelto' : ''}${left < 0 ? ' passato' : ''}" style="--c:var(--s${(i < 0 ? 0 : i) % 4})">
       <span class="ap-d">${brevD(a.d)}<small>${esc(a.h)}</small></span>
-      <span class="ap-m"><span><b>${esc(a.m)}</b>${scelto ? ' <span class="pill">il tuo appello</span>' : ''}</span><small>${esc(a.nota)} · ${esc(a.dove)}</small></span>
+      <span class="ap-m"><span><b>${esc(a.m)}</b>${scelto ? ' <span class="pill">il tuo appello</span>' : (a.tag ? ` <span class="pill">${esc(a.tag)}</span>` : '')}</span><small>${esc(a.nota)} · ${esc(a.dove)}</small></span>
       <span class="ap-i isc ${isc.st}">${left < 0 ? 'passato' : isc.txt}</span></li>`;
   }).join('');
+  // negli spazi (esami.json) l'introduzione è diversa e sotto l'elenco c'è la guida: dove, quando e come iscriversi
+  const g = DATA.appelliGuida, mt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  if (!g) return;
+  $('#appelli-intro').innerHTML = mt(g.intro);
+  $('#appelli-guida').innerHTML = g.parti.map(p => `<h3>${esc(p.t)}</h3><${p.passi ? 'ol' : 'ul'}>${p.v.map(x => `<li>${mt(x)}</li>`).join('')}</${p.passi ? 'ol' : 'ul'}>`).join('');
 }
 /* Piano di studio giorno per giorno (DATA.calendario, da tutor/stato/piano_sessione.md): un capitolo è fatto quando è
    studiato nell'avanzamento, quindi le spunte e i capitoli da recuperare si aggiornano da soli.
