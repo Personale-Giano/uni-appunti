@@ -346,6 +346,7 @@ details[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
 .cal-f { margin: 14px 0 2px; font: 700 1rem var(--font-display); color: var(--c, var(--ink)); }
 .cal-g { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 8px 10px; border-left: 3px solid var(--c, var(--line)); font-size: .94rem; line-height: 1.4; }
 .cal-g .gg { font-weight: 700; white-space: nowrap; }
+.cal-n2 { display: block; margin-top: 3px; font-size: .86rem; line-height: 1.4; font-weight: 400; color: var(--muted); }
 .cal-g .st { font-size: .8rem; font-weight: 700; color: var(--muted); text-align: right; }
 .cal-g .st.ok { color: var(--green); } .cal-g .st.no { color: var(--orange); }
 .cal-g.ora { background: var(--accent-soft); border-radius: 0 8px 8px 0; }

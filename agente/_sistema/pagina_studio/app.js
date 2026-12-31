@@ -380,7 +380,9 @@ function renderAppelli() {
   }).join('');
 }
 /* Piano di studio giorno per giorno (DATA.calendario, da tutor/stato/piano_sessione.md): un capitolo è fatto quando è
-   studiato nell'avanzamento, quindi le spunte e i capitoli da recuperare si aggiornano da soli */
+   studiato nell'avanzamento, quindi le spunte e i capitoli da recuperare si aggiornano da soli.
+   Negli spazi (piano.json) un giorno può avere capitoli di materie diverse: ogni capitolo porta la sua materia (m), l'etichetta
+   (l) e il nome breve (b); il giorno può avere una nota e la fase (f). */
 function renderCalendario() {
   const box = $('#cal-card'), cal = DATA.calendario || [], today = todayStr();
   if (!box) return;
@@ -388,12 +390,12 @@ function renderCalendario() {
   box.hidden = false;
   const aperto = !!$('details[open]', box), mats = Object.keys(DATA.materie), col = m => m ? `--c:var(--s${Math.max(0, mats.indexOf(m)) % 4})` : '';
   const capOf = (m, v) => ((DATA.materie[m] || {}).elenco || []).find(c => !c.e && (c.v ?? c.n) === v) || { v, n: v, t: '', s: 0 };
-  const fatto = (g, c) => capOf(g.m, c.v).s === 2, slug = m => typeof RSLUG !== 'undefined' ? RSLUG[m] : '';
+  const fatto = (g, c) => capOf(c.m || g.m, c.v).s === 2, slug = m => typeof RSLUG !== 'undefined' ? RSLUG[m] : '';
   const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
   const ore = m => { const a = Math.round(m / 5) * 5, h = Math.floor(a / 60), r = a % 60; return h ? `${h} h${r ? ' ' + r + ' min' : ''}` : `${r} min`; };
   const mt = s => esc(s).replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/ℤ_N/g, 'ℤ<sub>N</sub>');
   const righe = (g, l) => '<ul class="cal-caps">' + l.map(c => {
-    const x = capOf(g.m, c.v), ok = x.s === 2, s = slug(g.m), dentro = `<span class="cal-n" aria-hidden="true">${ok ? tick : c.v}</span><span>${ok ? '<span class="sr">Studiato: </span>' : ''}${c.v}. ${mt(x.t)}</span>${c.r ? '<span class="pill">veloce</span>' : '<span></span>'}`;
+    const x = capOf(c.m || g.m, c.v), ok = x.s === 2, s = slug(c.m || g.m), dentro = `<span class="cal-n" aria-hidden="true">${ok ? tick : c.v}</span><span>${ok ? '<span class="sr">Studiato: </span>' : ''}${c.v}. ${mt(x.t)}</span>${c.r || c.l ? `<span class="pill">${c.r ? 'veloce' : esc(c.l)}</span>` : '<span></span>'}`;
     return `<li class="${ok ? 'fatto' : ''}">${s ? `<a href="riassunti/${s}.html#cap${x.n}">${dentro}</a>` : `<span class="riga">${dentro}</span>`}</li>`;
   }).join('') + '</ul>';
   // iscrizioni: il giorno in cui aprono e poi, dentro il giorno di oggi, finché sono aperte
@@ -403,13 +405,15 @@ function renderCalendario() {
   const arretrati = cal.filter(x => x.d < today && x.k === 'studio' && !(g && g.k === 'esame') && !(g && g.k === 'ripasso' && x.m !== g.m)).map(x => ({ ...x, cap: x.cap.filter(c => !fatto(x, c)) })).filter(x => x.cap.length);
   const nArr = arretrati.reduce((s, x) => s + x.cap.length, 0), studio = cal.filter(x => x.k === 'studio');
   const tot = studio.reduce((s, x) => s + x.cap.length, 0), ok = studio.reduce((s, x) => s + x.cap.filter(c => fatto(x, c)).length, 0);
-  const cosa = (x, el) => x.k === 'studio' ? `${el ? 'Cap.' : esc(x.m) + ':'} ${x.cap.map(c => c.v + (c.r ? ' (veloce)' : '')).join(', ')}` : (x.k === 'libero' ? 'Giorno libero' : (x.k === 'margine' ? 'Margine: ' : (x.k === 'ripasso' && !el ? 'Ripasso: ' : '')) + mt(x.x));
+  const piu = l => l.map(c => `${esc(c.l)}, cap. ${c.v}: ${esc(c.b)}`);
+  const cosa = (x, el) => x.k === 'studio' && !x.m ? piu(x.cap).join(el ? '<br>' : '; ') : x.k === 'studio' ? `${el ? 'Cap.' : esc(x.m) + ':'} ${x.cap.map(c => c.v + (c.r ? ' (veloce)' : '')).join(', ')}` : (x.k === 'libero' ? 'Giorno libero' : (x.k === 'margine' ? 'Margine: ' : (x.k === 'ripasso' && !el && x.m ? 'Ripasso: ' : '')) + mt(x.x));
   let o = '';
   if (!g) o = `<p class="cal-t">Oggi niente in programma</p>`;
   else if (g.k === 'studio') {
     const resta = g.cap.filter(c => !fatto(g, c)).length;
-    o = `<p class="cal-t">${resta ? 'Oggi: ' : 'Oggi hai finito: '}${esc(g.m)}<small>${resta ? `${g.cap.length} capitoli, circa ${ore(g.min)}` : 'tutti i capitoli del giorno sono fatti'}</small></p>${righe(g, g.cap)}`;
-  } else o = `<p class="cal-t">${{ libero: 'Oggi giorno libero', margine: 'Oggi giorno di margine', ripasso: 'Oggi solo ripasso: ' + esc(g.m || ''), esame: 'Oggi: esame di ' + esc(g.m || '') }[g.k]}</p>${g.x ? `<p class="cal-nota">${mt(g.x)}</p>` : ''}`;
+    o = `<p class="cal-t">${resta ? 'Oggi: ' : 'Oggi hai finito: '}${g.m ? esc(g.m) : (g.cap.length === 1 ? 'un capitolo' : g.cap.length + ' capitoli')}<small>${resta ? `${g.m ? g.cap.length + ' capitoli, ' : ''}circa ${ore(g.min)}` : 'tutti i capitoli del giorno sono fatti'}</small></p>${righe(g, g.cap)}`;
+  } else o = `<p class="cal-t">${{ libero: 'Oggi giorno libero', margine: 'Oggi giorno di margine', ripasso: g.m ? 'Oggi solo ripasso: ' + esc(g.m) : 'Oggi ripasso', esame: 'Oggi: esame di ' + esc(g.m || '') }[g.k]}</p>${g.x ? `<p class="cal-nota">${mt(g.x)}</p>` : ''}`;
+  if (g && g.nota) o += `<p class="cal-nota">${mt(g.nota)}</p>`;
   let posto = 5; // si mostrano i primi 5: un elenco lungo scoraggia e basta
   const primi = arretrati.map(x => { const l = x.cap.slice(0, posto); posto -= l.length; return l.length ? righe(x, l) : ''; }).join('');
   if (nArr) o += `<p class="cal-nota"><b>Da recuperare: ${nArr} ${nArr === 1 ? 'capitolo' : 'capitoli'}</b> dei giorni passati${nArr > 5 ? ': parti da questi 5' : ''}.</p>` + primi;
@@ -418,17 +422,17 @@ function renderCalendario() {
   // elenco completo, diviso in fasi: cambia la fase quando cambia la materia o si passa dallo studio al ripasso
   let fase = '', el = '';
   cal.forEach(x => {
-    const f = x.k === 'studio' ? x.m : (x.k === 'ripasso' ? 'Solo ripasso: ' + x.m : '');
+    const f = x.f ? x.f : x.k === 'studio' ? x.m : (x.k === 'ripasso' ? 'Solo ripasso: ' + x.m : '');
     if (f && f !== fase) { fase = f; el += `</ul><h3 class="cal-f" style="${col(x.m)}">${esc(f)}</h3><ul class="cal-giorni">`; }
     const k = x.k === 'studio' ? x.cap.filter(c => fatto(x, c)).length : 0, tutti = x.k === 'studio' && k === x.cap.length;
-    const st = x.k !== 'studio' ? '' : (tutti ? '<span class="st ok">fatto</span>' : (x.d < today ? `<span class="st no">${k} di ${x.cap.length} fatti</span>` : `<span class="st">${ore(x.min)}</span>`));
+    const st = x.k !== 'studio' ? (x.min ? `<span class="st">${ore(x.min)}</span>` : '') : (tutti ? '<span class="st ok">fatto</span>' : (x.d < today ? `<span class="st no">${k} di ${x.cap.length} fatti</span>` : `<span class="st">${ore(x.min)}</span>`));
     const isc = scelti.filter(a => a.i[0] === x.d).map(a => `<br><b>${a.iscritto ? '✓ Iscritto all\'esame' : 'Aprono le iscrizioni'}: ${esc(a.m)}</b>`).join('');
-    el += `<li class="cal-g ${x.k}${x.d < today ? ' passato' : ''}${x.d === today ? ' ora' : ''}" style="${col(x.m)}"${x.d === today ? ' aria-current="date"' : ''}><span class="gg">${brevD(x.d)}</span><span class="cosa">${cosa(x, true)}${isc}</span>${st}</li>`;
+    el += `<li class="cal-g ${x.k}${x.d < today ? ' passato' : ''}${x.d === today ? ' ora' : ''}" style="${col(x.m)}"${x.d === today ? ' aria-current="date"' : ''}><span class="gg">${brevD(x.d)}</span><span class="cosa">${cosa(x, true)}${x.nota ? `<small class="cal-n2">${mt(x.nota)}</small>` : ''}${isc}</span>${st}</li>`;
   });
   box.innerHTML = `<div class="cal-h"><h2 id="h-cal">Piano di studio</h2><p class="muted">${ok} di ${tot} capitoli del piano fatti</p></div>
     <div class="cal-oggi" style="${g ? col(g.m) : ''}">${o}</div>
-    <details class="cal-tutti"${aperto ? ' open' : ''}><summary>Tutti i giorni fino all'ultimo esame <span class="sum-hint">tocca per aprire o chiudere</span></summary>${el.replace('</ul>', '')}</ul>
-    <p class="hint">«Veloce»: solo l'idea del capitolo, il risultato da usare e una domanda. Le spunte arrivano da sole quando un capitolo risulta studiato.</p></details>`;
+    <details class="cal-tutti"${aperto ? ' open' : ''}><summary>Tutti i giorni fino all'${cal.filter(x => x.k === 'esame').length > 1 ? 'ultimo ' : ''}esame <span class="sum-hint">tocca per aprire o chiudere</span></summary>${el.replace('</ul>', '')}</ul>
+    <p class="hint">${cal.some(x => (x.cap || []).some(c => c.r)) ? '«Veloce»: solo l\'idea del capitolo, il risultato da usare e una domanda. ' : ''}Le spunte arrivano da sole quando un capitolo risulta studiato.</p></details>`;
 }
 let dateFor = null;
 function openDate(m) {

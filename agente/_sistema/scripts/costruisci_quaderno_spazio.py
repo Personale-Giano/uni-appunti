@@ -1,6 +1,7 @@
 """Dati della homepage (Quaderno di ripasso: Oggi, Quiz, Domande, Schede) di uno spazio separato.
 
 Legge da spazi_contenuti/<nome>/:
+  piano.json                       (facoltativo) piano di studio giorno per giorno, mostrato in Oggi
   spazio.json                      materie dello spazio; "gruppo" (es. "Libri") le raccoglie sotto un titolo a parte, in fondo all'elenco
   <slug>.json                      riassunti (capitoli e blocchi): da qui schede, domande aperte, avanzamento
   quiz/<slug>_capNN.md             quiz a scelta multipla (formato in ISTRUZIONI_QUIZ.md)
@@ -149,10 +150,17 @@ def main():
         cards += schede(mat, slug, caps)
         probs += domande_aperte(mat, slug, caps)
         qz += quiz(mat, slug, cartella)
+    # piano di studio giorno per giorno (facoltativo): stessa forma del calendario del Quaderno principale
+    fp = cartella / "piano.json"
+    piano = json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else []
+    for g in piano:
+        for c in g.get("cap", []):
+            if c["v"] not in [x["n"] for x in materie[c["m"]]["elenco"]]:
+                raise SystemExit(f"piano.json, {g['d']}: il capitolo {c['v']} di {c['m']} non esiste")
     for q in qz:
         q["theme"] = tag_tema.get(q["args"][0], "Altro")
     data = dict(oggi=str(date.today()), quiz=qz, problemi=probs, cards=cards, materie=materie, freq=[], tagTema=tag_tema,
-                priorita=priorita, temi={}, temiCap=temi_cap, pesi={}, piano="", esami={}, nascoste={}, coperti={})
+                priorita=priorita, temi={}, temiCap=temi_cap, pesi={}, piano="", calendario=piano, esami={}, nascoste={}, coperti={})
     uscita.mkdir(parents=True, exist_ok=True)
     (uscita / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     con_capitoli = [m for m, x in materie.items() if x["capitoli"]] or list(materie)
